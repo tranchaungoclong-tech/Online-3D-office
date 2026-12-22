@@ -93,6 +93,50 @@
     pointer-events: none;
   }
   .rail { display: none !important; }
+  /* LIVE board — one single tab */
+  .live {
+    position: absolute; left: 16px; bottom: 36px; width: 300px; max-width: calc(100vw - 32px);
+    border-radius: 18px; padding: 12px 14px 10px;
+    background: rgb(10 15 23 / 0.82); border: 1px solid rgb(183 193 207 / 0.16);
+    backdrop-filter: blur(14px); box-shadow: 0 18px 50px rgb(0 0 0 / 0.45);
+  }
+  .live-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .live-head b { font-size: 12px; letter-spacing: 0.14em; }
+  .live-head .sub { font-size: 10.5px; color: var(--mist-500); margin-left: auto; }
+  .live-toggle { border: 0; background: transparent; color: var(--mist-300); font-size: 14px; cursor: pointer; padding: 0 2px; }
+  .live.closed .live-body { display: none; }
+  .pulse-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .pulse-dot::after {
+    content: ""; position: absolute; inset: -5px; border-radius: 50%;
+    border: 2px solid currentColor; opacity: 0; animation: pulseRing 1.8s ease-out infinite;
+  }
+  @keyframes pulseRing { 0% { transform: scale(0.35); opacity: 0.85; } 70% { opacity: 0; } 100% { transform: scale(1.15); opacity: 0; } }
+  .live-row { display: grid; grid-template-columns: 14px 1fr; gap: 9px; padding: 7px 0; border-top: 1px solid rgb(183 193 207 / 0.07); align-items: start; }
+  .live-row .pulse-dot { margin-top: 4px; }
+  .live-name { font-size: 13px; font-weight: 700; display: flex; gap: 7px; align-items: center; }
+  .live-name .lead-tag {
+    font-size: 9px; letter-spacing: 0.12em; color: #1a1206; background: #E8B04A;
+    border-radius: 999px; padding: 2px 7px; font-weight: 800;
+  }
+  .live-task { font-size: 11.5px; color: var(--mist-300); margin-top: 1px; min-height: 15px; transition: opacity 0.35s; }
+  .live-task.fade { opacity: 0; }
+  .live-bar { height: 3px; border-radius: 99px; background: rgb(183 193 207 / 0.12); overflow: hidden; margin-top: 6px; }
+  .live-bar i {
+    display: block; height: 100%; width: 45%; border-radius: 99px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    animation: shimmer 2.2s linear infinite;
+  }
+  @keyframes shimmer { 0% { transform: translateX(-110%); } 100% { transform: translateX(240%); } }
+  .steps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .step {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--mist-500);
+    border: 1px solid rgb(183 193 207 / 0.12); background: rgb(255 255 255 / 0.03);
+    border-radius: 999px; padding: 3px 9px 3px 7px; transition: all 0.3s;
+  }
+  .step i { width: 7px; height: 7px; border-radius: 50%; background: rgb(183 193 207 / 0.25); flex: none; transition: all 0.3s; }
+  .step.on { color: var(--mist-100); border-color: rgb(232 176 74 / 0.55); background: rgb(232 176 74 / 0.10); }
+  .step.on i { background: #E8B04A; box-shadow: 0 0 9px #E8B04A; }
+  @media (max-width: 640px) { .live { width: 252px; bottom: 78px; } }
   .tabs { display: flex; gap: 2px; padding: 8px 8px 0; }
   .tab {
     flex: 1; height: 32px; border: 0; background: transparent; color: var(--mist-500);
@@ -203,6 +247,14 @@
     </div>
     <div class="body" id="panel"></div>
   </aside>
+  <section class="live" id="liveBoard" aria-label="Live agent board">
+    <div class="live-head">
+      <span class="pulse-dot" style="background:#ff5a5a;color:#ff5a5a"></span>
+      <b>LIVE</b><span class="sub">6 agents working</span>
+      <button class="live-toggle" id="liveToggle" type="button" aria-label="Collapse live board">–</button>
+    </div>
+    <div class="live-body" id="liveBody"></div>
+  </section>
   <div class="stamp">claude-office · v2 · Orion Lead · Fiverr watch 24/7</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1414,6 +1466,54 @@
 
     renderer.render(scene, camera);
   }
+  /* LIVE board: one tab, running dots, rotating tasks */
+  (function liveBoard() {
+    const TASKS = {
+      orion: ["Watching Fiverr briefs / inbox / orders", "Replying to real clients (package prices)", "Blocking HTML-file scams", "Next Fiverr check in ~3h cycle"],
+      iris: ["Hunting buyers on Facebook", "Scanning sourcing groups & posts", "Costing from photo + size + qty"],
+      piper: ["Vetting importer companies", "Drafting outreach for Philip to approve", "Matching SKU to factory quotes"],
+      kai: ["Building 3D container demo", "Drawing 20DC / 40DC / 40HC load plan", "Making 3D portfolio samples"],
+      quinn: ["Finding website clients", "Building catalog template for factories", "Drafting website pitches"],
+      rex: ["Logging leads, offers, orders", "Daily report 21:17", "Checking gig impressions"]
+    };
+    const STEPS = ["Read photo", "Cut SKU / size / $", "Group by category", "Build PPT"];
+    const body = document.getElementById("liveBody");
+    if (!body) return;
+    body.innerHTML = AGENTS.map((a, i) =>
+      '<div class="live-row">' +
+        '<span class="pulse-dot" style="background:' + a.color + ';color:' + a.color + ';animation-delay:' + (i * 0.3) + 's"></span>' +
+        '<div><div class="live-name" style="color:' + a.color + '">' + a.name.toUpperCase() +
+          (a.id === "orion" ? '<span class="lead-tag">LEAD</span>' : "") + "</div>" +
+        '<div class="live-task" data-task="' + a.id + '">' + TASKS[a.id][0] + "</div>" +
+        (a.id === "orion"
+          ? '<div class="steps">' + STEPS.map((s) => '<span class="step"><i></i>' + s + "</span>").join("") + "</div>"
+          : "") +
+        '<div class="live-bar" style="color:' + a.color + '"><i style="animation-delay:' + (i * 0.35) + 's"></i></div>' +
+      "</div></div>"
+    ).join("");
+    let tickN = 0;
+    setInterval(() => {
+      tickN += 1;
+      AGENTS.forEach((a, i) => {
+        if ((tickN + i) % 2) return; // stagger rotations
+        const el = body.querySelector('[data-task="' + a.id + '"]');
+        if (!el) return;
+        const list = TASKS[a.id];
+        const next = list[(list.indexOf(el.textContent) + 1) % list.length];
+        el.classList.add("fade");
+        setTimeout(() => { el.textContent = next; el.classList.remove("fade"); }, 360);
+      });
+      const steps = body.querySelectorAll(".step");
+      steps.forEach((s, i) => s.classList.toggle("on", i <= (tickN % STEPS.length)));
+    }, 2600);
+    const board = document.getElementById("liveBoard");
+    const toggle = document.getElementById("liveToggle");
+    if (toggle && board) toggle.addEventListener("click", () => {
+      board.classList.toggle("closed");
+      toggle.textContent = board.classList.contains("closed") ? "+" : "–";
+    });
+  })();
+
   startDemo(); // auto-start: team pretends to work and loops until Stop
   tick();
 })();
