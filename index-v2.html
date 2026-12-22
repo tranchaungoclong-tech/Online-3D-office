@@ -331,7 +331,7 @@
       </div>
     </div>
     <p class="foot">4 gig Fiverr đang live: sourcing nến/gốm/thủ công · xếp container 3D · website/app · nội thất/decor/pet.
-    Piper đã trình 3 email buyer ở thẻ “Cần duyệt”, Iris đang lùng lead Facebook — Long duyệt mới gửi, không tự gửi.</p>
+    Iris đã trình 5 lead Facebook + Piper đã trình 3 email buyer ở thẻ “Cần duyệt” (8 việc) — Long duyệt mới gửi, không tự gửi.</p>
   </section>
 </main>
 
@@ -364,10 +364,26 @@
    localStorage theo id; trang tĩnh không tự gửi về Muse, nút bấm copy câu lệnh
    để Long dán vào chat Muse. Lưu ý: trong draft tránh chuỗi đóng thẻ script. */
 const APPROVALS = [
-  {id:"iris-20261222-1411", agent:"Iris", title:"Nháp chào khách Facebook của Iris",
-   status:"running",
-   summary:"Đang lùng lead Facebook, nháp sẽ hiện ở đây + gửi chat",
-   draft:"", link:"", created:"22/12/2026 14:11"},
+  {id:"iris-dangtien-20261222", agent:"Iris", title:"Dang Tien — tìm nhà cung cấp sỉ phụ kiện chó mèo (bài 19/12/2026) ⭐",
+   status:"pending",
+   summary:"Nhu cầu (theo tóm tắt tìm kiếm): chuẩn bị mở shop online/sàn bán đồ chó mèo, tìm nhà cung cấp sỉ phụ kiện hợp tác lâu dài; 25 comment, 10 like. Độ mới: bài 19/12/2026, mới nhất trong 5 lead, ưu tiên. ⚠️ Chưa trích được caption gốc — Long mở link kiểm tra nguyên văn bài trước khi gửi nháp.",
+   draft:"Chào bạn, mình là Philip Tran, làm sourcing ở Việt Nam (furniture/home decor/pet products, candle, ceramic, handicraft). Nếu bạn đang tìm nguồn sỉ phụ kiện chó mèo lâu dài, mình có thể hỗ trợ tìm xưởng/nhà cung cấp phù hợp, so sánh báo giá và theo mẫu. Bạn gửi mình danh mục sản phẩm + số lượng dự kiến + mức giá mục tiêu, mình kiểm tra nguồn rồi báo lại cụ thể nhé.", link:"https://www.facebook.com/groups/thucanphukienpet/permalink/28833594802980781/", created:"22/12/2026 14:12"},
+  {id:"iris-thuyduong-20261222", agent:"Iris", title:"Thùy Dương — buyer quốc tế tìm outdoor furniture/home decor/handicraft (bài 08/12/2026)",
+   status:"pending",
+   summary:"Nhu cầu (theo tóm tắt tìm kiếm): kêu gọi gấp doanh nghiệp sản xuất VN, buyer quốc tế đang tìm nhà cung cấp outdoor furniture, home decor, handicrafts, mây tre, garden decor. Độ mới: bài 08/12/2026. Lưu ý: người đăng có thể là trung gian gom nhà máy, chưa chắc buyer trực tiếp. ⚠️ Chưa trích được caption gốc — Long mở link kiểm tra nguyên văn bài trước khi gửi nháp.",
+   draft:"Chào bạn, mình là Philip Tran, sourcing tại Việt Nam chuyên furniture/home decor/handicraft (gồm mây tre) và candle/ceramic. Mình có thể hỗ trợ kết nối xưởng phù hợp, costing theo ảnh/size/số lượng và theo mẫu cho buyer. Bạn cho mình biết nhóm sản phẩm buyer đang ưu tiên + số lượng dự kiến, mình gửi thông tin xưởng phù hợp để bạn/buyer cân nhắc nhé.", link:"https://www.facebook.com/groups/521026063470369/permalink/1490047719901527/", created:"22/12/2026 14:12"},
+  {id:"iris-phungngo-20261222", agent:"Iris", title:"Phung Ngo — tìm người sourcing + quản lý PO tại Việt Nam (bài 18/11/2026)",
+   status:"pending",
+   summary:"Nhu cầu (theo tóm tắt tìm kiếm): tìm người source sản phẩm và quản lý purchase order ở Việt Nam — đúng vai sourcing agent. Độ mới: bài 18/11/2026, đã ~1 tháng, cần hỏi còn mở không. Nháp tiếng Anh vì bài tiếng Anh. ⚠️ Chưa trích được caption gốc — Long mở link kiểm tra nguyên văn bài trước khi gửi nháp.",
+   draft:"Hi, I'm Philip Tran, a Vietnam-based sourcing specialist (candle, ceramic, handicraft, furniture/home decor and pet products). I can help source suppliers, compare quotations, follow samples and manage POs on the ground in Vietnam. If this is still open, please share the product list, quantities and target timeline, and I'll outline how I can support you.", link:"https://www.facebook.com/paunch.ngo/posts/pfbid02B7tmaSWMhFXYszKgogA3H2LUPSZodibayox237nDyyKgukaV1y8RMFjaE95drdJAl", created:"22/12/2026 14:12"},
+  {id:"iris-muoichanh-20261222", agent:"Iris", title:"Muối Ớt Chanh — tìm nguồn nhang + nến chất lượng xuất khẩu (bài 05/11/2026)",
+   status:"pending",
+   summary:"Nhu cầu (theo tóm tắt tìm kiếm): tìm nguồn cung nhang và nến chất lượng xuất khẩu, mời sales liên hệ. Độ mới: bài 05/11/2026, cũ ~6 tuần; nickname, danh tính yếu. ⚠️ Chưa trích được caption gốc — Long mở link kiểm tra nguyên văn bài trước khi gửi nháp.",
+   draft:"Chào bạn, mình là Philip Tran, làm sourcing candle/ceramic/handicraft tại Việt Nam. Nếu bạn còn cần nguồn nến xuất khẩu, mình có thể hỗ trợ tìm xưởng phù hợp và báo giá theo mẫu. Bạn gửi mình ảnh/mẫu, size, số lượng dự kiến và thị trường xuất khẩu, mình kiểm tra rồi phản hồi cụ thể nhé.", link:"https://www.facebook.com/groups/321217011416954/permalink/3237588839779742/", created:"22/12/2026 14:12"},
+  {id:"iris-longhoang-20261222", agent:"Iris", title:"Long Hoàng — tìm nhà cung cấp sỉ đồ chơi/phụ kiện chó mèo số lượng lớn (bài 30/11/2026)",
+   status:"pending",
+   summary:"Nhu cầu (theo tóm tắt tìm kiếm): mới mở kinh doanh pet, tìm nhà cung cấp sỉ đồ chơi/phụ kiện chó mèo số lượng lớn, mời để lại SĐT; 34 comment — nhiều đối thủ đã chào. Độ mới: bài 30/11/2026. ⚠️ Chưa trích được caption gốc — Long mở link kiểm tra nguyên văn bài trước khi gửi nháp.",
+   draft:"Chào bạn, mình là Philip Tran, hỗ trợ sourcing pet products tại Việt Nam. Nếu bạn cần nguồn sỉ đồ chơi/phụ kiện chó mèo số lượng lớn, mình có thể tìm và so sánh nhà cung cấp/xưởng phù hợp theo danh mục của bạn. Bạn gửi mình list sản phẩm + số lượng dự kiến, mình báo lại phương án nguồn cụ thể nhé.", link:"https://www.facebook.com/groups/956268458127852/permalink/2703029756785038/", created:"22/12/2026 14:12"},
   {id:"piper-benzara-20261222", agent:"Piper", title:"Email buyer Benzara Inc (Mỹ) — ưu tiên 1",
    status:"pending",
    summary:"MẠNH/ĐÁNG TIN: wholesaler+importer home decor/furniture Bắc Mỹ từ 2009, 51–200 nhân viên, catalog candle holder/ceramic/basket/furniture/pet, đã nhập từ Ấn Độ. Gửi supplier@benzara.com (đúng đầu mối nhà cung cấp). Rủi ro: có sẵn đội Ấn Độ, pitch VN là nguồn bổ sung.",
