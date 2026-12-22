@@ -39,7 +39,11 @@
   nav.tabs button:hover{color:#fff}
   nav.tabs button.active{color:#06101f;background:linear-gradient(92deg,var(--cyan),#818cf8 55%,var(--pink));box-shadow:0 4px 20px rgba(99,102,241,.5)}
   .stats{display:flex;gap:10px;margin-left:auto}
-  .stat{display:flex;align-items:center;gap:11px;padding:9px 16px 9px 11px;border-radius:14px;background:rgba(10,18,38,.88);border:1px solid var(--line);min-width:128px}
+  .stat{display:flex;align-items:center;gap:11px;padding:9px 16px 9px 11px;border-radius:14px;background:rgba(10,18,38,.88);border:1px solid var(--line);min-width:128px;color:var(--text);text-align:left;cursor:pointer;transition:.2s;font-family:inherit}
+  .stat:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.65);box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 16px rgba(34,211,238,.25)}
+  .stat:active{transform:translateY(0)}
+  .stat:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .stat .chev{margin-left:auto;color:var(--muted);font-size:15px;font-weight:800}
   .stat .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none}
   .stat small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
   .stat b{font-size:21px;font-weight:800;line-height:1.05}
@@ -53,7 +57,10 @@
     background:radial-gradient(120% 130% at 50% 0%,#0d1a3d 0%,#070f24 55%,#04070f 100%);
     box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(160,200,255,.14)
   }
-  canvas#scene{display:block;width:100%;aspect-ratio:2.18/1;min-height:340px}
+  canvas#scene{display:block;width:100%;aspect-ratio:2.18/1;min-height:340px;cursor:grab;touch-action:none}
+  canvas#scene:active{cursor:grabbing}
+  .hint-chip{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;color:#c7d5f2;background:rgba(6,12,28,.78);border:1px solid var(--line);backdrop-filter:blur(6px);pointer-events:none}
+  .hint-chip b{color:var(--cyan)}
   .live-chip{
     position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;
     padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
@@ -172,6 +179,28 @@
   .legend div{display:flex;align-items:center;gap:9px;padding:5px 0;color:#d5e1f8}
   .legend i{width:10px;height:10px;border-radius:50%;flex:none}
   .legend b{margin-left:auto}
+  /* Panel mở từ thẻ số liệu trên header */
+  .modal-backdrop{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:18px;background:rgba(3,6,16,.72);backdrop-filter:blur(5px)}
+  .modal-backdrop.show{display:grid}
+  .modal{width:min(620px,100%);max-height:86vh;overflow:auto;border-radius:18px;padding:20px 20px 14px;background:linear-gradient(180deg,#101d3d,#0a1226);border:1px solid rgba(120,160,255,.35);box-shadow:0 30px 80px rgba(0,0,0,.65);animation:modalIn .22s ease}
+  @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  .modal-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .modal-head h2{font-size:19px;font-weight:800;flex:1}
+  .modal-head p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .modal-x{flex:none;width:36px;height:36px;border-radius:10px;font-size:16px;color:#dbe7ff;background:rgba(96,165,250,.1);border:1px solid var(--line);transition:.2s}
+  .modal-x:hover{border-color:rgba(251,113,133,.7);color:#fff}
+  .modal h3{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+  .mitem{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid rgba(120,160,255,.1)}
+  .mitem:last-child{border-bottom:0}
+  .mitem .mic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.3)}
+  .mitem .mtx{flex:1;min-width:0}
+  .mitem .mtx b{font-size:14px;display:block;line-height:1.4}
+  .mitem .mtx p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+  .mitem .mst{flex:none;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .mst.wait{color:var(--violet);background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.45)}
+  .mst.run{color:var(--green);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4)}
+  .mst.done{color:#06101f;background:var(--green)}
+  .mst.info{color:var(--cyan);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.4)}
   footer{max-width:1720px;margin:16px auto 0;text-align:center;font-size:12px;color:#5f7099}
   @media(max-width:1180px){
     .board-grid{grid-template-columns:1fr 1fr}
@@ -188,7 +217,8 @@
     .board-grid{grid-template-columns:1fr}
     .board-col{padding-right:0}
     .board-col + .board-col{border-left:0;padding-left:0}
-    .controls button{width:38px;height:38px}
+    .controls{gap:5px}.controls button{width:34px;height:34px;font-size:15px}
+    .hint-chip{display:none}
     .timeline{right:14px}
   }
   @media(prefers-reduced-motion:reduce){
@@ -212,9 +242,9 @@
     <button data-view="timeline">Dòng thời gian</button>
   </nav>
   <div class="stats">
-    <div class="stat run"><div class="ic">⚡</div><div><small>Đang chạy</small><b>6</b></div></div>
-    <div class="stat wait"><div class="ic">▤</div><div><small>Cần duyệt</small><b>2</b></div></div>
-    <div class="stat done"><div class="ic">✓</div><div><small>Hoàn thành</small><b>4<em>67%</em></b></div></div>
+    <button type="button" class="stat run" data-panel="run" title="Xem 6 agent đang chạy"><div class="ic">⚡</div><div><small>Đang chạy</small><b>6</b></div><span class="chev">›</span></button>
+    <button type="button" class="stat wait" data-panel="wait" title="Xem việc chờ Long duyệt"><div class="ic">▤</div><div><small>Cần duyệt</small><b>2</b></div><span class="chev">›</span></button>
+    <button type="button" class="stat done" data-panel="done" title="Xem việc đã hoàn thành"><div class="ic">✓</div><div><small>Hoàn thành</small><b>4<em>67%</em></b></div><span class="chev">›</span></button>
   </div>
 </header>
 
@@ -224,11 +254,14 @@
     <div class="live-chip"><i></i>LIVE <span>· 6 agent đang làm việc · <span id="clock">--:--</span></span></div>
     <div class="controls">
       <button id="btnPlay" title="Tạm dừng / chạy tiếp">⏸</button>
+      <button id="btnRotL" title="Xoay văn phòng sang trái">⟲</button>
+      <button id="btnRotR" title="Xoay văn phòng sang phải">⟳</button>
       <button id="btnZoomIn" title="Phóng to">＋</button>
       <button id="btnZoomOut" title="Thu nhỏ">－</button>
       <button id="btnReset" title="Về toàn cảnh">⟲</button>
       <button id="btnFull" title="Toàn màn hình">⛶</button>
     </div>
+    <div class="hint-chip"><b>Kéo ngang</b> để xoay 3D · kéo dọc nghiêng góc · lăn chuột zoom</div>
     <div class="timeline" id="timeline"></div>
     <div class="toast" id="toast"></div>
   </section>
@@ -284,6 +317,19 @@
   </section>
 </main>
 
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div style="flex:1">
+        <h2 id="modalTitle"></h2>
+        <p id="modalSub"></p>
+      </div>
+      <button type="button" class="modal-x" id="modalClose" title="Đóng (Esc)">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
 <footer>Đội agent của Long · Orion Lead canh Fiverr 24/7 · Rex báo cáo cả đội 21:17 mỗi ngày</footer>
 
 <script>
@@ -292,22 +338,28 @@
 const AGENTS = [
   {id:"orion", name:"Orion", lead:true,  color:"#fbbf24", skin:"#f2c79b", hair:"#3b2a1a",
    role:"Lead · canh Fiverr 24/7, trả lời khách thật, chặn lừa đảo",
-   room:"lead", desk:[13.1,12.9], scale:1.22},
+   room:"lead", desk:[13.1,12.9], scale:1.22,
+   board:["Canh briefs · inbox Fiverr","Chặn lừa đảo file HTML","4 gig live, chờ đơn đầu","Trả lời khách trong package"]},
   {id:"iris",  name:"Iris",  color:"#22d3ee", skin:"#f6cfa8", hair:"#5b3418",
    role:"Lùng khách sourcing trên Facebook công khai",
-   room:"iris", desk:[3.1,3.6], scale:1},
+   room:"iris", desk:[3.1,3.6], scale:1,
+   board:["Lùng bài Facebook công khai","Tìm buyer cần sourcing VN","Soạn nháp chào, chờ duyệt"]},
   {id:"piper", name:"Piper", color:"#f472b6", skin:"#eebd93", hair:"#221a2e",
    role:"Tìm công ty nhập khẩu, soạn email chờ Long duyệt",
-   room:"piper", desk:[9.6,3.6], scale:1},
+   room:"piper", desk:[9.6,3.6], scale:1,
+   board:["Tìm công ty nhập khẩu Mỹ/EU","Thẩm định buyer mạnh/yếu","Soạn email, chờ Long duyệt"]},
   {id:"kai",   name:"Kai",   color:"#a78bfa", skin:"#d9a06b", hair:"#14100c",
    role:"Sản phẩm 3D / demo xếp container bán được",
-   room:"kai", desk:[16.0,3.6], scale:1},
+   room:"kai", desk:[16.0,3.6], scale:1,
+   board:["Demo xếp container 3D","20DC · 40DC · 40HC","Làm mẫu portfolio 3D"]},
   {id:"quinn", name:"Quinn", color:"#34d399", skin:"#f6cfa8", hair:"#7c2d12",
    role:"Tìm khách website / template cho nhà máy, xưởng",
-   room:"quinn", desk:[19.8,12.9], scale:1},
+   room:"quinn", desk:[19.8,12.9], scale:1,
+   board:["Tìm xưởng chưa có website","Soạn pitch catalog/landing","Làm template mẫu chào khách"]},
   {id:"rex",   name:"Rex",   color:"#fb923c", skin:"#e8b184", hair:"#2f2f38",
    role:"Báo cáo cả đội + cải tiến gig lúc 21:17",
-   room:"rex", desk:[25.0,12.9], scale:1},
+   room:"rex", desk:[25.0,12.9], scale:1,
+   board:["Tổng hợp số liệu cả đội","Kiểm tra 4 gig + inbox","Báo cáo Long lúc 21:17"]},
 ];
 const ROOMS = [
   {id:"iris",  name:"Săn khách Facebook", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
@@ -359,7 +411,11 @@ const TIMELINE = [
 const canvas = document.getElementById("scene");
 const ctx = canvas.getContext("2d");
 let W = 0, H = 0, DPR = 1, U = 20;
-const view = {zoom:1, panX:0, panY:0, tZoom:1, tPanX:0, tPanY:0};
+const AZ0 = Math.PI/4, PITCH0 = Math.SQRT1_2;           /* góc isometric mặc định */
+const AZ_MIN = AZ0 - 1.4, AZ_MAX = AZ0 + 1.4;           /* xoay ±80° quanh góc mặc định */
+const PITCH_MIN = .38, PITCH_MAX = .95;
+const view = {zoom:1, panX:0, panY:0, tZoom:1, tPanX:0, tPanY:0,
+              az:AZ0, pitch:PITCH0, tAz:AZ0, tPitch:PITCH0};
 let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let showRoutes = false, selectedRoom = null, simT = 0;
 
@@ -373,14 +429,23 @@ function resize(){
 new ResizeObserver(resize).observe(canvas);
 resize();
 
-/* Chiếu isometric: x đông, y nam, z cao */
+/* Chiếu isometric có xoay: az = góc xoay quanh trục đứng, pitch = độ nghiêng.
+   az=45°, pitch=0.707 cho đúng góc cũ: sx=(x-y), sy=(x+y)/2 - z. */
 function proj(x, y, z){
   z = z || 0;
-  const cx = (WORLD.w - WORLD.h) / 2, cy = (WORLD.w + WORLD.h) / 4;
+  const dx = x - WORLD.w/2, dy = y - WORLD.h/2;
+  const ca = Math.cos(view.az), sa = Math.sin(view.az);
+  const sx = Math.SQRT2 * (dx*ca - dy*sa);
+  const depth = dx*sa + dy*ca;
+  const sy = depth * view.pitch - z * Math.SQRT2 * Math.sqrt(Math.max(.05, 1 - view.pitch*view.pitch));
   return [
-    W/2 + ((x - y) - cx) * U * view.zoom + view.panX,
-    H/2 + ((x + y) / 2 - cy) * U * view.zoom - z * U * view.zoom + view.panY
+    W/2 + sx * U * view.zoom + view.panX,
+    H/2 + sy * U * view.zoom + view.panY
   ];
+}
+/* Độ sâu theo góc xoay hiện tại: lớn = gần người xem, vẽ sau */
+function depthOf(x, y){
+  return (x - WORLD.w/2)*Math.sin(view.az) + (y - WORLD.h/2)*Math.cos(view.az);
 }
 function poly(pts, fill, stroke, lw){
   ctx.beginPath();
@@ -396,42 +461,51 @@ function shade(hex, f){
   const b = Math.min(255, Math.round((n&255)*f));
   return "rgb("+r+","+g+","+b+")";
 }
-/* Hộp isometric: mặt trên + 2 mặt bên */
+/* Hộp isometric: mặt trên + 2 mặt bên hướng về người xem theo góc xoay */
 function box(x, y, w, d, h, color, topColor){
   const a=proj(x,y,h), b=proj(x+w,y,h), c=proj(x+w,y+d,h), e=proj(x,y+d,h);
-  const c0=proj(x+w,y+d,0), e0=proj(x,y+d,0), b0=proj(x+w,y,0);
-  poly([e,c,c0,e0], shade(color,.72));
-  poly([b,c,c0,b0], shade(color,.88));
+  const a0=proj(x,y,0), b0=proj(x+w,y,0), c0=proj(x+w,y+d,0), e0=proj(x,y+d,0);
+  const sa = Math.sin(view.az), ca = Math.cos(view.az);
+  if (ca >= 0) poly([e,c,c0,e0], shade(color,.72));       /* mặt nam */
+  else         poly([a,b,b0,a0], shade(color,.66));       /* mặt bắc */
+  if (sa >= 0) poly([b,c,c0,b0], shade(color,.88));       /* mặt đông */
+  else         poly([a,e,e0,a0], shade(color,.8));        /* mặt tây */
   poly([a,b,c,e], topColor || shade(color,1.12), "rgba(60,40,20,.18)", 1);
 }
 function floorRect(x, y, w, d, fill, stroke){
   poly([proj(x,y),proj(x+w,y),proj(x+w,y+d),proj(x,y+d)], fill, stroke, 1);
 }
-/* Tường kính phía sau (cạnh bắc + tây) */
+/* Tường kính ở 2 cạnh xa người xem nhất (đổi theo góc xoay), viền neon ở 2 cạnh gần */
 function glassWalls(r){
   const hgt = 1.55;
-  const a=proj(r.x,r.y,hgt), b=proj(r.x+r.w,r.y,hgt), b0=proj(r.x+r.w,r.y,0), a0=proj(r.x,r.y,0);
-  const c=proj(r.x,r.y+r.h,hgt), c0=proj(r.x,r.y+r.h,0);
+  const sa = Math.sin(view.az), ca = Math.cos(view.az);
+  /* cạnh xa theo trục y: bắc nếu ca>=0; cạnh xa theo trục x: tây nếu sa>=0 */
+  const farY = ca >= 0 ? r.y : r.y + r.h, nearY = ca >= 0 ? r.y + r.h : r.y;
+  const farX = sa >= 0 ? r.x : r.x + r.w, nearX = sa >= 0 ? r.x + r.w : r.x;
+  const A=proj(r.x,farY,hgt), B=proj(r.x+r.w,farY,hgt), B0=proj(r.x+r.w,farY,0), A0=proj(r.x,farY,0);
+  const C=proj(farX,r.y,hgt), D=proj(farX,r.y+r.h,hgt), D0=proj(farX,r.y+r.h,0), C0=proj(farX,r.y,0);
   ctx.save();
-  poly([a,b,b0,a0], "rgba(148,197,255,.13)");
-  poly([a,c,c0,a0], "rgba(148,197,255,.09)");
+  poly([A,B,B0,A0], "rgba(148,197,255,.13)");
+  poly([C,D,D0,C0], "rgba(148,197,255,.09)");
   ctx.strokeStyle = "rgba(170,215,255,.4)"; ctx.lineWidth = 1.4;
-  ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.moveTo(a[0],a[1]); ctx.lineTo(c[0],c[1]); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]);
+  ctx.moveTo(C[0],C[1]); ctx.lineTo(D[0],D[1]); ctx.stroke();
   ctx.strokeStyle = "rgba(170,215,255,.22)"; ctx.lineWidth = 1;
   for (let i=1;i<Math.round(r.w);i++){
-    const p1=proj(r.x+i,r.y,hgt), p0=proj(r.x+i,r.y,0);
+    const p1=proj(r.x+i,farY,hgt), p0=proj(r.x+i,farY,0);
     ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p0[0],p0[1]); ctx.stroke();
   }
   for (let i=1;i<Math.round(r.h);i++){
-    const p1=proj(r.x,r.y+i,hgt), p0=proj(r.x,r.y+i,0);
+    const p1=proj(farX,r.y+i,hgt), p0=proj(farX,r.y+i,0);
     ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p0[0],p0[1]); ctx.stroke();
   }
-  /* viền neon chân tường theo màu phòng */
+  /* viền neon chân tường ở 2 cạnh gần người xem */
   ctx.strokeStyle = r.color; ctx.globalAlpha = .55; ctx.lineWidth = 2;
   ctx.shadowColor = r.color; ctx.shadowBlur = 8;
-  ctx.beginPath();
-  const s1=proj(r.x,r.y+r.h,0), s2=proj(r.x+r.w,r.y+r.h,0), s3=proj(r.x+r.w,r.y,0);
-  ctx.moveTo(s1[0],s1[1]); ctx.lineTo(s2[0],s2[1]); ctx.lineTo(s3[0],s3[1]); ctx.stroke();
+  const s1=proj(r.x,nearY,0), s2=proj(r.x+r.w,nearY,0);
+  const s3=proj(nearX,r.y,0), s4=proj(nearX,r.y+r.h,0);
+  ctx.beginPath(); ctx.moveTo(s1[0],s1[1]); ctx.lineTo(s2[0],s2[1]);
+  ctx.moveTo(s3[0],s3[1]); ctx.lineTo(s4[0],s4[1]); ctx.stroke();
   ctx.restore();
 }
 /* ---------- Nội thất ---------- */
@@ -441,6 +515,7 @@ function deskUnit(x, y, color, flip){
   const flick = .82 + .18*Math.sin(simT*3 + x*2.1 + y);
   [[x+.28,y+.16],[x+1.18,y+.16]].forEach((m,i)=>{
     box(m[0], m[1], .68, .07, 1.28, "#1e293b");
+    if (Math.cos(view.az) < .15) return;   /* màn hình quay lưng khi xoay xa */
     const p = proj(m[0]+.05, m[1]+.075, 1.24), q = proj(m[0]+.63, m[1]+.075, 1.24);
     const q2 = proj(m[0]+.63, m[1]+.075, .82), p2 = proj(m[0]+.05, m[1]+.075, .82);
     ctx.save(); ctx.globalAlpha = flick;
@@ -486,9 +561,10 @@ function roundTable(x, y, r, color, top){
   const p = proj(x, y, .55), u = U*view.zoom;
   ctx.save();
   ctx.beginPath(); ctx.fillStyle = shade(color,.7);
-  ctx.ellipse(p[0], p[1]+.5*u, r*u*.92, r*u*.46, 0, 0, Math.PI*2); ctx.fill();
+  const ry = r*u*view.pitch*.72;
+  ctx.ellipse(p[0], p[1]+.5*u, r*u*.92, ry*.92, 0, 0, Math.PI*2); ctx.fill();
   ctx.beginPath(); ctx.fillStyle = top || shade(color,1.15);
-  ctx.ellipse(p[0], p[1], r*u, r*u*.5, 0, 0, Math.PI*2); ctx.fill();
+  ctx.ellipse(p[0], p[1], r*u, ry, 0, 0, Math.PI*2); ctx.fill();
   ctx.strokeStyle = "rgba(60,40,20,.25)"; ctx.stroke();
   ctx.restore();
 }
@@ -501,7 +577,7 @@ function lampGlow(x, y, z, color, rad){
 }
 /* Danh sách vật thể vẽ theo độ sâu */
 const FURNITURE = [];
-function addFurn(x, y, fn){ FURNITURE.push({d:x+y, fn}); }
+function addFurn(x, y, fn){ FURNITURE.push({x, y, fn}); }
 function buildFurniture(){
   FURNITURE.length = 0;
   const room = id => ROOMS.find(r=>r.id===id);
@@ -551,7 +627,7 @@ function makeWalker(a, isAgent){
     speed:.85+Math.random()*.35, dir:1, path:[]
   };
 }
-const walkers = AGENTS.map(a=>makeWalker(a,true));
+const walkers = AGENTS.map((a,i)=>{ const w=makeWalker(a,true); w._seed=i; return w; });
 const NPCS = [
   {name:"", color:"#64748b", skin:"#eebd93", hair:"#1f2937", x:2,  y:8.0, scale:.92},
   {name:"", color:"#7c6aae", skin:"#f2c79b", hair:"#3b2a1a", x:24, y:8.1, scale:.92},
@@ -663,69 +739,76 @@ function drawPerson(w){
   ctx.restore();
   return {x:p[0], y:headY-.42*u, u};
 }
-function drawNameplate(w, pos){
+/* Board nhỏ trên đầu từng agent: đang làm gì, chữ xoay vòng + 3 chấm chạy.
+   Board + nameplate vẽ theo tọa độ màn hình (billboard) nên xoay văn phòng vẫn đọc rõ. */
+function drawAgentBoard(w, pos){
   if (!w.isAgent) return;
+  const a = w.a, lines = a.board || [a.role];
+  const idx = Math.floor(simT/2.8 + (w._seed||0)) % lines.length;
+  const text = lines[idx];
+  ctx.save();
+  const fs = Math.max(10.5, Math.min(13, pos.u*.44)) * (a.lead?1.15:1);
+  ctx.font = "700 "+fs+"px 'Be Vietnam Pro',sans-serif";
+  const tw = ctx.measureText(text).width;
+  const bw = tw + fs*2.6, bh = fs*1.95;
+  /* lệch dọc nhẹ theo từng con để giảm chồng nhãn ở khu giữa */
+  const lift = (a.lead?30:14) + ((w._seed||0)%3)*7;
+  const bx = pos.x - bw/2, by = pos.y - bh - lift - fs*1.9;
+  ctx.shadowColor = a.color; ctx.shadowBlur = a.lead?16:9;
+  ctx.fillStyle = a.lead ? "rgba(24,18,6,.94)" : "rgba(7,13,30,.9)";
+  roundRectPath(bx, by, bw, bh, 9); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = a.color; ctx.lineWidth = a.lead?1.7:1.2; ctx.stroke();
+  /* chấm LIVE đỏ nhấp nháy */
+  const blink = .3 + .7*Math.abs(Math.sin(simT*3.2 + (w._seed||0)));
+  ctx.beginPath(); ctx.fillStyle = "#f43f5e"; ctx.globalAlpha = blink;
+  ctx.arc(bx+fs*.72, by+bh/2, fs*.26, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.fillStyle = a.lead ? "#fde68a" : "#eaf1ff";
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText(text, bx+fs*1.3, by+bh/2+1);
+  /* 3 chấm tròn nhấp nháy nối tiếp */
+  for (let i=0;i<3;i++){
+    const ph = ((simT*2.2 + (w._seed||0)*.7 - i*.33) % 1.65 + 1.65) % 1.65;
+    const on = ph < .55 ? Math.sin(ph/.55*Math.PI) : 0;
+    ctx.beginPath(); ctx.fillStyle = a.color;
+    ctx.globalAlpha = .25 + .75*on;
+    ctx.arc(bx+bw-fs*1.35+i*fs*.46, by+bh/2 - on*3, fs*.15*(1+on*.3), 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  /* thanh tiến trình đổi dòng (Orion) */
+  if (a.lead){
+    const prog = ((simT + (w._seed||0)*2.8) % 2.8) / 2.8;
+    ctx.fillStyle = "rgba(251,191,36,.18)";
+    roundRectPath(bx+8, by+bh-5, bw-16, 3, 2); ctx.fill();
+    ctx.fillStyle = "#fbbf24";
+    roundRectPath(bx+8, by+bh-5, (bw-16)*prog, 3, 2); ctx.fill();
+  }
+  /* chân nối board xuống nameplate */
+  ctx.strokeStyle = a.color; ctx.globalAlpha = .5; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(pos.x, by+bh); ctx.lineTo(pos.x, by+bh+lift*.55); ctx.stroke();
+  ctx.restore();
+  drawNameplate(w, pos);
+}
+function drawNameplate(w, pos){
   const a = w.a;
   ctx.save();
-  const fs = Math.max(11, Math.min(16, pos.u*.52)) * (a.lead?1.18:1);
+  const fs = Math.max(10.5, Math.min(15, pos.u*.48)) * (a.lead?1.16:1);
   ctx.font = "800 "+fs+"px 'Be Vietnam Pro',sans-serif";
   const label = a.lead ? "♛ ORION · LEAD" : a.name.toUpperCase();
   const tw = ctx.measureText(label).width;
-  const bw = tw + fs*1.15, bh = fs*1.62;
-  const bx = pos.x - bw/2, by = pos.y - bh - (a.lead?34:6);
-  ctx.shadowColor = a.color; ctx.shadowBlur = a.lead?16:9;
+  const bw = tw + fs*1.15, bh = fs*1.6;
+  const bx = pos.x - bw/2, by = pos.y - bh - 4;
+  ctx.shadowColor = a.color; ctx.shadowBlur = a.lead?14:8;
   ctx.fillStyle = a.lead ? "rgba(58,40,4,.92)" : "rgba(7,13,30,.88)";
   roundRectPath(bx, by, bw, bh, bh/2); ctx.fill();
   ctx.shadowBlur = 0;
-  ctx.strokeStyle = a.color; ctx.lineWidth = a.lead?1.8:1.2; ctx.stroke();
-  /* chấm chạy nhấp nháy */
+  ctx.strokeStyle = a.color; ctx.lineWidth = a.lead?1.7:1.1; ctx.stroke();
   const blink = .35 + .65*Math.abs(Math.sin(simT*2.6 + w.phase));
   ctx.beginPath(); ctx.fillStyle = a.color; ctx.globalAlpha = blink;
-  ctx.arc(bx+fs*.58, by+bh/2, fs*.21, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.arc(bx+fs*.58, by+bh/2, fs*.2, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
   ctx.fillStyle = a.lead ? "#fde68a" : "#eaf1ff";
   ctx.textAlign = "left"; ctx.textBaseline = "middle";
   ctx.fillText(label, bx+fs*.95, by+bh/2+1);
-  ctx.restore();
-  if (a.lead) drawTV(pos);
-}
-function drawTV(pos){
-  /* Bảng TV trên đầu Orion, chữ trạng thái xoay vòng */
-  const idx = Math.floor(simT/2.6) % TV_LINES.length;
-  const text = TV_LINES[idx];
-  ctx.save();
-  const fs = Math.max(11.5, Math.min(15, pos.u*.5));
-  ctx.font = "700 "+fs+"px 'Be Vietnam Pro',sans-serif";
-  const tw = ctx.measureText(text).width;
-  const bw = tw + fs*3.1, bh = fs*2.05;
-  const bx = pos.x - bw/2, by = pos.y - bh - 78;
-  ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 18;
-  ctx.fillStyle = "rgba(10,14,30,.94)";
-  roundRectPath(bx, by, bw, bh, 10); ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.strokeStyle = "rgba(251,191,36,.75)"; ctx.lineWidth = 1.4; ctx.stroke();
-  /* chấm LIVE + 3 chấm đang chạy nối tiếp */
-  const blink = .3 + .7*Math.abs(Math.sin(simT*3.4));
-  ctx.beginPath(); ctx.fillStyle = "#f43f5e"; ctx.globalAlpha = blink;
-  ctx.arc(bx+fs*.85, by+bh/2, fs*.3, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
-  ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-  ctx.fillText(text, bx+fs*1.5, by+bh/2+1);
-  for (let i=0;i<3;i++){
-    const ph = (simT*2.2 - i*.33) % 1.65;
-    const on = ph < .55 ? Math.sin(ph/.55*Math.PI) : 0;
-    ctx.beginPath(); ctx.fillStyle = "#fbbf24";
-    ctx.globalAlpha = .25 + .75*on;
-    ctx.arc(bx+bw-fs*1.55+i*fs*.52, by+bh/2 - on*3.5, fs*.17*(1+on*.25), 0, Math.PI*2); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  /* thanh tiến trình */
-  const prog = (simT % 2.6) / 2.6;
-  ctx.fillStyle = "rgba(251,191,36,.18)";
-  roundRectPath(bx+8, by+bh-6, bw-16, 3, 2); ctx.fill();
-  ctx.fillStyle = "#fbbf24";
-  roundRectPath(bx+8, by+bh-6, (bw-16)*prog, 3, 2); ctx.fill();
-  /* chân nối xuống nameplate */
-  ctx.strokeStyle = "rgba(251,191,36,.55)"; ctx.lineWidth = 1.4;
-  ctx.beginPath(); ctx.moveTo(pos.x, by+bh); ctx.lineTo(pos.x, by+bh+16); ctx.stroke();
   ctx.restore();
 }
 
@@ -756,11 +839,16 @@ function drawPlatform(){
   ctx.shadowColor = "rgba(34,211,238,.35)"; ctx.shadowBlur = 42;
   poly([a,b,c,e], "#16244a");
   ctx.restore();
-  const c0=proj(WORLD.w+.7,WORLD.h+.7,-t), e0=proj(-.7,WORLD.h+.7,-t), b0=proj(WORLD.w+.7,-.7,-t);
-  poly([e,c,c0,e0], "#0b1734");
-  poly([b,c,c0,b0], "#101f42");
+  const a0=proj(-.7,-.7,-t), b0=proj(WORLD.w+.7,-.7,-t), c0=proj(WORLD.w+.7,WORLD.h+.7,-t), e0=proj(-.7,WORLD.h+.7,-t);
+  if (Math.cos(view.az) >= 0) poly([e,c,c0,e0], "#0b1734"); else poly([a,b,b0,a0], "#0d1a38");
+  if (Math.sin(view.az) >= 0) poly([b,c,c0,b0], "#101f42"); else poly([a,e,e0,a0], "#0e1c3d");
   ctx.strokeStyle = "rgba(103,232,249,.5)"; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.moveTo(e[0],e[1]); ctx.lineTo(c[0],c[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+  ctx.beginPath();
+  if (Math.cos(view.az) >= 0){ ctx.moveTo(e[0],e[1]); ctx.lineTo(c[0],c[1]); }
+  else { ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); }
+  if (Math.sin(view.az) >= 0){ ctx.moveTo(b[0],b[1]); ctx.lineTo(c[0],c[1]); }
+  else { ctx.moveTo(a[0],a[1]); ctx.lineTo(e[0],e[1]); }
+  ctx.stroke();
 }
 function drawFloors(){
   /* hành lang */
@@ -854,10 +942,13 @@ function drawScene(){
   /* đèn trần phát sáng */
   ROOMS.forEach(r=> lampGlow(r.x+r.w/2, r.y+r.h/2, 2.0, r.color, 2.6));
   /* nội thất + nhân vật theo độ sâu */
-  const items = FURNITURE.map(f=>({d:f.d, fn:f.fn}));
-  walkers.forEach(w=> items.push({d:w.x+w.y+.35, fn:()=>{ w._pos = drawPerson(w); }}));
+  const items = FURNITURE.map(f=>({d:depthOf(f.x,f.y), fn:f.fn}));
+  walkers.forEach(w=> items.push({d:depthOf(w.x,w.y)+.3, fn:()=>{ w._pos = drawPerson(w); }}));
   items.sort((a,b)=>a.d-b.d).forEach(it=>it.fn());
-  walkers.forEach(w=>{ if (w._pos) drawNameplate(w, w._pos); });
+  /* board/nameplate: con ở xa vẽ trước, con gần vẽ sau (nằm trên) */
+  walkers.filter(w=>w.isAgent && w._pos)
+    .sort((a,b)=>depthOf(a.x,a.y)-depthOf(b.x,b.y))
+    .forEach(w=> drawAgentBoard(w, w._pos));
   drawRoomLabels();
 }
 /* ================= Vòng lặp ================= */
@@ -868,6 +959,8 @@ function loop(ts){
   view.zoom += (view.tZoom-view.zoom)*.07;
   view.panX += (view.tPanX-view.panX)*.07;
   view.panY += (view.tPanY-view.panY)*.07;
+  view.az += (view.tAz-view.az)*.09;
+  view.pitch += (view.tPitch-view.pitch)*.09;
   if (playing){
     simT += dt;
     walkers.forEach(w=>updateWalker(w, dt));
@@ -888,16 +981,16 @@ function toast(msg){
 }
 function focusRoom(id){
   selectedRoom = id;
+  view.tAz = AZ0; view.tPitch = PITCH0;   /* về góc mặc định để zoom đúng phòng */
   document.querySelectorAll("#filters button").forEach(b=>
     b.classList.toggle("active", b.dataset.room === (id || "all")));
   if (!id){ view.tZoom = 1; view.tPanX = 0; view.tPanY = 0; return; }
   const r = ROOMS.find(r=>r.id===id);
   view.tZoom = 1.55;
   /* đưa tâm phòng về giữa khung hình */
-  const cx = (WORLD.w-WORLD.h)/2, cy = (WORLD.w+WORLD.h)/4;
   const rx = r.x+r.w/2, ry = r.y+r.h/2;
-  view.tPanX = -(((rx-ry)-cx) * U * view.tZoom);
-  view.tPanY = -(((rx+ry)/2-cy) * U * view.tZoom) + H*.06;
+  view.tPanX = -(((rx-ry) - (WORLD.w-WORLD.h)/2) * U * view.tZoom);
+  view.tPanY = -(((rx+ry-WORLD.w/2-WORLD.h/2)/2) * U * view.tZoom) + H*.06;
 }
 const filtersEl = document.getElementById("filters");
 function addFilter(id, label, color){
@@ -939,23 +1032,51 @@ document.getElementById("btnZoomOut").addEventListener("click", ()=>{
   if (view.tZoom <= 1.01){ view.tPanX = 0; view.tPanY = 0; }
 });
 document.getElementById("btnReset").addEventListener("click", ()=>{
-  focusRoom(null); toast("Về toàn cảnh");
+  focusRoom(null); toast("Về toàn cảnh, góc nhìn mặc định");
 });
+function rotateBy(deg){
+  view.tAz = Math.max(AZ_MIN, Math.min(AZ_MAX, view.tAz + deg*Math.PI/180));
+  const rel = Math.round((view.tAz-AZ0)*180/Math.PI);
+  toast("Xoay văn phòng "+(rel>0?"+":"")+rel+"° — kéo ngang để xoay tiếp");
+}
+document.getElementById("btnRotL").addEventListener("click", ()=> rotateBy(-22));
+document.getElementById("btnRotR").addEventListener("click", ()=> rotateBy(22));
 document.getElementById("btnFull").addEventListener("click", ()=>{
   const el = document.getElementById("stageWrap");
   if (document.fullscreenElement) document.exitFullscreen();
   else if (el.requestFullscreen) el.requestFullscreen();
 });
-/* kéo để di chuyển cảnh khi đã zoom */
-let dragging = null;
-canvas.addEventListener("pointerdown", e=>{ dragging = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
-canvas.addEventListener("pointermove", e=>{
-  if (!dragging) return;
-  view.tPanX += e.clientX - dragging[0];
-  view.tPanY += e.clientY - dragging[1];
-  dragging = [e.clientX, e.clientY];
+/* Kéo để xoay 3D: ngang = xoay quanh trục đứng, dọc = nghiêng góc nhìn.
+   Cảm ứng: 1 ngón xoay, 2 ngón chụm/mở để zoom. */
+const pointers = new Map();
+let pinchDist = 0;
+canvas.addEventListener("pointerdown", e=>{
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  canvas.setPointerCapture(e.pointerId);
+  if (pointers.size === 2){
+    const pts = [...pointers.values()];
+    pinchDist = Math.hypot(pts[0][0]-pts[1][0], pts[0][1]-pts[1][1]);
+  }
 });
-canvas.addEventListener("pointerup", ()=> dragging = null);
+canvas.addEventListener("pointermove", e=>{
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 2){
+    const pts = [...pointers.values()];
+    const d = Math.hypot(pts[0][0]-pts[1][0], pts[0][1]-pts[1][1]);
+    if (pinchDist > 0)
+      view.tZoom = Math.max(.72, Math.min(2.4, view.tZoom * d/pinchDist));
+    pinchDist = d;
+    return;
+  }
+  const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
+  view.tAz = Math.max(AZ_MIN, Math.min(AZ_MAX, view.tAz + dx*.0052));
+  view.tPitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, view.tPitch + dy*.0016));
+});
+function endPointer(e){ pointers.delete(e.pointerId); pinchDist = 0; }
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", endPointer);
 canvas.addEventListener("wheel", e=>{
   e.preventDefault();
   view.tZoom = Math.max(.72, Math.min(2.4, view.tZoom * (e.deltaY < 0 ? 1.09 : .92)));
@@ -1011,6 +1132,78 @@ requestAnimationFrame(()=> setTimeout(()=>{
   document.getElementById("donutArc2").style.transform = "rotate(241deg)";
   document.getElementById("donutArc2").style.transformOrigin = "62px 62px";
 }, 120));
+
+/* ================= Panel từ thẻ số liệu header ================= */
+const PANELS = {
+  wait: {
+    title: "▤ Chờ Long duyệt",
+    sub: "2 việc đang chờ Long duyệt — duyệt mới gửi, đội không tự gửi ra ngoài.",
+    sections: [
+      {h:"Cần Long duyệt", items:[
+        {ic:"◎", t:"Nháp chào khách Facebook của Iris", st:["wait","Chờ duyệt"],
+         p:"Iris lùng bài/nhóm Facebook công khai tìm buyer cần sourcing từ Việt Nam, soạn sẵn comment/tin chào Philip Tran cho từng lead. Long duyệt nội dung mới đăng/gửi, không spam, không nhắn hàng loạt."},
+        {ic:"✉", t:"Email chào buyer của Piper", st:["wait","Chờ duyệt"],
+         p:"Piper tìm công ty nhập khẩu/brand (Mỹ/EU/Úc), thẩm định buyer mạnh hay yếu, đáng tin không, rồi soạn nguyên văn email chào dịch vụ sourcing. Long duyệt buyer + nội dung trước từng email, tuyệt đối không tự gửi."},
+      ]},
+      {h:"Kết nối đang chờ", items:[
+        {ic:"✉", t:"Outlook mail công ty — chưa kết nối", st:["info","Chờ kết nối"],
+         p:"Long đăng nhập mail công ty qua link Connect Outlook Mail đã gửi thì Piper mới gửi được email buyer (vẫn phải Long duyệt trước từng email)."},
+        {ic:"◎", t:"Facebook — đã chốt không kết nối", st:["done","Đã chốt"],
+         p:"Profile Facebook nằm trong Meta Account khác, Long quyết không chuyển. Iris lùng bài/nhóm công khai là đủ, không cần kết nối nữa."},
+      ]},
+    ]
+  },
+  run: {
+    title: "⚡ Đang chạy · 6 agent",
+    sub: "Cả đội đang làm việc theo lịch mỗi ngày. Việc khó hoặc giá ngoài package sẽ báo Long trước.",
+    sections: [{h:"Nhân viên đang chạy", items: AGENTS.map(a=>({
+      ic:a.name[0], t:a.name+(a.lead?" · LEAD":""), st:["run","Đang chạy"], p:a.role
+    }))}]
+  },
+  done: {
+    title: "✓ Hoàn thành · 4 gig live",
+    sub: "4 gig Fiverr đã live, sẵn sàng nhận đơn đầu tiên. Chưa có đơn, chưa chi tiền.",
+    sections: [
+      {h:"Gig Fiverr đang live", items:[
+        {ic:"♛", t:"Sourcing nến · gốm · thủ công tại Việt Nam", st:["done","Live"],
+         p:"Package 25 / 45 / 75 USD — tìm suppliers kèm MOQ/giá/lead time, costing theo ảnh + size + số lượng."},
+        {ic:"⬡", t:"Xếp container 3D 20DC · 40DC · 40HC", st:["done","Live"],
+         p:"Package 15 / 25 / 40 USD — phương án xếp hàng trực quan, so sánh loại container."},
+        {ic:"▣", t:"Website / web app đơn giản cho doanh nghiệp", st:["done","Live"],
+         p:"Package 25 / 50 / 90 USD — landing page, catalog sản phẩm, công cụ tương tác nhỏ."},
+        {ic:"♛", t:"Sourcing nội thất · decor · pet products", st:["done","Live"],
+         p:"Package 25 / 45 / 75 USD — sourcing + product development tại Việt Nam."},
+      ]},
+      {h:"Đã xong khác", items:[
+        {ic:"✓", t:"Seller profile Philip Tran + xác minh danh tính Fiverr", st:["done","Xong"],
+         p:"Đã xác minh thuế, điện thoại, danh tính; inbox lừa đảo file HTML đã report + block."},
+        {ic:"✓", t:"Văn phòng AI 3D này", st:["done","Xong"],
+         p:"Kéo ngang để xoay văn phòng, bấm thẻ số liệu để xem chi tiết, board trên đầu từng agent cho biết nó đang làm gì."},
+      ]},
+    ]
+  },
+};
+const modalBackdrop = document.getElementById("modalBackdrop");
+function openPanel(key){
+  const panel = PANELS[key];
+  if (!panel) return;
+  document.getElementById("modalTitle").textContent = panel.title;
+  document.getElementById("modalSub").textContent = panel.sub;
+  document.getElementById("modalBody").innerHTML = panel.sections.map(sec=>
+    "<h3>"+sec.h+"</h3>" + sec.items.map(it=>
+      '<div class="mitem"><div class="mic">'+it.ic+'</div>' +
+      '<div class="mtx"><b>'+it.t+'</b><p>'+it.p+'</p></div>' +
+      '<span class="mst '+it.st[0]+'">'+it.st[1]+'</span></div>').join("")
+  ).join("");
+  modalBackdrop.classList.add("show");
+  document.getElementById("modalClose").focus();
+}
+function closePanel(){ modalBackdrop.classList.remove("show"); }
+document.querySelectorAll(".stat[data-panel]").forEach(b=>
+  b.addEventListener("click", ()=> openPanel(b.dataset.panel)));
+document.getElementById("modalClose").addEventListener("click", closePanel);
+modalBackdrop.addEventListener("click", e=>{ if (e.target === modalBackdrop) closePanel(); });
+document.addEventListener("keydown", e=>{ if (e.key === "Escape") closePanel(); });
 </script>
 </body>
 </html>
