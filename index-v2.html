@@ -223,6 +223,41 @@
   .appr-draft.show{display:block}
   .appr-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:90;opacity:0;pointer-events:none;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;text-align:center;background:rgba(8,15,34,.95);border:1px solid rgba(52,211,153,.6);color:#eafff5;transition:.3s;max-width:92%}
   .appr-toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== Báo cáo theo kỳ từng cán bộ ===== */
+  .report{margin-top:14px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  .report-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .report-head h2{font-size:17.5px;font-weight:800}
+  .report-head h2 span{color:var(--cyan)}
+  .report-head .upd{margin-left:auto;font-size:12px;font-weight:700;color:#c7d5f2;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(96,165,250,.08)}
+  .report-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}
+  .report-tabs button{padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:700;color:#c7d5f2;background:rgba(13,23,48,.85);border:1px solid var(--line);transition:.2s}
+  .report-tabs button:hover{color:#fff;border-color:rgba(34,211,238,.55)}
+  .report-tabs button.active{color:#06101f;border-color:transparent;background:linear-gradient(92deg,var(--cyan),#818cf8 55%,var(--pink));box-shadow:0 4px 18px rgba(99,102,241,.45)}
+  .report-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0 4px}
+  .report-scroll{overflow-x:auto;margin-top:8px}
+  table.report-table{width:100%;border-collapse:collapse;font-size:13px;min-width:880px}
+  .report-table th{text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:9px 10px;border-bottom:1px solid rgba(120,160,255,.22);white-space:nowrap}
+  .report-table td{padding:10px;border-bottom:1px solid rgba(120,160,255,.09);vertical-align:top;line-height:1.5;color:#dbe7ff}
+  .report-table tr:last-child td{border-bottom:0}
+  .report-table td.num,.report-table th.num{text-align:center;white-space:nowrap;font-weight:700}
+  .report-table .who b{font-size:14px;white-space:nowrap}
+  .report-table .who small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+  .kpi-bar{height:8px;border-radius:99px;background:rgba(120,160,255,.14);overflow:hidden;min-width:110px;margin-top:5px}
+  .kpi-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(92deg,var(--cyan),var(--green))}
+  .report-empty{padding:22px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7;border:1px dashed rgba(120,160,255,.3);border-radius:14px;margin-top:10px}
+  .report-empty b{color:#fff}
+  .daily-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px}
+  .daily-card{border:1px solid rgba(120,160,255,.14);border-radius:14px;padding:13px 15px;background:rgba(8,15,34,.55)}
+  .daily-card h4{font-size:14px;font-weight:800;margin-bottom:7px}
+  .daily-card ul{list-style:none}
+  .daily-card li{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.5;color:#dbe7ff;padding:5px 0;border-bottom:1px solid rgba(120,160,255,.07)}
+  .daily-card li:last-child{border-bottom:0}
+  .st-chip{flex:none;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;margin-top:1px}
+  .st-chip.done{color:#06101f;background:var(--green)}
+  .st-chip.run{color:var(--cyan);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.45)}
+  .st-chip.wait{color:var(--violet);background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.45)}
+  .report h3.sub{font-size:13px;font-weight:800;letter-spacing:.4px;color:var(--muted);text-transform:uppercase;margin:20px 0 2px}
   footer{max-width:1720px;margin:16px auto 0;text-align:center;font-size:12px;color:#5f7099}
   @media(max-width:1180px){
     .board-grid{grid-template-columns:1fr 1fr}
@@ -336,6 +371,16 @@
       </div>
     </div>
     <p class="foot" id="boardFoot">Hoàn thành hôm nay: 15 việc thật (4 gig live + 4 comment Iris + 2 bài Hana đã đăng chờ admin + 3 group Thái đã join + demo Kai + template Quinn). % = hoàn thành / (hoàn thành + chờ duyệt). Thẻ “Cần duyệt” còn 3 việc — Long duyệt mới gửi, không tự gửi.</p>
+  </section>
+
+  <!-- BÁO CÁO THEO KỲ TỪNG CÁN BỘ + DAILY TASK -->
+  <section class="report" id="reportSection">
+    <div class="report-head">
+      <h2 id="reportTitle">Báo cáo <span>· từng cán bộ</span></h2>
+      <span class="upd" id="reportUpdated">Cập nhật: 22/12/2026</span>
+    </div>
+    <div class="report-tabs" id="reportTabs"></div>
+    <div id="reportBody"></div>
   </section>
 </main>
 
@@ -1521,6 +1566,115 @@ document.getElementById("modalClose").addEventListener("click", closePanel);
 modalBackdrop.addEventListener("click", e=>{ if (e.target === modalBackdrop) closePanel(); });
 document.addEventListener("keydown", e=>{ if (e.key === "Escape") closePanel(); });
 
+
+/* ================= BÁO CÁO THEO KỲ TỪNG CÁN BỘ =================
+   Số liệu thật, không bịa. Cập nhật tại đây mỗi tối (Philip Lead báo cáo 21:17):
+   sửa REPORT.updated + rows của kỳ daily, khi hết kỳ weekly/monthly/quý/giữa năm/năm
+   thì điền rows cho kỳ đó và bỏ cờ empty. Doanh thu chỉ tính tiền đã nhận thật.
+   KPI: mỗi cán bộ >= 1.000.000 VNĐ/tháng tiền đã nhận; tháng đầu 22/12/2026-22/01/2027. */
+const REPORT = {
+  updated: "22/12/2026",
+  periods: [
+    {id:"daily",   vi:"Daily",     en:"Daily",      endVi:"22/12/2026", endEn:"22 Dec 2026", empty:false},
+    {id:"weekly",  vi:"Weekly",    en:"Weekly",     endVi:"28/12/2026", endEn:"28 Dec 2026", empty:true},
+    {id:"monthly", vi:"Monthly",   en:"Monthly",    endVi:"22/01/2027 (kỳ KPI đầu)", endEn:"22 Jan 2027 (first KPI month)", empty:true},
+    {id:"quarter", vi:"Quý",       en:"Quarterly",  endVi:"Q1/2027 (31/03/2027)", endEn:"Q1 2027 (31 Mar 2027)", empty:true},
+    {id:"half",    vi:"Giữa năm",  en:"Half-year",  endVi:"30/06/2027", endEn:"30 Jun 2027", empty:true},
+    {id:"year",    vi:"Năm",       en:"Yearly",     endVi:"31/12/2027", endEn:"31 Dec 2027", empty:true}
+  ],
+  /* rows: [tên, vai VI, vai EN, task hôm nay VI, task EN, lead/bài đã gửi, phản hồi, đơn/CV, doanh thu VNĐ, KPI %] */
+  rows: [
+    ["Philip","Lead · canh Fiverr 24/7","Lead · Fiverr watch 24/7",
+     "Canh briefs/inbox/orders 4 gig; chặn lừa đảo file HTML; báo cáo cả đội 21:17",
+     "Watching briefs/inbox/orders on 4 gigs; blocking HTML-file scams; team report at 21:17",
+     "0 brief / 0 khách thật","0","0 đơn",0,0],
+    ["Iris","Lùng khách sourcing Facebook","Facebook sourcing client hunt",
+     "Comment chào 4 lead; 6 lead đã duyệt chờ gửi (thẻ duyệt)",
+     "4 outreach comments posted; 6 approved leads waiting to send (approval card)",
+     "4 comment đã gửi","0","0 đơn",0,0],
+    ["Piper","Buyer chuỗi >100 store","Retail chains >100 stores",
+     "6 email buyer đã duyệt chờ Long bấm Send Outlook; At Home chờ dán form",
+     "6 approved buyer emails awaiting Long to press Send in Outlook; At Home form pending",
+     "0 email đã gửi","0","0 đơn",0,0],
+    ["Kai","3D / container","3D / container",
+     "Demo container 3D v3 đã lên gallery gig container",
+     "3D container demo v3 live in the container gig gallery",
+     "1 demo gallery","—","0 đơn",0,0],
+    ["Quinn","Website / template","Website / template",
+     "Template catalog xong; comment Ceramic Club; 7 lead chờ gửi (thẻ duyệt)",
+     "Catalog template done; Ceramic Club comment posted; 7 leads waiting to send (approval card)",
+     "1 comment đã gửi","0","0 đơn",0,0],
+    ["Rex","Số liệu + cải tiến gig","Data + gig improvement",
+     "Hỗ trợ số liệu KPI cho Philip Lead; đề xuất cải tiến gig",
+     "KPI data support for Philip Lead; gig improvement proposals",
+     "—","—","0 đơn",0,0],
+    ["Hana","Headhunt Concentrix ⭐","Concentrix headhunting ⭐",
+     "Join 20 group hôm nay (10 đã xác nhận + 10 đang join); 2 bài JD: 1 published, 1 chờ admin duyệt",
+     "Joining 20 groups today (10 confirmed + 10 in progress); 2 JD posts: 1 published, 1 awaiting admin",
+     "2 bài JD đã đăng","0 comment","0 CV",0,0]
+  ],
+  /* daily task: [tên, [[trạng thái done|run|wait, việc VI, việc EN], ...]] */
+  daily: [
+    ["Philip",[["run","Canh Fiverr mỗi 3 giờ, 4 gig live, 0 đơn","Fiverr watch every 3 hours, 4 gigs live, 0 orders"],
+               ["wait","Báo cáo cả đội 21:17 tối nay","Team report tonight at 21:17"]]],
+    ["Iris",[["done","4 comment chào lead đã gửi","4 outreach comments posted"],
+             ["wait","6 lead đã duyệt chờ gửi — cần Long bấm duyệt thẻ","6 approved leads waiting — needs Long to approve the card"]]],
+    ["Piper",[["done","Thẩm định buyer >100 store + soạn email","Vetted >100-store buyers + drafted emails"],
+              ["wait","6 email chờ Long bấm Send Outlook; At Home chờ dán form","6 emails awaiting Long's Send; At Home form pending"]]],
+    ["Kai",[["done","Demo 3D v3 lên gallery gig container","3D demo v3 in container gig gallery"],
+            ["run","Sản phẩm 3D/render tiếp theo + video TikTok cùng Quinn","Next 3D product/render + TikTok videos with Quinn"]]],
+    ["Quinn",[["done","Template catalog + comment Ceramic Club","Catalog template + Ceramic Club comment"],
+              ["wait","7 lead website chờ gửi — cần Long bấm duyệt thẻ","7 website leads waiting — needs Long to approve the card"]]],
+    ["Rex",[["run","Số liệu gig + 1 đề xuất cải tiến/ngày cho Philip","Gig data + 1 improvement proposal/day for Philip"]]],
+    ["Hana",[["done","Bài JD Thái đã published","Thai JD post published"],
+             ["run","Join 20 group hôm nay (10 xác nhận + 10 đang join)","Joining 20 groups today (10 confirmed + 10 in progress)"],
+             ["wait","Bài JD Trung chờ admin duyệt; mai đăng 4 bài theo lịch","Chinese JD awaiting admin; 4 posts scheduled tomorrow"]]]
+  ]
+};
+let reportPeriod = "daily";
+function renderReport(){
+  const tabs = document.getElementById("reportTabs");
+  const body = document.getElementById("reportBody");
+  if (!tabs || !body) return;
+  document.getElementById("reportTitle").innerHTML =
+    L("Báo cáo <span>· từng cán bộ</span>","Reports <span>· per agent</span>");
+  document.getElementById("reportUpdated").textContent =
+    L("Cập nhật: ","Updated: ") + REPORT.updated;
+  tabs.innerHTML = REPORT.periods.map(p =>
+    '<button type="button" data-period="'+p.id+'" class="'+(p.id===reportPeriod?"active":"")+'">'+
+    (LANG==="en"?p.en:p.vi)+'</button>').join("");
+  tabs.querySelectorAll("button").forEach(b =>
+    b.addEventListener("click", ()=>{ reportPeriod = b.dataset.period; renderReport(); }));
+  const per = REPORT.periods.find(p => p.id === reportPeriod);
+  if (per.empty){
+    body.innerHTML = '<div class="report-empty">'+
+      L("Chưa có dữ liệu — kỳ đầu kết thúc <b>"+per.endVi+"</b>.<br>Doanh thu lũy kế tới "+REPORT.updated+": <b>0 VNĐ</b> (chưa cán bộ nào có tiền đã nhận). Số kỳ này sẽ chốt khi hết kỳ, không ghi trước.",
+        "No data yet — the first period ends <b>"+per.endEn+"</b>.<br>Cumulative revenue to "+REPORT.updated+": <b>VND 0</b> (no agent has received money yet). This period is closed at period end, not filled in advance.")+
+      '</div>';
+    return;
+  }
+  const head = ["Cán bộ|Agent","Task hôm nay|Today's task","Lead/bài đã gửi|Sent","Phản hồi|Replies","Đơn/CV|Orders/CVs","Doanh thu đã nhận|Revenue received","KPI 1.000.000/tháng|KPI VND 1,000,000/mo"]
+    .map((h,i)=>'<th class="'+(i>=2&&i<=5?"num":"")+'">'+h.split("|")[LANG==="en"?1:0]+'</th>').join("");
+  const rows = REPORT.rows.map(r =>
+    '<tr><td class="who"><b>'+r[0]+'</b><small>'+(LANG==="en"?r[2]:r[1])+'</small></td>'+
+    '<td>'+(LANG==="en"?r[4]:r[3])+'</td>'+
+    '<td class="num">'+r[5]+'</td><td class="num">'+r[6]+'</td><td class="num">'+r[7]+'</td>'+
+    '<td class="num">'+r[8].toLocaleString("vi-VN")+' VNĐ</td>'+
+    '<td>'+r[9]+'%<div class="kpi-bar"><i style="width:'+Math.min(100,r[9])+'%"></i></div></td></tr>').join("");
+  const chip = st => st==="done" ? L("Xong","Done") : st==="run" ? L("Đang làm","Doing") : L("Chờ","Waiting");
+  const daily = REPORT.daily.map(d =>
+    '<div class="daily-card"><h4>'+d[0]+'</h4><ul>'+
+    d[1].map(t=>'<li><span class="st-chip '+t[0]+'">'+chip(t[0])+'</span><span>'+(LANG==="en"?t[2]:t[1])+'</span></li>').join("")+
+    '</ul></div>').join("");
+  body.innerHTML =
+    '<p class="report-note">'+L(
+      "Số thật ngày "+REPORT.updated+" — doanh thu chỉ tính tiền đã nhận (bank/PayPal/Fiverr thực nhận). Kỳ KPI đầu: 22/12/2026 → 22/01/2027.",
+      "Real figures for "+REPORT.updated+" — revenue counts only money actually received (bank/PayPal/Fiverr net). First KPI month: 22 Dec 2026 → 22 Jan 2027.")+'</p>'+
+    '<div class="report-scroll"><table class="report-table"><thead><tr>'+head+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<h3 class="sub">'+L("Daily task hôm nay","Today's daily tasks")+'</h3>'+
+    '<div class="daily-grid">'+daily+'</div>';
+}
+
 /* ================= Áp dụng ngôn ngữ ================= */
 function applyLanguage(){
   document.documentElement.lang = LANG;
@@ -1536,6 +1690,7 @@ function applyLanguage(){
   renderFilters();
   renderTimeline();
   renderBoard();
+  renderReport();
   setPlaying(playing);
   updateWaitCount();
   if (currentPanelKey && modalBackdrop.classList.contains("show")){
