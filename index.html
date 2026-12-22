@@ -331,7 +331,7 @@
       </div>
     </div>
     <p class="foot">4 gig Fiverr đang live: sourcing nến/gốm/thủ công · xếp container 3D · website/app · nội thất/decor/pet.
-    Iris đã trình 5 lead Facebook + Piper đã trình 3 email buyer ở thẻ “Cần duyệt” (8 việc) — Long duyệt mới gửi, không tự gửi.</p>
+    Iris đã trình 5 lead Facebook + Piper đã trình 3 email buyer ở thẻ “Cần duyệt” (còn 7 việc chờ duyệt; Dang Tien đã duyệt 22/12 14:46, chờ Long tự dán comment) — Long duyệt mới gửi, không tự gửi.</p>
   </section>
 </main>
 
@@ -356,7 +356,7 @@
 "use strict";
 /* ================= BẢNG DUYỆT (cập nhật tại đây khi có nháp thật) =================
    Mỗi mục: id (duy nhất, vd "iris-20261222-1"), agent, title,
-   status: "pending" (chờ Long duyệt, tính vào thẻ Cần duyệt) | "running" (đang làm),
+   status: "pending" (chờ Long duyệt, tính vào thẻ Cần duyệt) | "approved" (đã duyệt, chờ thực hiện) | "running" (đang làm),
    summary (tóm tắt/thẩm định), draft (nguyên văn nháp, có thể rỗng),
    link (lead/buyer, có thể rỗng), created ("22/12/2026 14:11").
    Khi nháp xong: đổi status "running" -> "pending", điền summary/draft/link/created,
@@ -365,8 +365,8 @@
    để Long dán vào chat Muse. Lưu ý: trong draft tránh chuỗi đóng thẻ script. */
 const APPROVALS = [
   {id:"iris-dangtien-20261222", agent:"Iris", title:"Dang Tien — tìm nhà cung cấp sỉ phụ kiện chó mèo (bài 19/12/2026) ⭐",
-   status:"pending",
-   summary:"Nhu cầu (theo tóm tắt tìm kiếm): chuẩn bị mở shop online/sàn bán đồ chó mèo, tìm nhà cung cấp sỉ phụ kiện hợp tác lâu dài; 25 comment, 10 like. Độ mới: bài 19/12/2026, mới nhất trong 5 lead, ưu tiên. ⚠️ Chưa trích được caption gốc — Long mở link kiểm tra nguyên văn bài trước khi gửi nháp.",
+   status:"approved",
+   summary:"✅ ĐÃ DUYỆT 22/12/2026 14:46 — chờ Long tự dán comment vì Facebook chưa kết nối, chưa gửi. Nhu cầu (theo tóm tắt tìm kiếm): chuẩn bị mở shop online/sàn bán đồ chó mèo, tìm nhà cung cấp sỉ phụ kiện hợp tác lâu dài; 25 comment, 10 like. Độ mới: bài 19/12/2026, mới nhất trong 5 lead, ưu tiên. ⚠️ Chưa trích được caption gốc — Long mở link kiểm tra nguyên văn bài trước khi gửi nháp.",
    draft:"Chào bạn, mình là Philip Tran, làm sourcing ở Việt Nam (furniture/home decor/pet products, candle, ceramic, handicraft). Nếu bạn đang tìm nguồn sỉ phụ kiện chó mèo lâu dài, mình có thể hỗ trợ tìm xưởng/nhà cung cấp phù hợp, so sánh báo giá và theo mẫu. Bạn gửi mình danh mục sản phẩm + số lượng dự kiến + mức giá mục tiêu, mình kiểm tra nguồn rồi báo lại cụ thể nhé.", link:"https://www.facebook.com/groups/thucanphukienpet/permalink/28833594802980781/", created:"22/12/2026 14:12"},
   {id:"iris-thuyduong-20261222", agent:"Iris", title:"Thùy Dương — buyer quốc tế tìm outdoor furniture/home decor/handicraft (bài 08/12/2026)",
    status:"pending",
@@ -1275,20 +1275,23 @@ const APPR_BADGE = {
 };
 function apprItemHtml(a){
   const dec = apprDecisions[a.id];
-  const badge = a.status === "running"
+  const badge = a.status === "approved"
+    ? '<span class="mst approved">Đã duyệt</span>'
+    : a.status === "running"
     ? '<span class="mst run">Đang làm</span>'
     : (dec ? '<span class="mst '+APPR_BADGE[dec.act][0]+'">'+APPR_BADGE[dec.act][1]+'</span>'
            : '<span class="mst wait">Chờ duyệt</span>');
   const link = (a.link && /^https?:\/\//i.test(a.link))
     ? '<a class="appr-link" href="'+escHtml(a.link)+'" target="_blank" rel="noopener noreferrer">Mở lead/buyer: '+escHtml(a.link)+'</a>' : "";
   let actions = "", draftBox = "";
-  if (a.status === "pending"){
+  if (a.status === "pending" || a.status === "approved"){
     const open = apprOpenDraftId === a.id;
     actions = '<div class="appr-actions">' +
       '<button type="button" class="btn-draft" data-appr="draft" data-id="'+escHtml(a.id)+'">'+(open ? "Ẩn nháp" : "Xem nháp")+'</button>' +
+      (a.status === "pending" ?
       '<button type="button" class="btn-approve" data-appr="approved" data-id="'+escHtml(a.id)+'">Duyệt</button>' +
       '<button type="button" class="btn-revise" data-appr="revise" data-id="'+escHtml(a.id)+'">Yêu cầu sửa</button>' +
-      '<button type="button" class="btn-reject" data-appr="rejected" data-id="'+escHtml(a.id)+'">Từ chối</button>' +
+      '<button type="button" class="btn-reject" data-appr="rejected" data-id="'+escHtml(a.id)+'">Từ chối</button>' : "") +
       '</div>';
     draftBox = '<pre class="appr-draft'+(open ? " show" : "")+'">'+escHtml(a.draft || "Chưa có nội dung nháp.")+'</pre>';
   }
@@ -1299,6 +1302,7 @@ function apprItemHtml(a){
 }
 function renderApprovals(){
   const pending = APPROVALS.filter(a => a.status === "pending");
+  const approved = APPROVALS.filter(a => a.status === "approved");
   const running = APPROVALS.filter(a => a.status === "running");
   const n = apprPendingCount();
   document.getElementById("modalTitle").textContent = "▤ Chờ Long duyệt";
@@ -1312,6 +1316,7 @@ function renderApprovals(){
       : '<div class="mitem"><div class="mic">✓</div><div class="mtx"><b>Chưa có việc chờ duyệt</b>' +
         '<p>Iris/Piper đang làm, nháp xong sẽ hiện ở đây và gửi chat cho Long.</p></div>' +
         '<span class="mst info">Trống</span></div>') +
+    (approved.length ? "<h3>Đã duyệt — chờ thực hiện</h3>" + approved.map(apprItemHtml).join("") : "") +
     "<h3>Đang làm</h3>" +
     (running.length ? running.map(apprItemHtml).join("")
       : '<div class="mitem"><div class="mtx"><p>Không có mục đang làm.</p></div></div>') +
