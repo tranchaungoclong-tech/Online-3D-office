@@ -51,6 +51,10 @@
   .stat.run .ic{background:rgba(251,191,36,.16);color:var(--gold);border:1px solid rgba(251,191,36,.4)}
   .stat.wait .ic{background:rgba(167,139,250,.16);color:var(--violet);border:1px solid rgba(167,139,250,.4)}
   .stat.done .ic{background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.4)}
+  .lang-toggle{display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:rgba(13,23,48,.88);border:1px solid var(--line);color:#c7d5f2;font-weight:800;font-size:12px}
+  .lang-toggle span{padding:6px 10px;border-radius:999px;transition:.2s}
+  .lang-toggle span.active{color:#06101f;background:linear-gradient(92deg,var(--cyan),#818cf8 55%,var(--pink));box-shadow:0 4px 16px rgba(99,102,241,.45)}
+  .lang-toggle:hover{border-color:rgba(34,211,238,.65)}
   main{max-width:1720px;margin:14px auto 0}
   .stage-wrap{
     position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(120,160,255,.22);
@@ -250,36 +254,37 @@
   <div class="brand">
     <div class="logo">▦</div>
     <div>
-      <h1>Văn phòng AI</h1>
-      <p>Mỗi trạm sáng theo việc thật.</p>
+      <h1 data-i18n="brandTitle">Văn phòng AI</h1>
+      <p data-i18n="brandSub">Mỗi trạm sáng theo việc thật.</p>
     </div>
   </div>
   <nav class="tabs" id="tabs">
-    <button class="active" data-view="office">Văn phòng 3D</button>
-    <button data-view="routes">Sơ đồ tuyến</button>
-    <button data-view="timeline">Dòng thời gian</button>
+    <button class="active" data-view="office" data-i18n="tabOffice">Văn phòng 3D</button>
+    <button data-view="routes" data-i18n="tabRoutes">Sơ đồ tuyến</button>
+    <button data-view="timeline" data-i18n="tabTimeline">Dòng thời gian</button>
   </nav>
   <div class="stats">
-    <button type="button" class="stat run" data-panel="run" title="Xem 7 agent đang chạy"><div class="ic">⚡</div><div><small>Đang chạy</small><b>7</b></div><span class="chev">›</span></button>
-    <button type="button" class="stat wait" data-panel="wait" title="Xem việc chờ Long duyệt"><div class="ic">▤</div><div><small>Cần duyệt</small><b id="waitCount">0</b></div><span class="chev">›</span></button>
-    <button type="button" class="stat done" data-panel="done" title="Xem việc đã hoàn thành"><div class="ic">✓</div><div><small>Hoàn thành</small><b>4<em>67%</em></b></div><span class="chev">›</span></button>
+    <button type="button" class="stat run" data-panel="run" data-i18n-title="runTitle" title="Xem 7 agent đang chạy"><div class="ic">⚡</div><div><small data-i18n="running">Đang chạy</small><b>7</b></div><span class="chev">›</span></button>
+    <button type="button" class="stat wait" data-panel="wait" data-i18n-title="waitTitle" title="Xem việc chờ Long duyệt"><div class="ic">▤</div><div><small data-i18n="needsApproval">Cần duyệt</small><b id="waitCount">3</b></div><span class="chev">›</span></button>
+    <button type="button" class="stat done" data-panel="done" data-i18n-title="doneTitle" title="Xem việc đã hoàn thành hôm nay"><div class="ic">✓</div><div><small data-i18n="completedToday">Hoàn thành hôm nay</small><b><span id="doneCount">15</span><em id="donePct">83%</em></b></div><span class="chev">›</span></button>
   </div>
+  <button type="button" class="lang-toggle" id="langToggle" title="Chuyển ngôn ngữ / Switch language" aria-label="Chuyển ngôn ngữ / Switch language"><span data-lang-opt="vi" class="active">VIE</span><span data-lang-opt="en">EN</span></button>
 </header>
 
 <main>
   <section class="stage-wrap" id="stageWrap">
     <canvas id="scene"></canvas>
-    <div class="live-chip"><i></i>LIVE <span>· 7 agent đang làm việc · <span id="clock">--:--</span></span></div>
+    <div class="live-chip"><i></i>LIVE <span><span id="liveText">· 7 agent đang làm việc</span> · <span id="clock">--:--</span></span></div>
     <div class="controls">
-      <button id="btnPlay" title="Tạm dừng / chạy tiếp">⏸</button>
-      <button id="btnRotL" title="Xoay văn phòng sang trái">⟲</button>
-      <button id="btnRotR" title="Xoay văn phòng sang phải">⟳</button>
-      <button id="btnZoomIn" title="Phóng to">＋</button>
-      <button id="btnZoomOut" title="Thu nhỏ">－</button>
-      <button id="btnReset" title="Về toàn cảnh">⟲</button>
-      <button id="btnFull" title="Toàn màn hình">⛶</button>
+      <button id="btnPlay" data-i18n-title="playTitle" title="Tạm dừng / chạy tiếp">⏸</button>
+      <button id="btnRotL" data-i18n-title="rotLTitle" title="Xoay văn phòng sang trái">⟲</button>
+      <button id="btnRotR" data-i18n-title="rotRTitle" title="Xoay văn phòng sang phải">⟳</button>
+      <button id="btnZoomIn" data-i18n-title="zoomInTitle" title="Phóng to">＋</button>
+      <button id="btnZoomOut" data-i18n-title="zoomOutTitle" title="Thu nhỏ">－</button>
+      <button id="btnReset" data-i18n-title="resetTitle" title="Về toàn cảnh">⟲</button>
+      <button id="btnFull" data-i18n-title="fullTitle" title="Toàn màn hình">⛶</button>
     </div>
-    <div class="hint-chip"><b>Kéo ngang</b> để xoay 3D · kéo dọc nghiêng góc · lăn chuột zoom</div>
+    <div class="hint-chip" data-i18n-html="hint"><b>Kéo ngang</b> để xoay 3D · kéo dọc nghiêng góc · lăn chuột zoom</div>
     <div class="timeline" id="timeline"></div>
     <div class="toast" id="toast"></div>
   </section>
@@ -289,26 +294,26 @@
   <!-- BẢNG TASK DUY NHẤT: toàn bộ đội + việc + hiệu suất + tiến độ trong 1 page -->
   <section class="board" id="board">
     <div class="board-head">
-      <h2>Bảng việc cả đội <span>· 1 trang duy nhất</span></h2>
+      <h2 data-i18n-html="boardTitle">Bảng việc cả đội <span>· 1 trang duy nhất</span></h2>
       <div class="sum">
-        <span class="g">● 7 agent đang chạy</span>
-        <span class="v" id="waitSum">▤ 0 việc chờ Long duyệt</span>
-        <span>✓ 4 gig Fiverr đang live</span>
+        <span class="g" data-i18n="sumRun">● 7 agent đang chạy</span>
+        <span class="v" id="waitSum">▤ 3 việc chờ Long duyệt</span>
+        <span id="sumDone">✓ 15 việc hoàn thành hôm nay</span>
       </div>
     </div>
     <div class="board-grid">
       <div class="board-col">
-        <h3>Nhân viên đang chạy · 7/7</h3>
+        <h3 data-i18n="empHead">Nhân viên đang chạy · 7/7</h3>
         <div id="empList"></div>
       </div>
       <div class="board-col">
-        <h3>Việc nổi bật hôm nay</h3>
+        <h3 data-i18n="taskHead">Việc nổi bật hôm nay</h3>
         <div id="taskList"></div>
       </div>
       <div class="board-col">
-        <h3>Hiệu suất theo phòng</h3>
+        <h3 data-i18n="barHead">Hiệu suất theo phòng</h3>
         <div id="barList"></div>
-        <h3 style="margin-top:16px">Tiến độ hôm nay · 7 việc</h3>
+        <h3 style="margin-top:16px" id="progressTitle">Tiến độ hôm nay · 15 hoàn thành / 3 chờ duyệt</h3>
         <div class="donut-wrap">
           <div class="donut">
             <svg width="124" height="124" viewBox="0 0 124 124">
@@ -318,20 +323,19 @@
               <circle id="donutArc" cx="62" cy="62" r="50" fill="none" stroke="#34d399" stroke-width="14"
                       stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2"/>
             </svg>
-            <div class="mid"><b>67%</b><small>Hoàn thành</small></div>
+            <div class="mid"><b id="donutPct">83%</b><small data-i18n="completed">Hoàn thành</small></div>
           </div>
           <div class="legend">
-            <div><i style="background:#34d399"></i>Hoàn thành<b>4</b></div>
-            <div><i style="background:#fbbf24"></i>Đang chạy<b>7</b></div>
-            <div><i style="background:#60a5fa"></i>Đang chờ<b>0</b></div>
-            <div><i style="background:#a78bfa"></i>Chờ duyệt<b id="waitLegend">0</b></div>
-            <div><i style="background:#fb7185"></i>Lỗi<b>0</b></div>
+            <div><i style="background:#34d399"></i><span data-i18n="completedToday">Hoàn thành hôm nay</span><b id="doneLegend">15</b></div>
+            <div><i style="background:#fbbf24"></i><span data-i18n="running">Đang chạy</span><b>7</b></div>
+            <div><i style="background:#60a5fa"></i><span data-i18n="waiting">Đang chờ</span><b>0</b></div>
+            <div><i style="background:#a78bfa"></i><span data-i18n="awaitingApproval">Chờ duyệt</span><b id="waitLegend">3</b></div>
+            <div><i style="background:#fb7185"></i><span data-i18n="errors">Lỗi</span><b>0</b></div>
           </div>
         </div>
       </div>
     </div>
-    <p class="foot">4 gig Fiverr đang live: sourcing nến/gốm/thủ công · xếp container 3D · website/app · nội thất/decor/pet.
-    Thẻ “Cần duyệt” còn 3 việc chờ duyệt (1 lead Iris + 2 email buyer Piper) — Long duyệt mới gửi, không tự gửi. Mục đã duyệt/đã gửi không hiện nữa, record trong sổ outreach để báo cáo phản hồi/tỉ lệ ra đơn.</p>
+    <p class="foot" id="boardFoot">Hoàn thành hôm nay: 15 việc thật (4 gig live + 4 comment Iris + 2 bài Hana đã đăng chờ admin + 3 group Thái đã join + demo Kai + template Quinn). % = hoàn thành / (hoàn thành + chờ duyệt). Thẻ “Cần duyệt” còn 3 việc — Long duyệt mới gửi, không tự gửi.</p>
   </section>
 </main>
 
@@ -342,7 +346,7 @@
         <h2 id="modalTitle"></h2>
         <p id="modalSub"></p>
       </div>
-      <button type="button" class="modal-x" id="modalClose" title="Đóng (Esc)">✕</button>
+      <button type="button" class="modal-x" id="modalClose" data-i18n-title="closeTitle" title="Đóng (Esc)">✕</button>
     </div>
     <div id="modalBody"></div>
   </div>
@@ -350,10 +354,50 @@
 
 <div class="appr-toast" id="apprToast" role="status"></div>
 
-<footer>Đội agent của Long · Orion Lead canh Fiverr 24/7 · Hana headhunt Concentrix · Orion Lead báo cáo cả đội 21:17 mỗi ngày</footer>
+<footer data-i18n="footer">Đội agent của Long · Orion Lead canh Fiverr 24/7 · Hana headhunt Concentrix · Orion Lead báo cáo cả đội 21:17 mỗi ngày</footer>
 
 <script>
 "use strict";
+
+/* ================= Ngôn ngữ EN/VIE ================= */
+const LANG_LS_KEY = "long-office-lang";
+let LANG = "vi";
+try { LANG = localStorage.getItem(LANG_LS_KEY) === "en" ? "en" : "vi"; } catch(e){}
+const I18N = {
+  vi:{pageTitle:"Văn phòng AI — Đội agent của Long",brandTitle:"Văn phòng AI",brandSub:"Mỗi trạm sáng theo việc thật.",
+    tabOffice:"Văn phòng 3D",tabRoutes:"Sơ đồ tuyến",tabTimeline:"Dòng thời gian",running:"Đang chạy",needsApproval:"Cần duyệt",
+    completedToday:"Hoàn thành hôm nay",completed:"Hoàn thành",awaitingApproval:"Chờ duyệt",waiting:"Đang chờ",errors:"Lỗi",
+    runTitle:"Xem 7 agent đang chạy",waitTitle:"Xem việc chờ Long duyệt",doneTitle:"Xem việc đã hoàn thành hôm nay",
+    liveText:"· 7 agent đang làm việc",playTitle:"Tạm dừng / chạy tiếp",rotLTitle:"Xoay văn phòng sang trái",rotRTitle:"Xoay văn phòng sang phải",
+    zoomInTitle:"Phóng to",zoomOutTitle:"Thu nhỏ",resetTitle:"Về toàn cảnh",fullTitle:"Toàn màn hình",closeTitle:"Đóng (Esc)",
+    hint:"<b>Kéo ngang</b> để xoay 3D · kéo dọc nghiêng góc · lăn chuột zoom",
+    boardTitle:"Bảng việc cả đội <span>· 1 trang duy nhất</span>",sumRun:"● 7 agent đang chạy",empHead:"Nhân viên đang chạy · 7/7",
+    taskHead:"Việc nổi bật hôm nay",barHead:"Hiệu suất theo phòng",
+    footer:"Đội agent của Long · Orion Lead canh Fiverr 24/7 · Hana headhunt Concentrix · Orion Lead báo cáo cả đội 21:17 mỗi ngày",
+    allView:"⛶ Toàn cảnh",goldBoard:"♛ Bảng vàng",allToast:"Toàn cảnh văn phòng — 7 agent đang chạy",
+    goldToast:"♛ Bảng vàng: Orion Lead canh Fiverr 24/7 — 4 gig đang live",pause:"Tạm dừng",resume:"Chạy tiếp",
+    teamRunning:"Đội agent đang chạy",pausedVisual:"Đã tạm dừng hình ảnh",resetToast:"Về toàn cảnh, góc nhìn mặc định",
+    rotateToast:"Xoay văn phòng {rel}° — kéo ngang để xoay tiếp",routesToast:"Sơ đồ tuyến: đường mỗi agent về báo cho Orion Lead",
+    timelineToast:"Dòng thời gian làm việc trong ngày của cả đội",officeToast:"Văn phòng 3D — cả đội đang làm việc"},
+  en:{pageTitle:"AI Office — Long's Agent Team",brandTitle:"AI Office",brandSub:"Every station lights up for real work.",
+    tabOffice:"3D Office",tabRoutes:"Route Map",tabTimeline:"Timeline",running:"Running",needsApproval:"Needs approval",
+    completedToday:"Completed today",completed:"Completed",awaitingApproval:"Awaiting approval",waiting:"Waiting",errors:"Errors",
+    runTitle:"View the 7 running agents",waitTitle:"View items awaiting Long's approval",doneTitle:"View today's completed work",
+    liveText:"· 7 agents working",playTitle:"Pause / resume",rotLTitle:"Rotate office left",rotRTitle:"Rotate office right",
+    zoomInTitle:"Zoom in",zoomOutTitle:"Zoom out",resetTitle:"Reset view",fullTitle:"Full screen",closeTitle:"Close (Esc)",
+    hint:"<b>Drag sideways</b> to rotate in 3D · drag vertically to tilt · scroll to zoom",
+    boardTitle:"Team task board <span>· one page only</span>",sumRun:"● 7 agents running",empHead:"Agents running · 7/7",
+    taskHead:"Today's highlights",barHead:"Performance by room",
+    footer:"Long's agent team · Orion Lead watches Fiverr 24/7 · Hana runs Concentrix headhunting · Orion Lead reports daily at 21:17",
+    allView:"⛶ Overview",goldBoard:"♛ Gold board",allToast:"Office overview — 7 agents running",
+    goldToast:"♛ Gold board: Orion Lead watches Fiverr 24/7 — 4 gigs live",pause:"Pause",resume:"Resume",
+    teamRunning:"The agent team is running",pausedVisual:"Animation paused",resetToast:"Back to the default overview",
+    rotateToast:"Office rotated {rel}° — drag sideways to keep rotating",routesToast:"Route map: each agent reports back to Orion Lead",
+    timelineToast:"The team's working timeline for today",officeToast:"3D office — the whole team is working"}
+};
+function t(key){ return (I18N[LANG] && I18N[LANG][key]) || I18N.vi[key] || key; }
+function L(vi,en){ return LANG === "en" ? en : vi; }
+const DONE_TODAY_COUNT = 15; /* 4 gig + 4 comment Iris + 2 bài Hana + 3 group join + demo Kai + template Quinn */
 /* ================= BẢNG DUYỆT (cập nhật tại đây khi có nháp thật) =================
    Mỗi mục: id (duy nhất, vd "iris-20261222-1"), agent, title,
    status: "pending" (chờ Long duyệt, tính vào thẻ Cần duyệt) | "approved" (đã duyệt, chờ thực hiện) | "running" (đang làm),
@@ -459,6 +503,35 @@ const TIMELINE = [
   ["⚡","Mỗi 3 giờ","Orion canh Fiverr 24/7"],
   ["▤","21:17","Orion Lead báo cáo cả đội"],
 ];
+
+
+const AGENT_EN = {
+  orion:{role:"Lead · watches Fiverr 24/7, reports on the team at 21:17",board:["Watching Fiverr briefs · inbox","Blocking HTML-file scams","4 gigs live, awaiting first order","Replying within package pricing","Compiling the 21:17 team report"]},
+  iris:{role:"Hunts sourcing clients on public Facebook posts",board:["Scanning public Facebook posts","Finding buyers who need Vietnam sourcing","Drafting outreach for approval"]},
+  piper:{role:"Finds importer companies, drafts emails for Long's approval",board:["Finding US/EU importer companies","Vetting buyer strength","Drafting emails for Long's approval"]},
+  kai:{role:"Sellable 3D products / container-load demos",board:["3D container-load demo","20DC · 40DC · 40HC","Building 3D portfolio samples"]},
+  quinn:{role:"Finds website / template clients among factories and workshops",board:["Finding workshops without a website","Drafting catalog/landing pitches","Building a sample template"]},
+  rex:{role:"Data + gig improvements, supporting Orion",board:["Checking data for 4 gigs","Proposing gig/upsell improvements","Sending data to Orion Lead"]},
+  hana:{role:"Concentrix CS headhunting: Chinese · Japanese · English",board:["Posting Chinese JD in HSK groups","Hunting N2/B2 candidates","Reporting comments/CVs daily","Awaiting Long's draft approval"]}
+};
+const ROOM_EN = {iris:"Facebook Client Hunt",piper:"Buyer Outreach",kai:"3D Studio",pantry:"Pantry",meet:"Headhunt · Hana",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
+const TV_LINES_EN = ["Watching Fiverr briefs · inbox · orders","4 gigs live — ready for the first order","Replying to real clients within package pricing","Blocking HTML-file scams","Reporting to Long at 21:17"];
+const TASKS_EN = [
+  ["Orion watches Fiverr every 3 hours — briefs, inbox, orders","Executive"],
+  ["Iris scans public Facebook posts for sourcing buyers","FB Client Hunt"],
+  ["Piper finds/vets buyers and drafts emails for Long's approval","Outreach"],
+  ["Kai built the 3D container-load demo for 20DC / 40DC / 40HC","3D Studio"],
+  ["Quinn finds factories and workshops that need a catalog website","Website"],
+  ["Orion Lead compiles the team report at 21:17","Executive"],
+  ["4 Fiverr gigs live: sourcing · container · web · furniture/pet","Fiverr"],
+  ["Iris hunts Facebook leads and drafts outreach for Long's approval","FB Client Hunt"],
+  ["Hana runs Concentrix headhunting — Chinese/Japanese/English JDs","Headhunt"]
+];
+const BARS_EN = ["Executive","FB Client Hunt","Buyer Outreach","3D Studio","Website","Reporting","Headhunt"];
+const TIMELINE_EN = [["☀","Morning","Iris hunts Facebook for buyers"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai builds 3D / container products"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Hana posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Orion watches Fiverr 24/7"],["▤","21:17","Orion Lead reports on the team"]];
+function agentRole(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].role : a.role; }
+function agentBoard(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].board : (a.board || [a.role]); }
+function roomName(r){ return LANG === "en" && ROOM_EN[r.id] ? ROOM_EN[r.id] : r.name; }
 
 /* ================= Canvas isometric ================= */
 const canvas = document.getElementById("scene");
@@ -796,7 +869,7 @@ function drawPerson(w){
    Board + nameplate vẽ theo tọa độ màn hình (billboard) nên xoay văn phòng vẫn đọc rõ. */
 function drawAgentBoard(w, pos){
   if (!w.isAgent) return;
-  const a = w.a, lines = a.board || [a.role];
+  const a = w.a, lines = agentBoard(a);
   const idx = Math.floor(simT/2.8 + (w._seed||0)) % lines.length;
   const text = lines[idx];
   ctx.save();
@@ -952,7 +1025,7 @@ function drawRoomLabels(){
     ctx.globalAlpha = active ? 1 : .38;
     const fs = Math.max(11, Math.min(15.5, U*view.zoom*.55)) * (selectedRoom===r.id?1.14:1);
     ctx.font = "800 "+fs+"px 'Be Vietnam Pro',sans-serif";
-    const label = r.icon+"  "+r.name;
+    const label = r.icon+"  "+roomName(r);
     const tw = ctx.measureText(label).width;
     const bw = tw + fs*1.3, bh = fs*1.85;
     ctx.shadowColor = r.color; ctx.shadowBlur = selectedRoom===r.id ? 22 : 13;
@@ -1036,7 +1109,7 @@ function focusRoom(id){
   selectedRoom = id;
   view.tAz = AZ0; view.tPitch = PITCH0;   /* về góc mặc định để zoom đúng phòng */
   document.querySelectorAll("#filters button").forEach(b=>
-    b.classList.toggle("active", b.dataset.room === (id || "all")));
+    b.classList.toggle("active", b.dataset.room === selectedFilter));
   if (!id){ view.tZoom = 1; view.tPanX = 0; view.tPanY = 0; return; }
   const r = ROOMS.find(r=>r.id===id);
   view.tZoom = 1.55;
@@ -1046,36 +1119,45 @@ function focusRoom(id){
   view.tPanY = -(((rx+ry-WORLD.w/2-WORLD.h/2)/2) * U * view.tZoom) + H*.06;
 }
 const filtersEl = document.getElementById("filters");
+let selectedFilter = "all";
 function addFilter(id, label, color){
   const b = document.createElement("button");
   b.dataset.room = id;
+  if (id === selectedFilter) b.classList.add("active");
   b.innerHTML = (color ? '<span class="dot" style="background:'+color+'"></span>' : "") + label;
   b.addEventListener("click", ()=>{
-    if (id === "all"){ focusRoom(null); toast("Toàn cảnh văn phòng — 7 agent đang chạy"); }
-    else if (id === "gold"){ focusRoom("lead"); toast("♛ Bảng vàng: Orion Lead canh Fiverr 24/7 — 4 gig đang live"); }
+    selectedFilter = id;
+    if (id === "all"){ focusRoom(null); toast(t("allToast")); }
+    else if (id === "gold"){ focusRoom("lead"); toast(t("goldToast")); }
     else {
       focusRoom(id);
       const r = ROOMS.find(r=>r.id===id);
-      toast(r.icon+" "+r.name);
+      toast(r.icon+" "+roomName(r));
     }
+    document.querySelectorAll("#filters button").forEach(x=>
+      x.classList.toggle("active", x.dataset.room === selectedFilter));
   });
   filtersEl.appendChild(b);
   return b;
 }
-addFilter("all","⛶ Toàn cảnh").classList.add("active");
-addFilter("gold","♛ Bảng vàng");
-ROOMS.forEach(r=> addFilter(r.id, r.name, r.color));
+function renderFilters(){
+  filtersEl.innerHTML = "";
+  addFilter("all", t("allView"));
+  addFilter("gold", t("goldBoard"));
+  ROOMS.forEach(r=> addFilter(r.id, roomName(r), r.color));
+}
+renderFilters();
 
 const btnPlay = document.getElementById("btnPlay");
 function setPlaying(v){
   playing = v;
   btnPlay.textContent = playing ? "⏸" : "▶";
-  btnPlay.title = playing ? "Tạm dừng" : "Chạy tiếp";
+  btnPlay.title = playing ? t("pause") : t("resume");
 }
 setPlaying(playing);
 btnPlay.addEventListener("click", ()=>{
   setPlaying(!playing);
-  toast(playing ? "Đội agent đang chạy" : "Đã tạm dừng hình ảnh");
+  toast(playing ? t("teamRunning") : t("pausedVisual"));
 });
 document.getElementById("btnZoomIn").addEventListener("click", ()=>{
   view.tZoom = Math.min(2.4, view.tZoom*1.22);
@@ -1085,12 +1167,12 @@ document.getElementById("btnZoomOut").addEventListener("click", ()=>{
   if (view.tZoom <= 1.01){ view.tPanX = 0; view.tPanY = 0; }
 });
 document.getElementById("btnReset").addEventListener("click", ()=>{
-  focusRoom(null); toast("Về toàn cảnh, góc nhìn mặc định");
+  selectedFilter = "all"; focusRoom(null); renderFilters(); toast(t("resetToast"));
 });
 function rotateBy(deg){
   view.tAz = Math.max(AZ_MIN, Math.min(AZ_MAX, view.tAz + deg*Math.PI/180));
   const rel = Math.round((view.tAz-AZ0)*180/Math.PI);
-  toast("Xoay văn phòng "+(rel>0?"+":"")+rel+"° — kéo ngang để xoay tiếp");
+  toast(t("rotateToast").replace("{rel}", (rel>0?"+":"")+rel));
 }
 document.getElementById("btnRotL").addEventListener("click", ()=> rotateBy(-22));
 document.getElementById("btnRotR").addEventListener("click", ()=> rotateBy(22));
@@ -1137,17 +1219,21 @@ canvas.addEventListener("wheel", e=>{
 
 /* Tab trên cùng */
 const timelineEl = document.getElementById("timeline");
-timelineEl.innerHTML = TIMELINE.map(t=>
-  "<div><b><i>"+t[0]+"</i>"+t[1]+"</b>"+t[2]+"</div>").join("");
+function renderTimeline(){
+  const rows = LANG === "en" ? TIMELINE_EN : TIMELINE;
+  timelineEl.innerHTML = rows.map(row=>
+    "<div><b><i>"+row[0]+"</i>"+row[1]+"</b>"+row[2]+"</div>").join("");
+}
+renderTimeline();
 document.querySelectorAll("#tabs button").forEach(b=>{
   b.addEventListener("click", ()=>{
     document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
     b.classList.add("active");
     showRoutes = b.dataset.view === "routes";
     timelineEl.classList.toggle("show", b.dataset.view === "timeline");
-    if (showRoutes) toast("Sơ đồ tuyến: đường mỗi agent về báo cho Orion Lead");
-    if (b.dataset.view === "timeline") toast("Dòng thời gian làm việc trong ngày của cả đội");
-    if (b.dataset.view === "office") toast("Văn phòng 3D — cả đội đang làm việc");
+    if (showRoutes) toast(t("routesToast"));
+    if (b.dataset.view === "timeline") toast(t("timelineToast"));
+    if (b.dataset.view === "office") toast(t("officeToast"));
   });
 });
 /* Đồng hồ thật */
@@ -1160,64 +1246,99 @@ tickClock(); setInterval(tickClock, 20000);
 
 /* ================= Bảng việc duy nhất ================= */
 const DOTS = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
-document.getElementById("empList").innerHTML = AGENTS.map(a=>
-  '<div class="emp">' +
-    '<div class="ava" style="background:linear-gradient(145deg,'+a.color+','+shade(a.color,.72)+')">'+a.name[0]+'</div>' +
-    '<div class="who"><b>'+a.name+(a.lead?'<span class="lead">LEAD</span>':"")+'</b><p>'+a.role+'</p></div>' +
-    '<span class="st">Đang chạy'+DOTS+'</span>' +
-  '</div>').join("");
-const TASK_ICON = {run:"◌", wait:"▤", done:"✓"};
-document.getElementById("taskList").innerHTML = TASKS.map(t=>
-  '<div class="task"><span class="tic '+t.st+'">'+TASK_ICON[t.st]+'</span>' +
-  '<p>'+t.text+(t.st==="run" ? DOTS : "")+'</p>' +
-  '<span class="tag">'+t.tag+'</span></div>').join("");
-document.getElementById("barList").innerHTML = BARS.map(b=>
-  '<div class="bar-row"><span class="nm">'+b.name+'</span>' +
-  '<span class="bar"><i data-w="'+b.pct+'" style="background:linear-gradient(92deg,'+b.color+','+shade(b.color,.75)+')"></i></span>' +
-  '<b>'+b.pct+'%</b></div>').join("");
-requestAnimationFrame(()=> setTimeout(()=>{
-  document.querySelectorAll(".bar i").forEach(el=> el.style.width = el.dataset.w+"%");
-  const C = 314.2;
-  document.getElementById("donutArc").style.transition = "stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)";
-  document.getElementById("donutArc2").style.transition = "stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)";
-  document.getElementById("donutArc").style.strokeDashoffset = C*(1-.67);
-  document.getElementById("donutArc2").style.strokeDashoffset = C*(1-.33);
-  document.getElementById("donutArc2").style.transform = "rotate(241deg)";
-  document.getElementById("donutArc2").style.transformOrigin = "62px 62px";
-}, 120));
+function renderBoard(){
+  document.getElementById("empList").innerHTML = AGENTS.map(a=>
+    '<div class="emp">' +
+      '<div class="ava" style="background:linear-gradient(145deg,'+a.color+','+shade(a.color,.72)+')">'+a.name[0]+'</div>' +
+      '<div class="who"><b>'+a.name+(a.lead?'<span class="lead">LEAD</span>':"")+'</b><p>'+agentRole(a)+'</p></div>' +
+      '<span class="st">'+t("running")+DOTS+'</span>' +
+    '</div>').join("");
+  const TASK_ICON = {run:"◌", wait:"▤", done:"✓"};
+  document.getElementById("taskList").innerHTML = TASKS.map((task,i)=>{
+    const text = LANG === "en" ? TASKS_EN[i][0] : task.text;
+    const tag = LANG === "en" ? TASKS_EN[i][1] : task.tag;
+    return '<div class="task"><span class="tic '+task.st+'">'+TASK_ICON[task.st]+'</span>' +
+      '<p>'+text+(task.st==="run" ? DOTS : "")+'</p>' +
+      '<span class="tag">'+tag+'</span></div>';
+  }).join("");
+  document.getElementById("barList").innerHTML = BARS.map((b,i)=>
+    '<div class="bar-row"><span class="nm">'+(LANG === "en" ? BARS_EN[i] : b.name)+'</span>' +
+    '<span class="bar"><i data-w="'+b.pct+'" style="background:linear-gradient(92deg,'+b.color+','+shade(b.color,.75)+')"></i></span>' +
+    '<b>'+b.pct+'%</b></div>').join("");
+  requestAnimationFrame(()=> setTimeout(()=>{
+    document.querySelectorAll(".bar i").forEach(el=> el.style.width = el.dataset.w+"%");
+  }, 60));
+}
+renderBoard();
 
 /* ================= Panel từ thẻ số liệu header ================= */
-const PANELS = {
+function getPanels(){
+  const pending = (typeof apprPendingCount === "function") ? apprPendingCount() : 3;
+  const pct = Math.round(DONE_TODAY_COUNT / (DONE_TODAY_COUNT + pending) * 100);
+  return {
   run: {
-    title: "⚡ Đang chạy · 7 agent",
-    sub: "Cả đội đang làm việc theo lịch mỗi ngày. Việc khó hoặc giá ngoài package sẽ báo Long trước.",
-    sections: [{h:"Nhân viên đang chạy", items: AGENTS.map(a=>({
-      ic:a.name[0], t:a.name+(a.lead?" · LEAD":""), st:["run","Đang chạy"], p:a.role
+    title: L("⚡ Đang chạy · 7 agent","⚡ Running · 7 agents"),
+    sub: L("Cả đội đang làm việc theo lịch mỗi ngày. Việc khó hoặc giá ngoài package sẽ báo Long trước.",
+           "The whole team works on a daily schedule. Hard cases or off-package pricing go to Long first."),
+    sections: [{h:L("Nhân viên đang chạy","Agents running"), items: AGENTS.map(a=>({
+      ic:a.name[0], t:a.name+(a.lead?" · LEAD":""), st:["run",t("running")], p:agentRole(a)
     }))}]
   },
   done: {
-    title: "✓ Hoàn thành · 4 gig live",
-    sub: "4 gig Fiverr đã live, sẵn sàng nhận đơn đầu tiên. Chưa có đơn, chưa chi tiền.",
+    title: L("✓ Hoàn thành hôm nay · ","✓ Completed today · ") + DONE_TODAY_COUNT + L(" việc"," items"),
+    sub: L("Số thật tính đến chiều 22/12/2026. % = " + DONE_TODAY_COUNT + " hoàn thành / (" + DONE_TODAY_COUNT + " + " + pending + " chờ duyệt) = " + pct + "%; Long bấm duyệt/từ chối thì % tự cập nhật. Chưa tính doanh thu hay đơn hàng.",
+           "Real count as of the afternoon of 22 Dec 2026. % = " + DONE_TODAY_COUNT + " completed / (" + DONE_TODAY_COUNT + " + " + pending + " awaiting approval) = " + pct + "%; it updates when Long approves/rejects. Revenue and orders are not counted yet."),
     sections: [
-      {h:"Gig Fiverr đang live", items:[
-        {ic:"♛", t:"Sourcing nến · gốm · thủ công tại Việt Nam", st:["done","Live"],
-         p:"Package 25 / 45 / 75 USD — tìm suppliers kèm MOQ/giá/lead time, costing theo ảnh + size + số lượng."},
-        {ic:"⬡", t:"Xếp container 3D 20DC · 40DC · 40HC", st:["done","Live"],
-         p:"Package 15 / 25 / 40 USD — phương án xếp hàng trực quan, so sánh loại container."},
-        {ic:"▣", t:"Website / web app đơn giản cho doanh nghiệp", st:["done","Live"],
-         p:"Package 25 / 50 / 90 USD — landing page, catalog sản phẩm, công cụ tương tác nhỏ."},
-        {ic:"♛", t:"Sourcing nội thất · decor · pet products", st:["done","Live"],
-         p:"Package 25 / 45 / 75 USD — sourcing + product development tại Việt Nam."},
+      {h:L("Fiverr — 4 gig đã live","Fiverr — 4 gigs live"), items:[
+        {ic:"♛", t:L("Sourcing nến · gốm · thủ công tại Việt Nam","Candle · ceramic · handicraft sourcing in Vietnam"), st:["done","Live"],
+         p:L("Package 25 / 45 / 75 USD — tìm suppliers kèm MOQ/giá/lead time, costing theo ảnh + size + số lượng.",
+             "Packages USD 25 / 45 / 75 — supplier search with MOQ/price/lead time, costing from photo + size + quantity.")},
+        {ic:"⬡", t:L("Xếp container 3D 20DC · 40DC · 40HC","3D container loading 20DC · 40DC · 40HC"), st:["done","Live"],
+         p:L("Package 15 / 25 / 40 USD — phương án xếp hàng trực quan, so sánh loại container.",
+             "Packages USD 15 / 25 / 40 — visual load plans and container comparison.")},
+        {ic:"▣", t:L("Website / web app đơn giản cho doanh nghiệp","Simple website / web app for businesses"), st:["done","Live"],
+         p:L("Package 25 / 50 / 90 USD — landing page, catalog sản phẩm, công cụ tương tác nhỏ.",
+             "Packages USD 25 / 50 / 90 — landing pages, product catalogs, small interactive tools.")},
+        {ic:"♛", t:L("Sourcing nội thất · decor · pet products","Furniture · decor · pet products sourcing"), st:["done","Live"],
+         p:L("Package 25 / 45 / 75 USD — sourcing + product development tại Việt Nam.",
+             "Packages USD 25 / 45 / 75 — sourcing + product development in Vietnam.")},
       ]},
-      {h:"Đã xong khác", items:[
-        {ic:"✓", t:"Seller profile Philip Tran + xác minh danh tính Fiverr", st:["done","Xong"],
-         p:"Đã xác minh thuế, điện thoại, danh tính; inbox lừa đảo file HTML đã report + block."},
-        {ic:"✓", t:"Văn phòng AI 3D này", st:["done","Xong"],
-         p:"Kéo ngang để xoay văn phòng, bấm thẻ số liệu để xem chi tiết, board trên đầu từng agent cho biết nó đang làm gì."},
+      {h:L("Iris — 4 comment outreach đã gửi","Iris — 4 outreach comments sent"), items:[
+        {ic:"◎", t:"Dang Tien — " + L("sỉ phụ kiện chó mèo","wholesale pet accessories"), st:["done",L("Đã gửi","Sent")],
+         p:L("Đã mở bài gốc xác nhận nhu cầu rồi comment đúng nháp Long duyệt; đang chờ phản hồi.",
+             "Verified the original post, then posted Long's approved comment; awaiting a reply.")},
+        {ic:"◎", t:"Phung Ngo — " + L("sourcing + quản lý PO tại Việt Nam","sourcing + PO management in Vietnam"), st:["done",L("Đã gửi","Sent")],
+         p:L("Đã xác nhận bài gốc và comment nháp tiếng Anh đã duyệt; đang chờ phản hồi.",
+             "Verified the original post and posted the approved English comment; awaiting a reply.")},
+        {ic:"◎", t:"Thùy Dương — outdoor furniture / home decor / handicraft", st:["done",L("Đã gửi","Sent")],
+         p:L("Đã xác nhận bài gốc và comment kèm Zalo; đang chờ phản hồi.",
+             "Verified the original post and commented with the Zalo line; awaiting a reply.")},
+        {ic:"◎", t:L("Muối Ớt Chanh — nguồn nhang + nến xuất khẩu","Muoi Ot Chanh — export incense + candle supply"), st:["done",L("Đã gửi","Sent")],
+         p:L("Đã xác nhận bài gốc và comment kèm Zalo; đang chờ phản hồi.",
+             "Verified the original post and commented with the Zalo line; awaiting a reply.")},
+      ]},
+      {h:L("Hana — 2 bài đã đăng + 3 group đã join","Hana — 2 posts submitted + 3 groups joined"), items:[
+        {ic:"⌖", t:L("JD tiếng Thái → Việc làm Chăm sóc khách hàng (Thuần CSKH)","Thai JD → Customer Service Jobs group"), st:["done",L("Đã đăng","Submitted")],
+         p:L("Bài đang chờ admin group duyệt, chưa published nên chưa có comment/CV.",
+             "The post is awaiting group-admin approval, so no comments/CVs yet.")},
+        {ic:"⌖", t:L("JD tiếng Trung → Học Tiếng Trung Miễn Phí","Chinese JD → Free Chinese Learning group"), st:["done",L("Đã đăng","Submitted")],
+         p:L("Bài đang chờ admin group duyệt; nội dung ghi rõ không bắt buộc bằng HSK.",
+             "Awaiting group-admin approval; the post states no HSK certificate is required.")},
+        {ic:"⌖", t:L("Đã join 3 group tiếng Thái","Joined 3 Thai-language groups"), st:["done",L("Đã join","Joined")],
+         p:"YÊU TIẾNG THÁI · VUI HỌC TIẾNG THÁI · Tự Học Tiếng Thái Mỗi Ngày."},
+      ]},
+      {h:L("Sản phẩm mẫu — 2 demo","Samples — 2 demos"), items:[
+        {ic:"⬡", t:L("Kai — demo máy tính xếp container","Kai — container-load calculator demo"), st:["done",L("Xong","Done")],
+         p:L("Nhập kích thước thùng/số lượng/kg, vẽ 3D isometric, preset gốm/nến/nội thất/pet bed; chờ Long duyệt gắn vào gig.",
+             "Enter carton size/quantity/kg for an isometric 3D load view with ceramic/candle/furniture/pet-bed presets; awaiting Long's approval to attach to the gig.")},
+        {ic:"▣", t:L("Quinn — template website catalog nhà máy","Quinn — factory catalog website template"), st:["done",L("Xong","Done")],
+         p:L("Catalog song ngữ VI/EN, lọc theo nhóm, thẻ size/MOQ/giá sỉ mẫu, nút Zalo; Long đã duyệt dùng để chào lead.",
+             "Bilingual VI/EN catalog with category filters, size/MOQ/sample wholesale cards and a Zalo button; approved for lead outreach.")},
       ]},
     ]
-  },
-};
+  }
+  };
+}
 
 /* ================= Bảng duyệt động từ APPROVALS ================= */
 const APPROVAL_LS_KEY = "long-approvals-v1";
@@ -1234,9 +1355,37 @@ function apprPendingCount(){
 }
 function updateWaitCount(){
   const n = apprPendingCount();
+  const total = DONE_TODAY_COUNT + n;
+  const pct = total ? Math.round(DONE_TODAY_COUNT / total * 100) : 100;
+  const doneFrac = total ? DONE_TODAY_COUNT / total : 1;
+  const pendingFrac = total ? n / total : 0;
   const wc = document.getElementById("waitCount"); if (wc) wc.textContent = n;
-  const ws = document.getElementById("waitSum"); if (ws) ws.textContent = "▤ " + n + " việc chờ Long duyệt";
+  const ws = document.getElementById("waitSum");
+  if (ws) ws.textContent = "▤ " + n + L(" việc chờ Long duyệt"," items awaiting Long's approval");
   const wl = document.getElementById("waitLegend"); if (wl) wl.textContent = n;
+  const dc = document.getElementById("doneCount"); if (dc) dc.textContent = DONE_TODAY_COUNT;
+  const dp = document.getElementById("donePct"); if (dp) dp.textContent = pct + "%";
+  const dl = document.getElementById("doneLegend"); if (dl) dl.textContent = DONE_TODAY_COUNT;
+  const sd = document.getElementById("sumDone");
+  if (sd) sd.textContent = "✓ " + DONE_TODAY_COUNT + L(" việc hoàn thành hôm nay"," items completed today");
+  const pt = document.getElementById("progressTitle");
+  if (pt) pt.textContent = L("Tiến độ hôm nay · ","Today's progress · ") + DONE_TODAY_COUNT +
+    L(" hoàn thành / "," completed / ") + n + L(" chờ duyệt"," awaiting approval");
+  const donutPct = document.getElementById("donutPct"); if (donutPct) donutPct.textContent = pct + "%";
+  const foot = document.getElementById("boardFoot");
+  if (foot) foot.textContent = L(
+    "Hoàn thành hôm nay: " + DONE_TODAY_COUNT + " việc thật (4 gig live + 4 comment Iris + 2 bài Hana đã đăng chờ admin + 3 group Thái đã join + demo Kai + template Quinn). % = hoàn thành / (hoàn thành + chờ duyệt). Thẻ “Cần duyệt” còn " + n + " việc — Long duyệt mới gửi, không tự gửi.",
+    "Completed today: " + DONE_TODAY_COUNT + " real items (4 gigs live + 4 Iris comments + 2 Hana posts awaiting admin approval + 3 Thai groups joined + Kai's demo + Quinn's template). % = completed / (completed + awaiting approval). " + n + " items still need Long's approval before anything is sent.");
+  const C = 314.2;
+  const arc = document.getElementById("donutArc"), arc2 = document.getElementById("donutArc2");
+  if (arc && arc2){
+    arc.style.transition = "stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)";
+    arc2.style.transition = "stroke-dashoffset 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1)";
+    arc.style.strokeDashoffset = C * (1 - doneFrac);
+    arc2.style.strokeDashoffset = C * (1 - pendingFrac);
+    arc2.style.transform = "rotate(" + (doneFrac * 360) + "deg)";
+    arc2.style.transformOrigin = "62px 62px";
+  }
 }
 function apprToast(msg){
   const el = document.getElementById("apprToast");
@@ -1257,32 +1406,34 @@ function copyText(text){
     ta.remove();
   });
 }
-const APPR_BADGE = {
-  approved:["approved","Đã duyệt"],
-  revise:["revise","Yêu cầu sửa"],
-  rejected:["rejected","Đã từ chối"],
-};
+function apprBadge(act){
+  return {
+    approved:["approved",L("Đã duyệt","Approved")],
+    revise:["revise",L("Yêu cầu sửa","Revision requested")],
+    rejected:["rejected",L("Đã từ chối","Rejected")]
+  }[act];
+}
 function apprItemHtml(a){
   const dec = apprDecisions[a.id];
   const badge = a.status === "approved"
-    ? '<span class="mst approved">Đã duyệt</span>'
+    ? '<span class="mst approved">'+L("Đã duyệt","Approved")+'</span>'
     : a.status === "running"
-    ? '<span class="mst run">Đang làm</span>'
-    : (dec ? '<span class="mst '+APPR_BADGE[dec.act][0]+'">'+APPR_BADGE[dec.act][1]+'</span>'
-           : '<span class="mst wait">Chờ duyệt</span>');
+    ? '<span class="mst run">'+L("Đang làm","In progress")+'</span>'
+    : (dec ? '<span class="mst '+apprBadge(dec.act)[0]+'">'+apprBadge(dec.act)[1]+'</span>'
+           : '<span class="mst wait">'+L("Chờ duyệt","Awaiting approval")+'</span>');
   const link = (a.link && /^https?:\/\//i.test(a.link))
-    ? '<a class="appr-link" href="'+escHtml(a.link)+'" target="_blank" rel="noopener noreferrer">Mở lead/buyer: '+escHtml(a.link)+'</a>' : "";
+    ? '<a class="appr-link" href="'+escHtml(a.link)+'" target="_blank" rel="noopener noreferrer">'+L("Mở lead/buyer: ","Open lead/buyer: ")+escHtml(a.link)+'</a>' : "";
   let actions = "", draftBox = "";
   if (a.status === "pending" || a.status === "approved"){
     const open = apprOpenDraftId === a.id;
     actions = '<div class="appr-actions">' +
-      '<button type="button" class="btn-draft" data-appr="draft" data-id="'+escHtml(a.id)+'">'+(open ? "Ẩn nháp" : "Xem nháp")+'</button>' +
+      '<button type="button" class="btn-draft" data-appr="draft" data-id="'+escHtml(a.id)+'">'+(open ? L("Ẩn nháp","Hide draft") : L("Xem nháp","View draft"))+'</button>' +
       (a.status === "pending" ?
-      '<button type="button" class="btn-approve" data-appr="approved" data-id="'+escHtml(a.id)+'">Duyệt</button>' +
-      '<button type="button" class="btn-revise" data-appr="revise" data-id="'+escHtml(a.id)+'">Yêu cầu sửa</button>' +
-      '<button type="button" class="btn-reject" data-appr="rejected" data-id="'+escHtml(a.id)+'">Từ chối</button>' : "") +
+      '<button type="button" class="btn-approve" data-appr="approved" data-id="'+escHtml(a.id)+'">'+L("Duyệt","Approve")+'</button>' +
+      '<button type="button" class="btn-revise" data-appr="revise" data-id="'+escHtml(a.id)+'">'+L("Yêu cầu sửa","Request revision")+'</button>' +
+      '<button type="button" class="btn-reject" data-appr="rejected" data-id="'+escHtml(a.id)+'">'+L("Từ chối","Reject")+'</button>' : "") +
       '</div>';
-    draftBox = '<pre class="appr-draft'+(open ? " show" : "")+'">'+escHtml(a.draft || "Chưa có nội dung nháp.")+'</pre>';
+    draftBox = '<pre class="appr-draft'+(open ? " show" : "")+'">'+escHtml(a.draft || L("Chưa có nội dung nháp.","No draft content yet."))+'</pre>';
   }
   return '<div class="mitem"><div class="mic">'+escHtml((a.agent || "?")[0])+'</div>' +
     '<div class="mtx"><b>'+escHtml(a.title)+'</b>' +
@@ -1296,31 +1447,38 @@ function renderApprovals(){
   const approved = APPROVALS.filter(a => a.status === "approved" && !apprDecisions[a.id]);
   const running = APPROVALS.filter(a => a.status === "running" && !apprDecisions[a.id]);
   const n = apprPendingCount();
-  document.getElementById("modalTitle").textContent = "▤ Chờ Long duyệt";
-  document.getElementById("modalSub").textContent =
-    n + " việc đang chờ Long duyệt — duyệt mới gửi, đội không tự gửi ra ngoài.";
+  document.getElementById("modalTitle").textContent = L("▤ Chờ Long duyệt","▤ Awaiting Long's approval");
+  document.getElementById("modalSub").textContent = L(
+    n + " việc đang chờ Long duyệt — duyệt mới gửi, đội không tự gửi ra ngoài.",
+    n + " items await Long's approval — nothing is sent out before he approves.");
   document.getElementById("modalBody").innerHTML =
-    '<div class="appr-note">Trang GitHub là trang tĩnh, không tự gửi quyết định về Muse được. ' +
-    'Bấm <b>Duyệt / Yêu cầu sửa / Từ chối</b> sẽ copy câu lệnh sẵn — dán vào chat Muse để đội thực hiện. ' +
-    'Mục đã bấm quyết định sẽ biến mất ngay khỏi bảng này.</div>' +
-    "<h3>Cần Long duyệt</h3>" +
+    '<div class="appr-note">' + L(
+      'Trang GitHub là trang tĩnh, không tự gửi quyết định về Muse được. Bấm <b>Duyệt / Yêu cầu sửa / Từ chối</b> sẽ copy câu lệnh sẵn — dán vào chat Muse để đội thực hiện. Mục đã bấm quyết định sẽ biến mất ngay khỏi bảng này.',
+      'This GitHub page is static and cannot send decisions back to Muse by itself. Clicking <b>Approve / Request revision / Reject</b> copies a ready-made command — paste it into the Muse chat for the team to act on. Decided items disappear from this board immediately.') + '</div>' +
+    "<h3>"+L("Cần Long duyệt","Needs Long's approval")+"</h3>" +
     (pending.length ? pending.map(apprItemHtml).join("")
-      : '<div class="mitem"><div class="mic">✓</div><div class="mtx"><b>Không còn việc chờ duyệt</b>' +
-        '<p>Các mục đã duyệt/từ chối đã được gỡ khỏi bảng. Nháp mới của Iris/Piper xong sẽ hiện ở đây.</p></div>' +
-        '<span class="mst info">Trống</span></div>') +
-    (approved.length ? "<h3>Đã duyệt — chờ thực hiện</h3>" + approved.map(apprItemHtml).join("") : "") +
-    "<h3>Đang làm</h3>" +
+      : '<div class="mitem"><div class="mic">✓</div><div class="mtx"><b>'+L("Không còn việc chờ duyệt","Nothing awaiting approval")+'</b>' +
+        '<p>'+L("Các mục đã duyệt/từ chối đã được gỡ khỏi bảng. Nháp mới của Iris/Piper xong sẽ hiện ở đây.",
+                 "Approved/rejected items have been removed. New Iris/Piper drafts will appear here.")+'</p></div>' +
+        '<span class="mst info">'+L("Trống","Empty")+'</span></div>') +
+    (approved.length ? "<h3>"+L("Đã duyệt — chờ thực hiện","Approved — awaiting execution")+"</h3>" + approved.map(apprItemHtml).join("") : "") +
+    "<h3>"+L("Đang làm","In progress")+"</h3>" +
     (running.length ? running.map(apprItemHtml).join("")
-      : '<div class="mitem"><div class="mtx"><p>Không có mục đang làm.</p></div></div>') +
-    "<h3>Kết nối đang chờ</h3>" +
-    '<div class="mitem"><div class="mic">✉</div><div class="mtx"><b>Outlook mail công ty — chưa kết nối</b>' +
-    '<p>Long đăng nhập mail công ty qua link Connect Outlook Mail đã gửi thì Piper mới gửi được email buyer (vẫn phải Long duyệt trước từng email).</p></div>' +
-    '<span class="mst info">Chờ kết nối</span></div>' +
-    '<div class="mitem"><div class="mic">◎</div><div class="mtx"><b>Facebook — đã kết nối</b>' +
-    '<p>Long đã chuyển profile Facebook sang Meta Account mới và kết nối Muse 22/12/2026. Iris lùng được cả nhóm đã tham gia; outreach vẫn chờ Long duyệt trước khi gửi.</p></div>' +
-    '<span class="mst done">Đã kết nối</span></div>';
+      : '<div class="mitem"><div class="mtx"><p>'+L("Không có mục đang làm.","No items in progress.")+'</p></div></div>') +
+    "<h3>"+L("Kết nối đang chờ","Pending connections")+"</h3>" +
+    '<div class="mitem"><div class="mic">✉</div><div class="mtx"><b>'+L("Outlook mail công ty — chưa kết nối","Company Outlook mail — not connected")+'</b>' +
+    '<p>'+L("Long đăng nhập mail công ty qua link Connect Outlook Mail đã gửi thì Piper mới gửi được email buyer (vẫn phải Long duyệt trước từng email).",
+             "Once Long signs in to company mail via the Connect Outlook Mail link, Piper can send buyer emails (each still needs Long's approval first).")+'</p></div>' +
+    '<span class="mst info">'+L("Chờ kết nối","Awaiting connection")+'</span></div>' +
+    '<div class="mitem"><div class="mic">◎</div><div class="mtx"><b>'+L("Facebook — đã kết nối","Facebook — connected")+'</b>' +
+    '<p>'+L("Long đã chuyển profile Facebook sang Meta Account mới và kết nối Muse 22/12/2026. Iris lùng được cả nhóm đã tham gia; outreach vẫn chờ Long duyệt trước khi gửi.",
+             "Long moved his Facebook profile to a new Meta Account and connected Muse on 22 Dec 2026. Iris can hunt joined groups too; outreach still waits for Long's approval.")+'</p></div>' +
+    '<span class="mst done">'+L("Đã kết nối","Connected")+'</span></div>';
 }
+const modalBackdrop = document.getElementById("modalBackdrop");
+let currentPanelKey = null;
 function openApprovals(){
+  currentPanelKey = "wait";
   renderApprovals();
   modalBackdrop.classList.add("show");
   document.getElementById("modalClose").focus();
@@ -1345,16 +1503,14 @@ document.getElementById("modalBody").addEventListener("click", e=>{
   renderApprovals();
   updateWaitCount();
   copyText(cmd).then(
-    ()=> apprToast("Đã copy, dán vào chat Muse để đội thực hiện"),
-    ()=> apprToast("Copy không được, gõ vào chat Muse: " + cmd));
+    ()=> apprToast(L("Đã copy, dán vào chat Muse để đội thực hiện","Copied — paste it into the Muse chat for the team to act on")),
+    ()=> apprToast(L("Copy không được, gõ vào chat Muse: ","Copy failed; type this in the Muse chat: ") + cmd));
 });
-updateWaitCount();
-
-const modalBackdrop = document.getElementById("modalBackdrop");
 function openPanel(key){
   if (key === "wait") return openApprovals();
-  const panel = PANELS[key];
+  const panel = getPanels()[key];
   if (!panel) return;
+  currentPanelKey = key;
   document.getElementById("modalTitle").textContent = panel.title;
   document.getElementById("modalSub").textContent = panel.sub;
   document.getElementById("modalBody").innerHTML = panel.sections.map(sec=>
@@ -1366,12 +1522,42 @@ function openPanel(key){
   modalBackdrop.classList.add("show");
   document.getElementById("modalClose").focus();
 }
-function closePanel(){ modalBackdrop.classList.remove("show"); }
+function closePanel(){ currentPanelKey = null; modalBackdrop.classList.remove("show"); }
 document.querySelectorAll(".stat[data-panel]").forEach(b=>
   b.addEventListener("click", ()=> openPanel(b.dataset.panel)));
 document.getElementById("modalClose").addEventListener("click", closePanel);
 modalBackdrop.addEventListener("click", e=>{ if (e.target === modalBackdrop) closePanel(); });
 document.addEventListener("keydown", e=>{ if (e.key === "Escape") closePanel(); });
+
+/* ================= Áp dụng ngôn ngữ ================= */
+function applyLanguage(){
+  document.documentElement.lang = LANG;
+  document.title = t("pageTitle");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-title]").forEach(el=>{ el.title = t(el.dataset.i18nTitle); });
+  const liveText = document.getElementById("liveText"); if (liveText) liveText.textContent = t("liveText");
+  document.querySelectorAll("[data-lang-opt]").forEach(el=>
+    el.classList.toggle("active", el.dataset.langOpt === LANG));
+  const toggle = document.getElementById("langToggle");
+  if (toggle) toggle.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
+  renderFilters();
+  renderTimeline();
+  renderBoard();
+  setPlaying(playing);
+  updateWaitCount();
+  if (currentPanelKey && modalBackdrop.classList.contains("show")){
+    if (currentPanelKey === "wait") renderApprovals();
+    else openPanel(currentPanelKey);
+  }
+}
+document.getElementById("langToggle").addEventListener("click", ()=>{
+  LANG = LANG === "en" ? "vi" : "en";
+  try { localStorage.setItem(LANG_LS_KEY, LANG); } catch(e){}
+  applyLanguage();
+  toast(LANG === "en" ? "Language: English" : "Ngôn ngữ: Tiếng Việt");
+});
+applyLanguage();
 </script>
 </body>
 </html>
