@@ -92,10 +92,7 @@
     font: 10px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--mist-500); letter-spacing: 0.04em;
     pointer-events: none;
   }
-  .rail {
-    position: absolute; top: 68px; right: 12px; bottom: 12px; width: min(380px, calc(100vw - 24px));
-    display: flex; flex-direction: column; overflow: hidden;
-  }
+  .rail { display: none !important; }
   .tabs { display: flex; gap: 2px; padding: 8px 8px 0; }
   .tab {
     flex: 1; height: 32px; border: 0; background: transparent; color: var(--mist-500);
@@ -155,11 +152,7 @@
   .hold-note { font-size: 11px; color: var(--bad); margin-top: 6px; }
   @media (max-width: 1023px) {
     .metrics { display: none; }
-    .rail {
-      top: auto; left: 12px; right: 12px; bottom: 0; width: auto; height: min(42vh, 360px);
-      border-bottom-left-radius: 0; border-bottom-right-radius: 0;
-    }
-    .cams { bottom: calc(min(42vh, 360px) + 8px); }
+    .cams { bottom: 40px; }
     .stamp { display: none; }
     .top { right: 12px; }
   }
@@ -186,7 +179,7 @@
     </span>
     <div class="brand">
       <h1>3D Claude Hub Remote</h1>
-      <p id="modeLine">Jobs board · local only · no auto-send</p>
+      <p id="modeLine">Orion Lead · Fiverr watch 24/7 · Rex reports 21:00</p>
     </div>
     <div class="metrics" aria-label="Metrics">
       <div class="metric"><b id="mAgents">6</b><span>Agents</span></div>
@@ -210,7 +203,7 @@
     </div>
     <div class="body" id="panel"></div>
   </aside>
-  <div class="stamp">claude-office · v2 · 2026-12-21 · jobs local · sim only</div>
+  <div class="stamp">claude-office · v2 · Orion Lead · Fiverr watch 24/7</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
