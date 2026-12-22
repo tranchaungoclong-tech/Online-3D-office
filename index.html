@@ -1,1522 +1,1016 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>3D Claude Hub Remote v2</title>
-<meta name="theme-color" content="#06080c">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Claude Office">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Văn phòng AI — Đội agent của Long</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink-950: #06080c;
-    --ink-900: #0a0e14;
-    --ink-850: #0e131b;
-    --ink-800: #121823;
-    --ink-700: #1a2230;
-    --mist-100: #eef2f7;
-    --mist-300: #b7c1cf;
-    --mist-500: #7c8797;
-    --signal: #7cc4d6;
-    --signal-strong: #9ad7e6;
-    --ok: #6fe3a4;
-    --warn: #f2b46a;
-    --bad: #ff8a7a;
-    --glass: linear-gradient(180deg, rgb(22 29 41 / 0.82), rgb(12 16 23 / 0.86));
-    --line: rgb(183 193 207 / 0.09);
+  :root{
+    --bg:#050914; --bg2:#081026; --panel:#0a1226; --panel2:#0d1730;
+    --line:rgba(120,160,255,.16); --text:#eaf1ff; --muted:#93a5c9;
+    --cyan:#22d3ee; --pink:#f472b6; --green:#34d399; --gold:#fbbf24;
+    --violet:#a78bfa; --blue:#60a5fa; --orange:#fb923c; --red:#fb7185;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; height: 100dvh; overflow: hidden; background: var(--ink-950); color: var(--mist-100);
-    font: 13px/1.4 Inter, ui-sans-serif, system-ui, sans-serif; color-scheme: dark; }
-  button, input { font: inherit; color: inherit; }
-  button { cursor: pointer; }
-  #c { display: block; width: 100%; height: 100%; touch-action: none; }
-  .hud { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-  .hud > * { pointer-events: auto; }
-  .surface {
-    background: var(--glass);
-    border: 1px solid var(--line);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 48px -12px rgb(0 0 0 / 0.65);
-    backdrop-filter: blur(14px) saturate(1.15);
-    -webkit-backdrop-filter: blur(14px) saturate(1.15);
-    border-radius: 16px;
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 18% -8%,rgba(34,211,238,.14),transparent 60%),
+      radial-gradient(1000px 560px at 88% -6%,rgba(244,114,182,.12),transparent 60%),
+      radial-gradient(900px 700px at 50% 115%,rgba(99,102,241,.16),transparent 62%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 46%);
+    color:var(--text); min-height:100vh; padding:14px 18px 22px;
   }
-  .top {
-    position: absolute; top: 12px; left: 12px; right: 12px;
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding: 8px 10px 8px 14px;
+  button{font-family:inherit;cursor:pointer}
+  header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:1720px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;min-width:230px}
+  .brand .logo{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(145deg,rgba(34,211,238,.22),rgba(167,139,250,.22));
+    border:1px solid rgba(34,211,238,.45);box-shadow:0 0 18px rgba(34,211,238,.35);color:var(--cyan)
   }
-  .logo {
-    width: 36px; height: 36px; border-radius: 11px; flex: none;
-    border: 1px solid rgb(124 196 214 / 0.3);
-    background: radial-gradient(circle at 30% 25%, rgb(154 215 230 / 0.35), rgb(14 19 27 / 0.9) 70%);
-    display: grid; place-items: center;
+  .brand h1{font-size:23px;font-weight:800;line-height:1.1}
+  .brand p{font-size:12.5px;color:var(--muted);margin-top:2px}
+  nav.tabs{display:flex;gap:4px;padding:5px;border-radius:999px;margin:0 auto;background:rgba(13,23,48,.85);border:1px solid var(--line)}
+  nav.tabs button{border:0;background:transparent;color:#c7d5f2;font-weight:600;font-size:14px;padding:9px 20px;border-radius:999px;transition:.25s;white-space:nowrap}
+  nav.tabs button:hover{color:#fff}
+  nav.tabs button.active{color:#06101f;background:linear-gradient(92deg,var(--cyan),#818cf8 55%,var(--pink));box-shadow:0 4px 20px rgba(99,102,241,.5)}
+  .stats{display:flex;gap:10px;margin-left:auto}
+  .stat{display:flex;align-items:center;gap:11px;padding:9px 16px 9px 11px;border-radius:14px;background:rgba(10,18,38,.88);border:1px solid var(--line);min-width:128px}
+  .stat .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none}
+  .stat small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+  .stat b{font-size:21px;font-weight:800;line-height:1.05}
+  .stat b em{font-style:normal;font-size:13px;color:var(--green);margin-left:4px}
+  .stat.run .ic{background:rgba(251,191,36,.16);color:var(--gold);border:1px solid rgba(251,191,36,.4)}
+  .stat.wait .ic{background:rgba(167,139,250,.16);color:var(--violet);border:1px solid rgba(167,139,250,.4)}
+  .stat.done .ic{background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.4)}
+  main{max-width:1720px;margin:14px auto 0}
+  .stage-wrap{
+    position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(120,160,255,.22);
+    background:radial-gradient(120% 130% at 50% 0%,#0d1a3d 0%,#070f24 55%,#04070f 100%);
+    box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(160,200,255,.14)
   }
-  .brand { min-width: 0; flex: 1; }
-  .brand h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
-  .brand p { font-size: 11.5px; color: var(--warn); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .metrics { display: flex; gap: 18px; padding-left: 16px; border-left: 1px solid rgb(124 137 151 / 0.12); }
-  .metric b { display: block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; font-weight: 600; }
-  .metric span { display: block; margin-top: 3px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mist-500); }
-  .status {
-    display: flex; align-items: center; gap: 8px;
-    border: 1px solid rgb(124 137 151 / 0.15); background: rgb(6 8 12 / 0.4);
-    border-radius: 999px; padding: 6px 12px; font-size: 12px; color: var(--mist-300);
+  canvas#scene{display:block;width:100%;aspect-ratio:2.18/1;min-height:340px}
+  .live-chip{
+    position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;
+    padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
+    background:rgba(6,12,28,.78);border:1px solid rgba(251,113,133,.5);backdrop-filter:blur(6px)
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mist-500); }
-  .dot.run { background: var(--ok); box-shadow: 0 0 0 4px rgb(111 227 164 / 0.18); }
-  .dot.pause { background: var(--warn); }
-  .actions { display: flex; gap: 8px; margin-left: auto; }
-  .btn {
-    height: 32px; padding: 0 12px; border-radius: 10px; border: 1px solid rgb(183 193 207 / 0.14);
-    background: rgb(26 34 48 / 0.7); color: var(--mist-100); font-size: 12.5px; font-weight: 550;
+  .live-chip i{width:9px;height:9px;border-radius:50%;background:#f43f5e;box-shadow:0 0 10px #f43f5e;animation:pulse 1.4s infinite}
+  .live-chip span{color:var(--muted);font-weight:600}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+  /* 3 chấm tròn nhấp nháy nối tiếp — đang chạy */
+  .dots{display:inline-flex;gap:3.5px;align-items:center;vertical-align:middle;margin-left:7px}
+  .dots i{
+    width:6px;height:6px;border-radius:50%;background:currentColor;display:block;
+    animation:dotWave 1.15s ease-in-out infinite;
   }
-  .btn:hover { border-color: rgb(124 196 214 / 0.4); }
-  .btn.primary { background: var(--signal); color: var(--ink-950); border-color: transparent; font-weight: 600; }
-  .btn.primary:hover { background: var(--signal-strong); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .cams {
-    position: absolute; left: 12px; bottom: 40px;
-    display: flex; flex-wrap: wrap; gap: 6px; max-width: min(520px, calc(100vw - 24px));
+  .dots i:nth-child(2){animation-delay:.16s}
+  .dots i:nth-child(3){animation-delay:.32s}
+  @keyframes dotWave{
+    0%,60%,100%{opacity:.28;transform:translateY(0) scale(.82)}
+    30%{opacity:1;transform:translateY(-3.5px) scale(1.18);box-shadow:0 0 8px currentColor}
   }
-  .cam {
-    height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid rgb(183 193 207 / 0.14);
-    background: rgb(14 19 27 / 0.72); color: var(--mist-300); font-size: 11.5px; font-weight: 600;
+  .controls{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+  .controls button{
+    width:42px;height:42px;border-radius:12px;font-size:17px;color:#dbe7ff;
+    background:rgba(10,18,38,.85);border:1px solid var(--line);backdrop-filter:blur(6px);transition:.2s
   }
-  .cam.on { color: var(--ink-950); background: var(--signal); border-color: transparent; }
-  .stamp {
-    position: absolute; left: 16px; bottom: 12px;
-    font: 10px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--mist-500); letter-spacing: 0.04em;
-    pointer-events: none;
+  .controls button:hover{border-color:rgba(34,211,238,.6);color:#fff;box-shadow:0 0 14px rgba(34,211,238,.35)}
+  .timeline{
+    position:absolute;left:14px;right:70px;bottom:14px;display:none;gap:8px;flex-wrap:wrap;
+    padding:12px 14px;border-radius:14px;background:rgba(6,12,28,.86);
+    border:1px solid var(--line);backdrop-filter:blur(8px)
   }
-  .rail { display: none !important; }
-  /* LIVE board — one single tab */
-  .live {
-    position: absolute; left: 16px; bottom: 36px; width: 300px; max-width: calc(100vw - 32px);
-    border-radius: 18px; padding: 12px 14px 10px;
-    background: rgb(10 15 23 / 0.82); border: 1px solid rgb(183 193 207 / 0.16);
-    backdrop-filter: blur(14px); box-shadow: 0 18px 50px rgb(0 0 0 / 0.45);
+  .timeline.show{display:flex}
+  .timeline div{flex:1 1 150px;font-size:12px;color:var(--muted)}
+  .timeline b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+  .timeline b i{font-style:normal;margin-right:6px}
+  .toast{
+    position:absolute;left:50%;bottom:16px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap;
+    background:rgba(8,15,34,.92);border:1px solid rgba(34,211,238,.5);transition:.35s;max-width:92%;
+    overflow:hidden;text-overflow:ellipsis
   }
-  .live-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .live-head b { font-size: 12px; letter-spacing: 0.14em; }
-  .live-head .sub { font-size: 10.5px; color: var(--mist-500); margin-left: auto; }
-  .live-toggle { border: 0; background: transparent; color: var(--mist-300); font-size: 14px; cursor: pointer; padding: 0 2px; }
-  .live.closed .live-body { display: none; }
-  .pulse-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; flex: none; }
-  .pulse-dot::after {
-    content: ""; position: absolute; inset: -5px; border-radius: 50%;
-    border: 2px solid currentColor; opacity: 0; animation: pulseRing 1.8s ease-out infinite;
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .filters button{
+    padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:#c7d5f2;
+    background:rgba(13,23,48,.85);border:1px solid var(--line);transition:.2s
   }
-  @keyframes pulseRing { 0% { transform: scale(0.35); opacity: 0.85; } 70% { opacity: 0; } 100% { transform: scale(1.15); opacity: 0; } }
-  .live-row { display: grid; grid-template-columns: 14px 1fr; gap: 9px; padding: 7px 0; border-top: 1px solid rgb(183 193 207 / 0.07); align-items: start; }
-  .live-row .pulse-dot { margin-top: 4px; }
-  .live-name { font-size: 13px; font-weight: 700; display: flex; gap: 7px; align-items: center; }
-  .live-name .lead-tag {
-    font-size: 9px; letter-spacing: 0.12em; color: #1a1206; background: #E8B04A;
-    border-radius: 999px; padding: 2px 7px; font-weight: 800;
+  .filters button:hover{color:#fff;border-color:rgba(34,211,238,.55)}
+  .filters button.active{
+    color:#06101f;border-color:transparent;
+    background:linear-gradient(92deg,var(--cyan),#818cf8 55%,var(--pink));
+    box-shadow:0 4px 18px rgba(99,102,241,.45)
   }
-  .live-task { font-size: 11.5px; color: var(--mist-300); margin-top: 1px; min-height: 15px; transition: opacity 0.35s; }
-  .live-task.fade { opacity: 0; }
-  .live-bar { height: 3px; border-radius: 99px; background: rgb(183 193 207 / 0.12); overflow: hidden; margin-top: 6px; }
-  .live-bar i {
-    display: block; height: 100%; width: 45%; border-radius: 99px;
-    background: linear-gradient(90deg, transparent, currentColor, transparent);
-    animation: shimmer 2.2s linear infinite;
+  .filters button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+  /* Bảng task duy nhất — tất cả task của đội trong 1 panel */
+  .board{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:18px;padding:18px;
+    box-shadow:0 14px 34px rgba(0,0,0,.4)
   }
-  @keyframes shimmer { 0% { transform: translateX(-110%); } 100% { transform: translateX(240%); } }
-  .steps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-  .step {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--mist-500);
-    border: 1px solid rgb(183 193 207 / 0.12); background: rgb(255 255 255 / 0.03);
-    border-radius: 999px; padding: 3px 9px 3px 7px; transition: all 0.3s;
+  .board-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .board-head h2{font-size:17.5px;font-weight:800}
+  .board-head h2 span{color:var(--cyan)}
+  .board-head .sum{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700}
+  .board-head .sum span{padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:#c7d5f2;background:rgba(96,165,250,.08)}
+  .board-head .sum .g{color:var(--green);border-color:rgba(52,211,153,.4)}
+  .board-head .sum .v{color:var(--violet);border-color:rgba(167,139,250,.4)}
+  .board-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:0}
+  .board-col{padding:4px 20px 4px 0}
+  .board-col + .board-col{border-left:1px solid rgba(120,160,255,.1);padding-left:20px}
+  .board-col h3{font-size:13px;font-weight:800;letter-spacing:.4px;color:var(--muted);text-transform:uppercase;margin:10px 0 6px}
+  .emp{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(120,160,255,.08)}
+  .emp:last-child{border-bottom:0}
+  .ava{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:16px;color:#06101f;position:relative}
+  .ava::after{
+    content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;
+    background:var(--green);border:2px solid var(--panel);box-shadow:0 0 8px var(--green);animation:pulse 1.8s infinite
   }
-  .step i { width: 7px; height: 7px; border-radius: 50%; background: rgb(183 193 207 / 0.25); flex: none; transition: all 0.3s; }
-  .step.on { color: var(--mist-100); border-color: rgb(232 176 74 / 0.55); background: rgb(232 176 74 / 0.10); }
-  .step.on i { background: #E8B04A; box-shadow: 0 0 9px #E8B04A; }
-  @media (max-width: 640px) { .live { width: 252px; bottom: 78px; } }
-  .tabs { display: flex; gap: 2px; padding: 8px 8px 0; }
-  .tab {
-    flex: 1; height: 32px; border: 0; background: transparent; color: var(--mist-500);
-    font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 10px;
+  .emp .who{flex:1;min-width:0}
+  .emp .who b{font-size:14.5px}
+  .emp .who b .lead{
+    font-size:10px;font-weight:900;letter-spacing:.6px;color:#1a1205;vertical-align:2px;
+    background:linear-gradient(92deg,#fde68a,var(--gold));border-radius:5px;padding:2px 6px;margin-left:6px
   }
-  .tab.on { color: var(--mist-100); background: rgb(26 34 48 / 0.8); }
-  .body { flex: 1; overflow: auto; padding: 12px 14px 16px; }
-  .empty { font-size: 12.5px; color: var(--mist-300); line-height: 1.55;
-    border: 1px solid rgb(183 193 207 / 0.08); background: rgb(6 8 12 / 0.35); border-radius: 12px; padding: 12px 13px; }
-  .agent {
-    display: grid; grid-template-columns: 10px 1fr auto; gap: 10px; align-items: center;
-    padding: 9px 4px; border-bottom: 1px solid rgb(183 193 207 / 0.06); cursor: pointer;
+  .emp .who p{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .emp .st{
+    font-size:11.5px;font-weight:700;color:var(--green);padding:5px 11px;border-radius:999px;flex:none;
+    background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);display:inline-flex;align-items:center
   }
-  .agent:last-child { border-bottom: 0; }
-  .swatch { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
-  .agent .n { font-weight: 600; font-size: 13px; }
-  .agent .r { font-size: 11px; color: var(--mist-500); }
-  .agent .st { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--mist-300); }
-  .log { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .log li { font-size: 12.5px; color: var(--mist-300); }
-  .log time { display: block; font: 10px/1.2 "JetBrains Mono", ui-monospace, monospace; color: var(--mist-500); margin-bottom: 2px; }
-  .task {
-    margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgb(183 193 207 / 0.06);
+  .emp .st .dots{margin-left:6px}
+  .task{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(120,160,255,.08);font-size:13.5px}
+  .task:last-child{border-bottom:0}
+  .task .tic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px}
+  .task .tic.run{color:var(--cyan);border:1.5px solid rgba(34,211,238,.6)}
+  .task .tic.wait{color:var(--violet);border:1.5px solid rgba(167,139,250,.6)}
+  .task .tic.done{color:#06101f;background:var(--green)}
+  .task p{flex:1;min-width:0;line-height:1.45}
+  .task p .dots{color:var(--cyan)}
+  .task .tag{
+    flex:none;font-size:11px;font-weight:700;color:#c7d5f2;padding:4px 9px;border-radius:7px;
+    background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.3)
   }
-  .task .id { font: 11px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--signal); }
-  .task h3 { font-size: 13.5px; font-weight: 600; margin: 4px 0 6px; }
-  .bar { height: 4px; background: #1c2534; border-radius: 99px; overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 0; background: var(--signal); }
-  .hint { font-size: 11px; color: var(--mist-500); margin-top: 8px; }
-  .job-form { display: grid; gap: 7px; margin-bottom: 14px; }
-  .job-form label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mist-500); }
-  .job-form input, .job-form select, .job-form textarea {
-    width: 100%; height: 30px; padding: 0 8px; border-radius: 8px;
-    border: 1px solid rgb(183 193 207 / 0.16); background: rgb(6 8 12 / 0.45); color: var(--mist-100);
+  .bar-row{display:grid;grid-template-columns:112px 1fr 40px;align-items:center;gap:10px;padding:7.5px 0;font-size:13px}
+  .bar-row .nm{color:#d5e1f8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar{height:9px;border-radius:99px;background:rgba(120,160,255,.14);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+  .bar-row b{text-align:right;font-size:13px}
+  .board .foot{font-size:12px;color:var(--muted);line-height:1.55;padding:10px 0 2px;border-top:1px solid rgba(120,160,255,.08);margin-top:8px}
+  .donut-wrap{display:flex;align-items:center;gap:16px;padding:4px 0 8px}
+  .donut{position:relative;width:124px;height:124px;flex:none}
+  .donut svg{transform:rotate(-90deg)}
+  .donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .donut .mid b{font-size:27px;font-weight:900;line-height:1}
+  .donut .mid small{font-size:11px;color:var(--muted);margin-top:3px}
+  .legend{flex:1;font-size:13px}
+  .legend div{display:flex;align-items:center;gap:9px;padding:5px 0;color:#d5e1f8}
+  .legend i{width:10px;height:10px;border-radius:50%;flex:none}
+  .legend b{margin-left:auto}
+  footer{max-width:1720px;margin:16px auto 0;text-align:center;font-size:12px;color:#5f7099}
+  @media(max-width:1180px){
+    .board-grid{grid-template-columns:1fr 1fr}
+    .board-col:nth-child(3){border-left:0;padding-left:0}
   }
-  .job-form textarea { height: 56px; padding: 6px 8px; resize: vertical; }
-  .job-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .job-card {
-    padding: 10px 4px 12px; border-bottom: 1px solid rgb(183 193 207 / 0.06);
+  @media(max-width:760px){
+    body{padding:12px 10px 18px}
+    .brand{min-width:0}.brand h1{font-size:20px}
+    nav.tabs{order:3;width:100%;justify-content:center}
+    nav.tabs button{padding:8px 13px;font-size:13px}
+    .stats{margin-left:0;width:100%}
+    .stat{flex:1;min-width:0;padding:8px 10px}.stat b{font-size:18px}
+    canvas#scene{aspect-ratio:1.35/1;min-height:300px}
+    .board-grid{grid-template-columns:1fr}
+    .board-col{padding-right:0}
+    .board-col + .board-col{border-left:0;padding-left:0}
+    .controls button{width:38px;height:38px}
+    .timeline{right:14px}
   }
-  .job-card .meta { font: 10px/1.3 "JetBrains Mono", ui-monospace, monospace; color: var(--mist-500); margin: 3px 0 6px; }
-  .job-card h3 { font-size: 13px; font-weight: 600; margin: 2px 0 4px; }
-  .job-card .notes { font-size: 12px; color: var(--mist-300); margin-bottom: 8px; }
-  .chip {
-    display: inline-block; height: 22px; padding: 0 8px; margin: 0 4px 4px 0; border-radius: 999px;
-    border: 1px solid rgb(183 193 207 / 0.16); background: rgb(14 19 27 / 0.7);
-    font: 10px/22px "JetBrains Mono", ui-monospace, monospace; color: var(--mist-300);
-  }
-  .chip.inquiry { color: var(--mist-100); }
-  .chip.quoted { color: var(--signal-strong); border-color: rgb(124 196 214 / 0.35); }
-  .chip.waiting { color: var(--warn); border-color: rgb(242 180 106 / 0.35); }
-  .chip.paid { color: var(--ok); border-color: rgb(111 227 164 / 0.35); }
-  .chip.hold { color: var(--bad); border-color: rgb(255 138 122 / 0.4); }
-  .job-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-  .job-actions select, .job-actions button { height: 26px; padding: 0 8px; border-radius: 8px; font-size: 11px;
-    border: 1px solid rgb(183 193 207 / 0.14); background: rgb(26 34 48 / 0.7); color: var(--mist-100); }
-  .hold-note { font-size: 11px; color: var(--bad); margin-top: 6px; }
-  @media (max-width: 1023px) {
-    .metrics { display: none; }
-    .cams { bottom: 40px; }
-    .stamp { display: none; }
-    .top { right: 12px; }
-  }
-  @media (max-width: 419px) {
-    .status span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .brand p { display: none; }
+  @media(prefers-reduced-motion:reduce){
+    .dots i,.live-chip i,.ava::after{animation:none}
   }
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div class="hud">
-  <header class="top surface">
-    <span class="logo" aria-hidden="true">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="3.2" fill="#9ad7e6"/>
-        <circle cx="12" cy="3.8" r="2" fill="#E8B04A"/>
-        <circle cx="19.1" cy="8.1" r="2" fill="#5CC8D7"/>
-        <circle cx="19.1" cy="15.9" r="2" fill="#A78BFA"/>
-        <circle cx="12" cy="20.2" r="2" fill="#6C9EFF"/>
-        <circle cx="4.9" cy="15.9" r="2" fill="#5FD39A"/>
-        <circle cx="4.9" cy="8.1" r="2" fill="#F08A7E"/>
-      </svg>
-    </span>
-    <div class="brand">
-      <h1>3D Claude Hub Remote</h1>
-      <p id="modeLine">Orion Lead · Fiverr watch 24/7 · Rex reports 21:00</p>
+
+<header>
+  <div class="brand">
+    <div class="logo">▦</div>
+    <div>
+      <h1>Văn phòng AI</h1>
+      <p>Mỗi trạm sáng theo việc thật.</p>
     </div>
-    <div class="metrics" aria-label="Metrics">
-      <div class="metric"><b id="mAgents">6</b><span>Agents</span></div>
-      <div class="metric"><b id="mActive" style="color:var(--signal-strong)">0</b><span>Active</span></div>
-      <div class="metric"><b id="mPending">0</b><span>Open</span></div>
-      <div class="metric"><b id="mDone" style="color:var(--ok)">0</b><span>Paid</span></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="active" data-view="office">Văn phòng 3D</button>
+    <button data-view="routes">Sơ đồ tuyến</button>
+    <button data-view="timeline">Dòng thời gian</button>
+  </nav>
+  <div class="stats">
+    <div class="stat run"><div class="ic">⚡</div><div><small>Đang chạy</small><b>6</b></div></div>
+    <div class="stat wait"><div class="ic">▤</div><div><small>Cần duyệt</small><b>2</b></div></div>
+    <div class="stat done"><div class="ic">✓</div><div><small>Hoàn thành</small><b>4<em>67%</em></b></div></div>
+  </div>
+</header>
+
+<main>
+  <section class="stage-wrap" id="stageWrap">
+    <canvas id="scene"></canvas>
+    <div class="live-chip"><i></i>LIVE <span>· 6 agent đang làm việc · <span id="clock">--:--</span></span></div>
+    <div class="controls">
+      <button id="btnPlay" title="Tạm dừng / chạy tiếp">⏸</button>
+      <button id="btnZoomIn" title="Phóng to">＋</button>
+      <button id="btnZoomOut" title="Thu nhỏ">－</button>
+      <button id="btnReset" title="Về toàn cảnh">⟲</button>
+      <button id="btnFull" title="Toàn màn hình">⛶</button>
     </div>
-    <div class="status" role="status"><i class="dot" id="dot"></i><span id="statusLabel">Ready</span></div>
-    <div class="actions">
-      <button class="btn" id="btnPause" type="button" disabled>Pause</button>
-      <button class="btn primary" id="btnRun" type="button">Run demo</button>
-    </div>
-  </header>
-  <div class="cams" id="cams"></div>
-  <aside class="rail surface">
-    <div class="tabs">
-      <button class="tab" data-tab="sessions" type="button">Sessions</button>
-      <button class="tab on" data-tab="jobs" type="button">Jobs</button>
-      <button class="tab" data-tab="activity" type="button">Activity</button>
-      <button class="tab" data-tab="agents" type="button">Agents</button>
-    </div>
-    <div class="body" id="panel"></div>
-  </aside>
-  <section class="live" id="liveBoard" aria-label="Live agent board">
-    <div class="live-head">
-      <span class="pulse-dot" style="background:#ff5a5a;color:#ff5a5a"></span>
-      <b>LIVE</b><span class="sub">6 agents working</span>
-      <button class="live-toggle" id="liveToggle" type="button" aria-label="Collapse live board">–</button>
-    </div>
-    <div class="live-body" id="liveBody"></div>
+    <div class="timeline" id="timeline"></div>
+    <div class="toast" id="toast"></div>
   </section>
-  <div class="stamp">claude-office · v2 · Orion Lead · Fiverr watch 24/7</div>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <div class="filters" id="filters"></div>
+
+  <!-- BẢNG TASK DUY NHẤT: toàn bộ đội + việc + hiệu suất + tiến độ trong 1 page -->
+  <section class="board" id="board">
+    <div class="board-head">
+      <h2>Bảng việc cả đội <span>· 1 trang duy nhất</span></h2>
+      <div class="sum">
+        <span class="g">● 6 agent đang chạy</span>
+        <span class="v">▤ 2 việc chờ Long duyệt</span>
+        <span>✓ 4 gig Fiverr đang live</span>
+      </div>
+    </div>
+    <div class="board-grid">
+      <div class="board-col">
+        <h3>Nhân viên đang chạy · 6/6</h3>
+        <div id="empList"></div>
+      </div>
+      <div class="board-col">
+        <h3>Việc nổi bật hôm nay</h3>
+        <div id="taskList"></div>
+      </div>
+      <div class="board-col">
+        <h3>Hiệu suất theo phòng</h3>
+        <div id="barList"></div>
+        <h3 style="margin-top:16px">Tiến độ hôm nay · 6 việc</h3>
+        <div class="donut-wrap">
+          <div class="donut">
+            <svg width="124" height="124" viewBox="0 0 124 124">
+              <circle cx="62" cy="62" r="50" fill="none" stroke="rgba(120,160,255,.14)" stroke-width="14"/>
+              <circle id="donutArc2" cx="62" cy="62" r="50" fill="none" stroke="#a78bfa" stroke-width="14"
+                      stroke-dasharray="314.2" stroke-dashoffset="314.2"/>
+              <circle id="donutArc" cx="62" cy="62" r="50" fill="none" stroke="#34d399" stroke-width="14"
+                      stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2"/>
+            </svg>
+            <div class="mid"><b>67%</b><small>Hoàn thành</small></div>
+          </div>
+          <div class="legend">
+            <div><i style="background:#34d399"></i>Hoàn thành<b>4</b></div>
+            <div><i style="background:#fbbf24"></i>Đang chạy<b>6</b></div>
+            <div><i style="background:#60a5fa"></i>Đang chờ<b>0</b></div>
+            <div><i style="background:#a78bfa"></i>Chờ duyệt<b>2</b></div>
+            <div><i style="background:#fb7185"></i>Lỗi<b>0</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="foot">4 gig Fiverr đang live: sourcing nến/gốm/thủ công · xếp container 3D · website/app · nội thất/decor/pet.
+    Chờ Long duyệt: email buyer của Piper và nháp chào khách Facebook của Iris — duyệt mới gửi, không tự gửi.</p>
+  </section>
+</main>
+
+<footer>Đội agent của Long · Orion Lead canh Fiverr 24/7 · Rex báo cáo cả đội 21:17 mỗi ngày</footer>
+
 <script>
-(function () {
-  const PI = Math.PI;
-  const FLOOR = { width: 30, depth: 21, minX: -15, maxX: 15, minZ: -9.5, maxZ: 11.5 };
-  const CORRIDOR_Z = 2.8;
-  const WALL_H = 4.4;
-  const DESK_TOP_Y = 0.76;
-  const HUB = { x: 0, z: -0.6 };
+"use strict";
+/* ================= Dữ liệu đội ================= */
+const AGENTS = [
+  {id:"orion", name:"Orion", lead:true,  color:"#fbbf24", skin:"#f2c79b", hair:"#3b2a1a",
+   role:"Lead · canh Fiverr 24/7, trả lời khách thật, chặn lừa đảo",
+   room:"lead", desk:[13.1,12.9], scale:1.22},
+  {id:"iris",  name:"Iris",  color:"#22d3ee", skin:"#f6cfa8", hair:"#5b3418",
+   role:"Lùng khách sourcing trên Facebook công khai",
+   room:"iris", desk:[3.1,3.6], scale:1},
+  {id:"piper", name:"Piper", color:"#f472b6", skin:"#eebd93", hair:"#221a2e",
+   role:"Tìm công ty nhập khẩu, soạn email chờ Long duyệt",
+   room:"piper", desk:[9.6,3.6], scale:1},
+  {id:"kai",   name:"Kai",   color:"#a78bfa", skin:"#d9a06b", hair:"#14100c",
+   role:"Sản phẩm 3D / demo xếp container bán được",
+   room:"kai", desk:[16.0,3.6], scale:1},
+  {id:"quinn", name:"Quinn", color:"#34d399", skin:"#f6cfa8", hair:"#7c2d12",
+   role:"Tìm khách website / template cho nhà máy, xưởng",
+   room:"quinn", desk:[19.8,12.9], scale:1},
+  {id:"rex",   name:"Rex",   color:"#fb923c", skin:"#e8b184", hair:"#2f2f38",
+   role:"Báo cáo cả đội + cải tiến gig lúc 21:17",
+   room:"rex", desk:[25.0,12.9], scale:1},
+];
+const ROOMS = [
+  {id:"iris",  name:"Săn khách Facebook", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
+  {id:"piper", name:"Outreach Buyer",     icon:"✉", color:"#f472b6", x:6.8,  y:0,   w:6.4, h:6.8, floor:"#ecdcbe", rug:"#fbd3e6"},
+  {id:"kai",   name:"Studio 3D",          icon:"⬡", color:"#a78bfa", x:13.2, y:0,   w:6.6, h:6.8, floor:"#e3d6c2", rug:"#ddd0fb"},
+  {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:8.2, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
+  {id:"meet",  name:"Phòng họp",          icon:"◉", color:"#60a5fa", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#c9ddfb"},
+  {id:"play",  name:"Khu giải trí",       icon:"♪", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
+  {id:"lead",  name:"Ban điều hành · Fiverr", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
+  {id:"quinn", name:"Website & Template", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
+  {id:"rex",   name:"Báo cáo",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:5.1, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
+];
+const WORLD = {w:28, h:16};
+const TV_LINES = [
+  "Canh briefs · inbox · orders Fiverr",
+  "4 gig đang live — sẵn sàng nhận đơn",
+  "Trả lời khách thật trong giá package",
+  "Chặn lừa đảo gửi file HTML",
+  "Rex báo cáo cả đội lúc 21:17",
+];
+const TASKS = [
+  {st:"run",  text:"Orion canh Fiverr mỗi 3 giờ — briefs, inbox, orders", tag:"Ban điều hành"},
+  {st:"run",  text:"Iris lùng bài Facebook công khai tìm buyer sourcing", tag:"Săn khách FB"},
+  {st:"wait", text:"Piper thẩm định buyer + soạn email, chờ Long duyệt", tag:"Outreach"},
+  {st:"run",  text:"Kai làm demo xếp container 3D 20DC / 40DC / 40HC", tag:"Studio 3D"},
+  {st:"run",  text:"Quinn tìm nhà máy, xưởng cần website catalog", tag:"Website"},
+  {st:"run",  text:"Rex tổng hợp số liệu cả đội, báo cáo 21:17", tag:"Báo cáo"},
+  {st:"done", text:"4 gig Fiverr đã live: sourcing · container · web · nội thất/pet", tag:"Fiverr"},
+  {st:"wait", text:"Nháp chào khách Facebook của Iris chờ Long duyệt", tag:"Săn khách FB"},
+];
+const BARS = [
+  {name:"Ban điều hành", pct:96, color:"#22d3ee"},
+  {name:"Săn khách FB",  pct:88, color:"#34d399"},
+  {name:"Outreach Buyer",pct:84, color:"#fbbf24"},
+  {name:"Studio 3D",     pct:92, color:"#fb7185"},
+  {name:"Website",       pct:90, color:"#a78bfa"},
+  {name:"Báo cáo",       pct:100,color:"#60a5fa"},
+];
+const TIMELINE = [
+  ["☀","Sáng","Iris lùng Facebook tìm buyer"],
+  ["✉","Cuối sáng","Piper tìm công ty nhập khẩu"],
+  ["⬡","Đầu chiều","Kai làm sản phẩm 3D / container"],
+  ["▣","Chiều","Quinn tìm khách website"],
+  ["⚡","Mỗi 3 giờ","Orion canh Fiverr 24/7"],
+  ["▤","21:17","Rex báo cáo cả đội"],
+];
 
-  const AGENTS = [
-    { id: "orion", name: "Orion", role: "LEAD · Fiverr watch 24/7", tagline: "Watches Fiverr briefs, inbox and orders around the clock. Replies to real clients within package prices, blocks HTML-file scams, hard jobs go to Philip. Rex reports daily.", color: "#E8B04A", home: "hub" },
-    { id: "iris",  name: "Iris",  role: "Costing",      tagline: "Builds cost from photo + size + qty. No invented FOB.", color: "#5CC8D7", home: "research" },
-    { id: "piper", name: "Piper", role: "Quote match",  tagline: "Matches the SKU to factory quotes on file.", color: "#A78BFA", home: "product" },
-    { id: "kai",   name: "Kai",   role: "3D / PPT",     tagline: "Draws the 20/40/40HC load or the customer deck.", color: "#6C9EFF", home: "dev" },
-    { id: "quinn", name: "Quinn", role: "Web / logo",   tagline: "One-page or logo after Philip OK.", color: "#5FD39A", home: "testing" },
-    { id: "rex",   name: "Rex",   role: "Daily log",    tagline: "Writes the day: jobs in, quoted, waiting, paid.", color: "#F08A7E", home: "review" }
+/* ================= Canvas isometric ================= */
+const canvas = document.getElementById("scene");
+const ctx = canvas.getContext("2d");
+let W = 0, H = 0, DPR = 1, U = 20;
+const view = {zoom:1, panX:0, panY:0, tZoom:1, tPanX:0, tPanY:0};
+let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let showRoutes = false, selectedRoom = null, simT = 0;
+
+function resize(){
+  const r = canvas.getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  U = Math.min(W / 47, H / 25.5);
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+
+/* Chiếu isometric: x đông, y nam, z cao */
+function proj(x, y, z){
+  z = z || 0;
+  const cx = (WORLD.w - WORLD.h) / 2, cy = (WORLD.w + WORLD.h) / 4;
+  return [
+    W/2 + ((x - y) - cx) * U * view.zoom + view.panX,
+    H/2 + ((x + y) / 2 - cy) * U * view.zoom - z * U * view.zoom + view.panY
   ];
-  const BY_ID = Object.fromEntries(AGENTS.map((a) => [a.id, a]));
+}
+function poly(pts, fill, stroke, lw){
+  ctx.beginPath();
+  pts.forEach((p,i)=> i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]));
+  ctx.closePath();
+  if (fill){ ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); }
+}
+function shade(hex, f){
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, Math.round(((n>>16)&255)*f));
+  const g = Math.min(255, Math.round(((n>>8)&255)*f));
+  const b = Math.min(255, Math.round((n&255)*f));
+  return "rgb("+r+","+g+","+b+")";
+}
+/* Hộp isometric: mặt trên + 2 mặt bên */
+function box(x, y, w, d, h, color, topColor){
+  const a=proj(x,y,h), b=proj(x+w,y,h), c=proj(x+w,y+d,h), e=proj(x,y+d,h);
+  const c0=proj(x+w,y+d,0), e0=proj(x,y+d,0), b0=proj(x+w,y,0);
+  poly([e,c,c0,e0], shade(color,.72));
+  poly([b,c,c0,b0], shade(color,.88));
+  poly([a,b,c,e], topColor || shade(color,1.12), "rgba(60,40,20,.18)", 1);
+}
+function floorRect(x, y, w, d, fill, stroke){
+  poly([proj(x,y),proj(x+w,y),proj(x+w,y+d),proj(x,y+d)], fill, stroke, 1);
+}
+/* Tường kính phía sau (cạnh bắc + tây) */
+function glassWalls(r){
+  const hgt = 1.55;
+  const a=proj(r.x,r.y,hgt), b=proj(r.x+r.w,r.y,hgt), b0=proj(r.x+r.w,r.y,0), a0=proj(r.x,r.y,0);
+  const c=proj(r.x,r.y+r.h,hgt), c0=proj(r.x,r.y+r.h,0);
+  ctx.save();
+  poly([a,b,b0,a0], "rgba(148,197,255,.13)");
+  poly([a,c,c0,a0], "rgba(148,197,255,.09)");
+  ctx.strokeStyle = "rgba(170,215,255,.4)"; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.moveTo(a[0],a[1]); ctx.lineTo(c[0],c[1]); ctx.stroke();
+  ctx.strokeStyle = "rgba(170,215,255,.22)"; ctx.lineWidth = 1;
+  for (let i=1;i<Math.round(r.w);i++){
+    const p1=proj(r.x+i,r.y,hgt), p0=proj(r.x+i,r.y,0);
+    ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p0[0],p0[1]); ctx.stroke();
+  }
+  for (let i=1;i<Math.round(r.h);i++){
+    const p1=proj(r.x,r.y+i,hgt), p0=proj(r.x,r.y+i,0);
+    ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p0[0],p0[1]); ctx.stroke();
+  }
+  /* viền neon chân tường theo màu phòng */
+  ctx.strokeStyle = r.color; ctx.globalAlpha = .55; ctx.lineWidth = 2;
+  ctx.shadowColor = r.color; ctx.shadowBlur = 8;
+  ctx.beginPath();
+  const s1=proj(r.x,r.y+r.h,0), s2=proj(r.x+r.w,r.y+r.h,0), s3=proj(r.x+r.w,r.y,0);
+  ctx.moveTo(s1[0],s1[1]); ctx.lineTo(s2[0],s2[1]); ctx.lineTo(s3[0],s3[1]); ctx.stroke();
+  ctx.restore();
+}
+/* ---------- Nội thất ---------- */
+function deskUnit(x, y, color, flip){
+  /* bàn + 2 màn hình sáng + ghế */
+  box(x, y, 2.1, .95, .62, "#b98a5e", "#e6c491");
+  const flick = .82 + .18*Math.sin(simT*3 + x*2.1 + y);
+  [[x+.28,y+.16],[x+1.18,y+.16]].forEach((m,i)=>{
+    box(m[0], m[1], .68, .07, 1.28, "#1e293b");
+    const p = proj(m[0]+.05, m[1]+.075, 1.24), q = proj(m[0]+.63, m[1]+.075, 1.24);
+    const q2 = proj(m[0]+.63, m[1]+.075, .82), p2 = proj(m[0]+.05, m[1]+.075, .82);
+    ctx.save(); ctx.globalAlpha = flick;
+    poly([p,q,q2,p2], i ? "#0e2a3f" : "#10233d");
+    ctx.strokeStyle = color; ctx.lineWidth = 1.3; ctx.globalAlpha = flick*.9;
+    for (let ln=0; ln<3; ln++){
+      const zz = 1.14 - ln*.11, len = .2 + .16*((ln*7+Math.round(x))%3)/2;
+      const a1=proj(m[0]+.1, m[1]+.08, zz), a2=proj(m[0]+.1+len, m[1]+.08, zz);
+      ctx.beginPath(); ctx.moveTo(a1[0],a1[1]); ctx.lineTo(a2[0],a2[1]); ctx.stroke();
+    }
+    ctx.restore();
+  });
+  box(x+.72, y+1.12, .66, .55, .42, "#334155", "#475569");           /* ghế */
+  box(x+.72, y+1.55, .66, .1, .95, "#334155", "#52637a");            /* lưng ghế */
+  if (flip) box(x+1.78, y+.55, .24, .24, .78, color);                  /* đèn/chậu nhỏ */
+}
+function plant(x, y, s){
+  s = s || 1;
+  box(x-.16*s, y-.16*s, .32*s, .32*s, .34*s, "#9a6a44", "#b98a5e");
+  const p = proj(x, y, .3*s), u = U*view.zoom*s;
+  ctx.save();
+  [[0,-.95,.34],[-.3,-.7,.26],[.3,-.72,.27],[0,-.55,.3]].forEach((l,i)=>{
+    ctx.beginPath();
+    ctx.fillStyle = ["#2f9e63","#37b874","#278754","#43c67f"][i];
+    ctx.ellipse(p[0]+l[0]*u, p[1]+l[1]*u, l[2]*u, l[2]*u*.82, 0, 0, Math.PI*2);
+    ctx.fill();
+  });
+  ctx.restore();
+}
+function shelf(x, y, color){
+  box(x, y, 1.7, .42, 1.5, "#8a6844", "#a37c52");
+  for (let rI=0;rI<3;rI++) for (let i=0;i<4;i++)
+    box(x+.12+i*.4, y+.1, .26, .24, .34+rI*.42, ["#e0655a","#4f83cc","#e8b54d","#57b06a"][(i+rI)%4]);
+  box(x+.12, y+.1, 1.45, .05, 1.52, color);
+}
+function sofa(x, y, w, color){
+  box(x, y, w, .85, .5, color, shade(color,1.15));
+  box(x, y-.12, w, .22, .92, color, shade(color,1.05));
+  box(x-.14, y, .2, .85, .72, shade(color,.9));
+  box(x+w-.06, y, .2, .85, .72, shade(color,.9));
+}
+function roundTable(x, y, r, color, top){
+  const p = proj(x, y, .55), u = U*view.zoom;
+  ctx.save();
+  ctx.beginPath(); ctx.fillStyle = shade(color,.7);
+  ctx.ellipse(p[0], p[1]+.5*u, r*u*.92, r*u*.46, 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.fillStyle = top || shade(color,1.15);
+  ctx.ellipse(p[0], p[1], r*u, r*u*.5, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "rgba(60,40,20,.25)"; ctx.stroke();
+  ctx.restore();
+}
+function lampGlow(x, y, z, color, rad){
+  const p = proj(x, y, z), u = U*view.zoom;
+  const g = ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],rad*u);
+  g.addColorStop(0, color+"55"); g.addColorStop(1, color+"00");
+  ctx.save(); ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(p[0],p[1],rad*u,0,Math.PI*2); ctx.fill(); ctx.restore();
+}
+/* Danh sách vật thể vẽ theo độ sâu */
+const FURNITURE = [];
+function addFurn(x, y, fn){ FURNITURE.push({d:x+y, fn}); }
+function buildFurniture(){
+  FURNITURE.length = 0;
+  const room = id => ROOMS.find(r=>r.id===id);
+  AGENTS.forEach(a=>{
+    const r = room(a.room);
+    addFurn(a.desk[0]+1, a.desk[1]+1, ()=> deskUnit(a.desk[0]-.55, a.desk[1]-.9, a.color, a.lead));
+    addFurn(r.x+.7, r.y+.7, ()=> plant(r.x+.75, r.y+.8, 1.05));
+    addFurn(r.x+r.w-.7, r.y+.8, ()=> shelf(r.x+r.w-2.0, r.y+.35, a.color));
+    addFurn(r.x+r.w-.6, r.y+r.h-.6, ()=> plant(r.x+r.w-.65, r.y+r.h-.7, .85));
+  });
+  /* bàn phụ cho đông vui */
+  [[4.6,1.6,"#22d3ee"],[11.0,1.6,"#f472b6"],[17.6,1.6,"#a78bfa"],[21.2,11.0,"#34d399"]]
+    .forEach(d=> addFurn(d[0]+1, d[1]+1, ()=> deskUnit(d[0], d[1], d[2], false)));
+  /* Pantry */
+  addFurn(26, 2, ()=>{ box(24.6,.5,3.0,.9,1.0,"#7c8aa0","#cbd5e1"); box(25.0,.62,.7,.6,1.45,"#334155","#64748b"); });
+  addFurn(22, 3, ()=> roundTable(21.6,3.4,1.0,"#8a6844","#e6c491"));
+  addFurn(25.5, 5, ()=> roundTable(25.2,4.9,.85,"#8a6844","#e6c491"));
+  addFurn(20.6, 5.8, ()=> sofa(20.4,5.5,2.6,"#2dd4bf"));
+  addFurn(27.2, 6, ()=> plant(27.2,6.0,1.15));
+  /* Phòng họp */
+  addFurn(3.4, 13.4, ()=> roundTable(3.1,12.9,1.85,"#7a5c3e","#d9b57f"));
+  [[1.2,11.4],[4.9,11.4],[1.2,14.6],[4.9,14.6]].forEach(c=>
+    addFurn(c[0],c[1], ()=> box(c[0],c[1],.62,.55,.45,"#3b5bdb","#5c7cfa")));
+  addFurn(3.2, 9.9, ()=>{ box(1.4,9.55,3.4,.14,1.7,"#1e3a5f","#2b4c7e");
+    const p=proj(1.6,9.72,1.62),q=proj(4.6,9.72,1.62),q2=proj(4.6,9.72,.35),p2=proj(1.6,9.72,.35);
+    poly([p,q,q2,p2],"#0b2740"); });
+  /* Khu giải trí: bàn bóng bàn + sofa + máy game */
+  addFurn(8.4, 12.6, ()=>{ box(6.9,11.6,2.9,1.6,.72,"#1d7a4f","#25a366");
+    const a=proj(8.35,11.6,.74),b=proj(8.35,13.2,.74);
+    ctx.strokeStyle="#eafff3";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke(); });
+  addFurn(7.6, 15, ()=> sofa(6.7,14.9,2.7,"#8b5cf6"));
+  addFurn(10.1, 10.2, ()=>{ box(9.55,9.6,.75,.6,1.55,"#312e81","#4338ca");
+    const p=proj(9.62,10.22,1.48),q=proj(10.23,10.22,1.48),q2=proj(10.23,10.22,.95),p2=proj(9.62,10.22,.95);
+    poly([p,q,q2,p2],"#67e8f9"); });
+  /* Ban điều hành: bàn Lead lớn + thảm vàng + cây */
+  addFurn(14.2, 10.6, ()=>{ box(12.3,9.7,3.4,.5,1.05,"#8a6844","#c9a06a"); });
+  addFurn(11.2, 15.2, ()=> plant(11.15,15.15,1.2));
+  addFurn(16.9, 15.2, ()=> plant(16.85,15.15,1.2));
+}
+buildFurniture();
 
-  const LOC = {
-    hub:      { label: "Operations Hub",       x: 0,     z: 1.15,  face: PI },
-    ops:      { label: "Ops Console",          x: -8.25, z: 0.05,  face: PI },
-    research: { label: "Research Station",     x: -10,   z: -3.75, face: PI },
-    product:  { label: "Product Station",      x: -6.5,  z: -3.75, face: PI },
-    dev:      { label: "Engineering Station",  x: 6.5,   z: -3.75, face: PI },
-    testing:  { label: "QA Lab",               x: 10,    z: -3.75, face: PI },
-    review:   { label: "Review Station",       x: 8.25,  z: 0.05,  face: PI },
-    planning: { label: "Planning Board",       x: -11.4, z: 4.2,   face: -PI / 2 }
+/* ================= Nhân vật ================= */
+function makeWalker(a, isAgent){
+  return {
+    a, isAgent, x:a.desk?a.desk[0]:a.x, y:a.desk?a.desk[1]:a.y,
+    state:"sit", timer:2+Math.random()*5, tx:0, ty:0, phase:Math.random()*6.28,
+    speed:.85+Math.random()*.35, dir:1, path:[]
   };
-  const STATIONS = [
-    { id: "ops",      owner: "orion", monitors: 3 },
-    { id: "research", owner: "iris",  monitors: 2 },
-    { id: "product",  owner: "piper", monitors: 2 },
-    { id: "dev",      owner: "kai",   monitors: 3 },
-    { id: "testing",  owner: "quinn", monitors: 2 },
-    { id: "review",   owner: "rex",   monitors: 2 }
-  ].map((s) => ({ ...s, label: LOC[s.id].label, x: LOC[s.id].x, z: LOC[s.id].z - 1.2 }));
+}
+const walkers = AGENTS.map(a=>makeWalker(a,true));
+const NPCS = [
+  {name:"", color:"#64748b", skin:"#eebd93", hair:"#1f2937", x:2,  y:8.0, scale:.92},
+  {name:"", color:"#7c6aae", skin:"#f2c79b", hair:"#3b2a1a", x:24, y:8.1, scale:.92},
+  {name:"", color:"#4f83cc", skin:"#d9a06b", hair:"#14100c", x:14, y:7.6, scale:.92},
+  {name:"", color:"#b0657a", skin:"#f6cfa8", hair:"#5b3418", x:21.5,y:4.2, scale:.92},
+  {name:"", color:"#5a8a72", skin:"#e8b184", hair:"#2f2f38", x:3.1,y:12.0, scale:.92},
+];
+NPCS.forEach(n=>{ const w=makeWalker(n,false); w.state="walk"; w.path=[[n.x,n.y]]; walkers.push(w); });
 
-  const PHASES = [
-    { id: "intake",         agent: "orion", loc: "hub",      sec: 4.2, title: "Take the RFQ",              log: "Orion takes the RFQ at the hub." },
-    { id: "planning",       agent: "piper", loc: "planning", sec: 5.2, title: "Match quote file",          log: "Piper matches the SKU to quotes on file." },
-    { id: "research",       agent: "iris",  loc: "research", sec: 5.0, title: "Build the cost",            log: "Iris builds cost from photo + size + qty." },
-    { id: "implementation", agent: "kai",   loc: "dev",      sec: 6.8, title: "Draw load / PPT",           log: "Kai draws the 3D load or the customer deck." },
-    { id: "testing",        agent: "quinn", loc: "testing",  sec: 5.0, title: "Web / logo if OK",          log: "Quinn waits for Philip OK on web / logo." },
-    { id: "review",         agent: "rex",   loc: "review",   sec: 5.0, title: "Log the day",               log: "Rex logs jobs in, quoted, waiting, paid." },
-    { id: "done",           agent: "orion", loc: "hub",      sec: 3.2, title: "Hold or close",             log: "Orion holds hard jobs for Philip. No auto-send." }
-  ];
-
-  const CAMS = {
-    overview:      { label: "Overview",      pos: [-1.2, 20, 25],  tgt: [-1.2, 0, 0.8] },
-    hub:           { label: "Ops Hub",       pos: [0.6, 7.2, 9.6], tgt: [0, 1, -2.4] },
-    research:      { label: "Research",      pos: [-8.2, 6.2, 5.6], tgt: [-8.25, 0.6, -2.8] },
-    development:   { label: "Development",   pos: [8.2, 6.2, 5.6],  tgt: [8.25, 0.6, -2.8] },
-    collaboration: { label: "Collaboration", pos: [-3.2, 8.4, 15],  tgt: [-6.8, 0.5, 4.6] }
-  };
-
-  const RIGS = {
-    orion: { s: 1.28, hipY: 0.70, thigh: 0.31, shin: 0.31, hipX: 0.13, shY: 0.50, shX: 0.36, uArm: 0.26, fArm: 0.25, headY: 0.64 },
-    iris:  { s: 0.98, hipY: 0.66, thigh: 0.29, shin: 0.29, hipX: 0.11, shY: 0.44, shX: 0.29, uArm: 0.25, fArm: 0.24, headY: 0.58 },
-    piper: { s: 1.00, hipY: 0.66, thigh: 0.29, shin: 0.29, hipX: 0.12, shY: 0.46, shX: 0.31, uArm: 0.25, fArm: 0.24, headY: 0.60 },
-    kai:   { s: 1.04, hipY: 0.66, thigh: 0.29, shin: 0.29, hipX: 0.13, shY: 0.47, shX: 0.34, uArm: 0.26, fArm: 0.25, headY: 0.61 },
-    quinn: { s: 0.96, hipY: 0.60, thigh: 0.26, shin: 0.26, hipX: 0.13, shY: 0.42, shX: 0.33, uArm: 0.23, fArm: 0.22, headY: 0.55 },
-    rex:   { s: 1.02, hipY: 0.70, thigh: 0.31, shin: 0.31, hipX: 0.11, shY: 0.50, shX: 0.29, uArm: 0.27, fArm: 0.26, headY: 0.64 }
-  };
-
-  function hash(i, k, m) {
-    const x = Math.sin(i * 127.1 + k * 311.7 + m * 74.7) * 43758.5453;
-    return x - Math.floor(x);
-  }
-  function hexTo(c) { return new THREE.Color(c); }
-  function shellOf(hex) {
-    const c = hexTo(hex);
-    const hsl = { h: 0, s: 0, l: 0 };
-    c.getHSL(hsl);
-    return new THREE.Color().setHSL(hsl.h, hsl.s * 0.62, Math.min(0.8, hsl.l + 0.14));
-  }
-  function paintOf(hex) {
-    const c = hexTo(hex);
-    const hsl = { h: 0, s: 0, l: 0 };
-    c.getHSL(hsl);
-    return new THREE.Color().setHSL(hsl.h, Math.min(1, hsl.s * 0.9), hsl.l * 0.72);
-  }
-
-  const mats = {};
-  function std(key, color, extra) {
-    if (mats[key]) return mats[key];
-    mats[key] = new THREE.MeshStandardMaterial(Object.assign({
-      color, roughness: 0.55, metalness: 0.15
-    }, extra || {}));
-    return mats[key];
-  }
-  const M = {
-    floor: std("floor", "#0c1118", { roughness: 0.92, metalness: 0.08 }),
-    wall: std("wall", "#121821", { roughness: 0.7, metalness: 0.2 }),
-    trim: std("trim", "#1c2430", { roughness: 0.4, metalness: 0.55 }),
-    metal: std("metal", "#2a3340", { roughness: 0.35, metalness: 0.7 }),
-    dark: std("dark", "#0b1018", { roughness: 0.4, metalness: 0.5 }),
-    desk: std("desk", "#1a2230", { roughness: 0.45, metalness: 0.25 }),
-    plastic: std("plastic", "#151b24", { roughness: 0.3, metalness: 0.2 }),
-    fabric: std("fabric", "#2a3140", { roughness: 0.9, metalness: 0 }),
-    warmFab: std("warmFab", "#3a322c", { roughness: 0.9, metalness: 0 }),
-    wood: std("wood", "#4a3a2c", { roughness: 0.65, metalness: 0.05 }),
-    ceramic: std("ceramic", "#6a5a4a", { roughness: 0.4, metalness: 0.1 }),
-    soil: std("soil", "#2a2218", { roughness: 1, metalness: 0 }),
-    leaf: std("leaf", "#2c6a49", { roughness: 0.75, metalness: 0 }),
-    leaf2: std("leaf2", "#3f8a60", { roughness: 0.75, metalness: 0 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: "#7aa8c4", transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.15, transmission: 0.6 }),
-    pane: new THREE.MeshPhysicalMaterial({ color: "#6a90b8", transparent: true, opacity: 0.18, roughness: 0.08, metalness: 0.2 }),
-    limb: std("limb", "#d3d8e1", { roughness: 0.4, metalness: 0.25 })
-  };
-
-  function mesh(geo, mat, x, y, z, sx, sy, sz) {
-    const m = new THREE.Mesh(geo, mat);
-    m.position.set(x || 0, y || 0, z || 0);
-    if (sx) m.scale.set(sx, sy == null ? sx : sy, sz == null ? sx : sz);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    return m;
-  }
-  const boxG = new THREE.BoxGeometry(1, 1, 1);
-  const cylG = new THREE.CylinderGeometry(0.5, 0.5, 1, 16);
-  const sphG = new THREE.SphereGeometry(0.5, 16, 12);
-  const coneG = new THREE.ConeGeometry(0.5, 1, 10);
-  const planeG = new THREE.PlaneGeometry(1, 1);
-  const torusG = new THREE.TorusGeometry(0.98, 0.035, 10, 72);
-
-  function addBox(p, mat, x, y, z, w, h, d) {
-    const m = mesh(boxG, mat, x, y, z, w, h, d);
-    p.add(m);
-    return m;
-  }
-  function addCyl(p, mat, x, y, z, r, h) {
-    const m = mesh(cylG, mat, x, y, z, r * 2, h, r * 2);
-    p.add(m);
-    return m;
-  }
-  function addSph(p, mat, x, y, z, r) {
-    const m = mesh(sphG, mat, x, y, z, r * 2, r * 2, r * 2);
-    p.add(m);
-    return m;
-  }
-
-  function canvasTex(w, h, draw) {
-    const c = document.createElement("canvas");
-    c.width = w; c.height = h;
-    const g = c.getContext("2d");
-    draw(g, w, h);
-    const t = new THREE.CanvasTexture(c);
-    t.anisotropy = 8;
-    t.needsUpdate = true;
-    return t;
-  }
-
-  const floorTex = canvasTex(1024, 1024, (g, w, h) => {
-    g.fillStyle = "#0b1016";
-    g.fillRect(0, 0, w, h);
-    g.strokeStyle = "rgba(124,196,214,0.07)";
-    g.lineWidth = 2;
-    const step = w / 20;
-    for (let i = 0; i <= 20; i++) {
-      g.beginPath(); g.moveTo(i * step, 0); g.lineTo(i * step, h); g.stroke();
-      g.beginPath(); g.moveTo(0, i * step); g.lineTo(w, i * step); g.stroke();
-    }
-    g.strokeStyle = "rgba(124,196,214,0.035)";
-    g.lineWidth = 1;
-    const fine = w / 60;
-    for (let i = 0; i <= 60; i++) {
-      g.beginPath(); g.moveTo(i * fine, 0); g.lineTo(i * fine, h); g.stroke();
-      g.beginPath(); g.moveTo(0, i * fine); g.lineTo(w, i * fine); g.stroke();
-    }
-  });
-  floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
-  floorTex.repeat.set(1, 1);
-  M.floor.map = floorTex;
-  M.floor.color = new THREE.Color("#ffffff");
-
-  const skyTex = canvasTex(8, 512, (g, w, h) => {
-    const gd = g.createLinearGradient(0, 0, 0, h);
-    gd.addColorStop(0, "#0a1020");
-    gd.addColorStop(0.35, "#1a2744");
-    gd.addColorStop(0.62, "#c46a4a");
-    gd.addColorStop(0.78, "#e89a6a");
-    gd.addColorStop(1, "#1a1418");
-    g.fillStyle = gd;
-    g.fillRect(0, 0, w, h);
-  });
-  const winTex = canvasTex(64, 128, (g, w, h) => {
-    g.fillStyle = "#000";
-    g.fillRect(0, 0, w, h);
-    for (let y = 4; y < h; y += 7) {
-      for (let x = 3; x < w; x += 6) {
-        if (Math.random() > 0.45) {
-          g.fillStyle = Math.random() > 0.2 ? "#f2d38a" : "#8ec4ff";
-          g.globalAlpha = 0.35 + Math.random() * 0.65;
-          g.fillRect(x, y, 3, 4);
-        }
-      }
-    }
-    g.globalAlpha = 1;
-  });
-  winTex.wrapS = winTex.wrapT = THREE.RepeatWrapping;
-
-  const codeTex = canvasTex(256, 256, (g, w, h) => {
-    g.fillStyle = "#03060b";
-    g.fillRect(0, 0, w, h);
-    g.font = "10px monospace";
-    const cols = ["#7cc4d6", "#6fe3a4", "#a78bfa", "#5c6b80"];
-    for (let y = 8; y < h; y += 12) {
-      g.fillStyle = cols[(y / 12) % cols.length];
-      const n = 4 + ((y * 13) % 18);
-      g.fillText("█".repeat(n).replace(/█/g, (i, idx) => (idx % 3 ? "·" : "█")).slice(0, n) + "  fn  { }", 8, y);
-    }
-  });
-  codeTex.wrapT = THREE.RepeatWrapping;
-
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#06080c");
-  scene.fog = new THREE.Fog("#06080c", 28, 90);
-
-  const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 400);
-  camera.position.set(-1.2, 20, 25);
-
-  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setSize(innerWidth, innerHeight);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-
-  const controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.target.set(-1.2, 0, 0.8);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.06;
-  controls.minDistance = 3.5;
-  controls.maxDistance = 70;
-  controls.minPolarAngle = 0;
-  controls.maxPolarAngle = PI;
-  controls.maxAzimuthAngle = Infinity;
-  controls.minAzimuthAngle = -Infinity;
-
-  scene.add(new THREE.HemisphereLight("#a8bdf0", "#3a2c20", 1.55));
-  scene.add(new THREE.AmbientLight("#4a5a80", 0.12));
-  const sun = new THREE.DirectionalLight("#ffdcbc", 2.2);
-  sun.position.set(-8, 18, 11);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 13, bottom: -13, near: 2, far: 48 });
-  sun.shadow.bias = -0.0004;
-  sun.target.position.set(0, 0, 1);
-  scene.add(sun, sun.target);
-  const rim = new THREE.DirectionalLight("#7d97d8", 0.45);
-  rim.position.set(4, 6, -20);
-  scene.add(rim);
-  [[-8.25, 3.2, -3], [8.25, 3.2, -3], [0, 3.4, -0.4], [-5.5, 3.1, 5.4], [7.5, 3.1, 6.1]].forEach(([x, y, z]) => {
-    const p = new THREE.PointLight("#ffbf82", 1.15, 12, 1.6);
-    p.position.set(x, y, z);
-    scene.add(p);
-  });
-
-  const office = new THREE.Group();
-  scene.add(office);
-
-  const floor = mesh(planeG, M.floor, 0, 0, (FLOOR.minZ + FLOOR.maxZ) / 2, FLOOR.width, FLOOR.depth, 1);
-  floor.rotation.x = -PI / 2;
-  floor.castShadow = false;
-  office.add(floor);
-  const corridor = mesh(planeG, new THREE.MeshBasicMaterial({ color: "#7cc4d6", transparent: true, opacity: 0.045, depthWrite: false }), 0, 0.004, CORRIDOR_Z, FLOOR.width - 1, 0.9, 1);
-  corridor.rotation.x = -PI / 2;
-  corridor.castShadow = false;
-  office.add(corridor);
-
-  const sky = mesh(planeG, new THREE.MeshBasicMaterial({ map: skyTex, fog: false, depthWrite: false }), 0, 10, -150, 600, 280, 1);
-  sky.castShadow = sky.receiveShadow = false;
-  office.add(sky);
-
-  const BACK_Z = FLOOR.minZ;
-  for (let x = FLOOR.minX; x <= FLOOR.maxX + 1e-6; x += 3.75) addBox(office, M.trim, x, WALL_H / 2, BACK_Z, 0.12, WALL_H, 0.22);
-  addBox(office, M.trim, 0, 0.09, BACK_Z, FLOOR.width + 0.3, 0.18, 0.34);
-  addBox(office, M.trim, 0, 3.05, BACK_Z, FLOOR.width, 0.06, 0.12);
-  addBox(office, M.trim, 0, WALL_H, BACK_Z, FLOOR.width + 0.3, 0.3, 0.34);
-  [FLOOR.minX - 0.1, FLOOR.maxX + 0.1].forEach((x) => {
-    for (let z = FLOOR.minZ + 3.75; z < FLOOR.maxZ - 0.5; z += 3.75) addBox(office, M.trim, x, WALL_H / 2, z, 0.2, WALL_H, 0.12);
-    addBox(office, M.trim, x, WALL_H, (FLOOR.minZ + FLOOR.maxZ) / 2, 0.32, 0.3, FLOOR.depth + 0.3);
-    addBox(office, M.wall, x, 0.45, (FLOOR.minZ + FLOOR.maxZ) / 2, 0.3, 0.9, FLOOR.depth + 0.3);
-  });
-  addBox(office, M.wall, 0, -0.06, FLOOR.maxZ + 0.1, FLOOR.width + 0.5, 0.18, 0.2);
-  const backGlass = mesh(planeG, M.pane, 0, WALL_H / 2, BACK_Z + 0.04, FLOOR.width, WALL_H, 1);
-  backGlass.castShadow = false;
-  office.add(backGlass);
-
-  const towerG = new THREE.BoxGeometry(1, 1, 1);
-  towerG.translate(0, 0.5, 0);
-  const towerM = new THREE.MeshStandardMaterial({
-    color: "#0a0e16", roughness: 0.85, metalness: 0.2,
-    emissive: "#ffffff", emissiveMap: winTex, emissiveIntensity: 0.85
-  });
-  const towers = new THREE.InstancedMesh(towerG, towerM, 140);
-  const dummy = new THREE.Object3D();
-  for (let i = 0; i < 140; i++) {
-    const r = (k) => hash(i, k, 11);
-    const far = r(1);
-    const z = -24 - far * 80;
-    const spread = 50 + far * 90;
-    let x = (r(2) - 0.5) * 2 * spread;
-    if (Math.abs(x) < 24 && z > -40) x += Math.sign(x || 1) * 24;
-    dummy.position.set(x, -120, z);
-    dummy.rotation.set(0, (r(6) - 0.5) * 0.4, 0);
-    dummy.scale.set(8 + r(3) * 12, 60 + r(5) * r(5) * 90, 8 + r(4) * 12);
-    dummy.updateMatrix();
-    towers.setMatrixAt(i, dummy.matrix);
-  }
-  towers.castShadow = false;
-  office.add(towers);
-  addBox(office, M.trim, 0, -60.04, (FLOOR.minZ + FLOOR.maxZ) / 2, FLOOR.width + 0.6, 120, FLOOR.depth + 0.6).castShadow = false;
-
-  const PARTITIONS = [
-    { x: -3.2, z: -3.5, len: 4, axis: "z" },
-    { x: 3.2, z: -3.5, len: 4, axis: "z" },
-    { x: -12.6, z: 1.7, len: 4, axis: "x" },
-    { x: 12.6, z: 1.7, len: 4, axis: "x" },
-    { x: -1.6, z: 7.6, len: 4.4, axis: "z" },
-    { x: 3.4, z: 7.6, len: 4.4, axis: "z" }
-  ];
-  PARTITIONS.forEach((p) => {
-    const ry = p.axis === "z" ? PI / 2 : 0;
-    const pane = mesh(planeG, M.glass, p.x, 1.15 / 2 + 0.04, p.z, p.len, 1.15, 1);
-    pane.rotation.y = ry;
-    pane.castShadow = false;
-    office.add(pane);
-    const rail = addBox(office, M.metal, p.x, 1.20, p.z, p.axis === "x" ? p.len + 0.04 : 0.05, 0.035, p.axis === "z" ? p.len + 0.04 : 0.05);
-    rail.rotation.y = 0;
-    addBox(office, M.metal, p.x, 0.03, p.z, p.axis === "x" ? p.len + 0.04 : 0.07, 0.06, p.axis === "z" ? p.len + 0.04 : 0.07);
-    [-0.5, 0.5].forEach((t) => {
-      addBox(office, M.metal, p.x + (p.axis === "x" ? t * p.len : 0), 0.61, p.z + (p.axis === "z" ? t * p.len : 0), 0.05, 1.22, 0.05);
-    });
-  });
-
-  const PLANTS = [
-    [-14.2, -8.7, 1.15], [14.2, -8.7, 1.15], [-5.6, -8.6, 0.9], [5.6, -8.6, 0.9],
-    [-14.2, 10.7, 1.1], [14.2, 10.7, 1.1], [-1.6, 10.3, 0.85], [3.4, 10.3, 0.85],
-    [-14.3, 0.6, 0.8], [14.3, 0.6, 0.8], [-3.2, -0.9, 0.7], [3.2, -0.9, 0.7]
-  ];
-  PLANTS.forEach(([x, z, k], i) => {
-    addCyl(office, M.ceramic, x, 0.27 * k, z, 0.25 * k, 0.54 * k);
-    addCyl(office, M.soil, x, 0.53 * k, z, 0.22 * k, 0.02);
-    addCyl(office, M.leaf, x, 0.8 * k, z, 0.02, 0.6 * k);
-    for (let j = 0; j < 6; j++) {
-      const a = (j / 6) * PI * 2 + hash(i, j, 3);
-      const leaf = addSph(office, j % 2 ? M.leaf2 : M.leaf, x + Math.sin(a) * 0.18 * k, (0.75 + hash(i, j, 6) * 0.35) * k, z + Math.cos(a) * 0.18 * k, 0.13 * k);
-      leaf.scale.set(0.13 * k * 2, (0.45 + hash(i, j, 5) * 0.3) * k * 2, 0.06 * k * 2);
-    }
-    addSph(office, M.leaf2, x, 1.05 * k, z, 0.25 * k);
-  });
-
-  function makeLabel(text, x, z, size) {
-    const t = canvasTex(512, 96, (g, w, h) => {
-      g.clearRect(0, 0, w, h);
-      g.textAlign = "center";
-      g.textBaseline = "middle";
-      g.fillStyle = "rgba(214,224,238,0.92)";
-      const label = text.toUpperCase().split("").join(" ");
-      g.font = "700 42px Inter, sans-serif";
-      g.fillText(label, w / 2, h / 2);
-    });
-    const mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.9 });
-    const m = mesh(planeG, mat, x, 0.008, z, 3.2 * size * 1.25, 0.6 * size * 1.25, 1);
-    m.rotation.x = -PI / 2;
-    m.castShadow = m.receiveShadow = false;
-    office.add(m);
-  }
-  STATIONS.forEach((s) => {
-    const shift = s.id === "research" || s.id === "testing" ? 0.6 : s.id === "product" || s.id === "dev" ? -0.6 : 0;
-    const dx = s.x < 0 ? -shift : shift;
-    makeLabel(s.label, s.x + dx, LOC[s.id].z + 0.9, s.id === "ops" || s.id === "review" ? 0.95 : 0.8);
-  });
-  makeLabel("Operations Hub", 0, 1.95, 1);
-  makeLabel("Planning Board", -11.4, 7.1, 0.95);
-  makeLabel("Collaboration Table", -5, 8.7, 1);
-  makeLabel("Meeting Lounge", 7.5, 10.0, 1);
-
-  function monitorLayout(n) {
-    return n >= 3
-      ? [{ dx: -0.68, ry: 0.32 }, { dx: 0, ry: 0 }, { dx: 0.68, ry: -0.32 }]
-      : [{ dx: -0.36, ry: 0.12 }, { dx: 0.36, ry: -0.12 }];
-  }
-  const deskScreens = [];
-  STATIONS.forEach((s) => {
-    addBox(office, M.desk, s.x, DESK_TOP_Y, s.z, 2.1, 0.06, 0.95);
-    [-0.98, 0.98].forEach((sx) => [-0.4, 0.4].forEach((sz) => addBox(office, M.metal, s.x + sx, DESK_TOP_Y / 2, s.z + sz, 0.06, DESK_TOP_Y, 0.06)));
-    addBox(office, M.dark, s.x, 0.47, s.z - 0.4, 1.9, 0.42, 0.025);
-    monitorLayout(s.monitors).forEach((m) => {
-      const mx = s.x + m.dx, mz = s.z - 0.2;
-      const bezel = addBox(office, M.plastic, mx, 1.14, mz, 0.64, 0.4, 0.035);
-      bezel.rotation.y = m.ry;
-      const screenMat = new THREE.MeshStandardMaterial({
-        color: "#03060b", roughness: 0.22, metalness: 0.2,
-        emissive: "#ffffff", emissiveMap: codeTex.clone(), emissiveIntensity: 0.14
-      });
-      screenMat.emissiveMap.offset.y = Math.abs(Math.sin(s.x)) % 1;
-      const scr = mesh(planeG, screenMat, mx, 1.145, mz + 0.02, 0.6, 0.355, 1);
-      scr.rotation.y = m.ry;
-      scr.castShadow = false;
-      office.add(scr);
-      deskScreens.push({ mat: screenMat, owner: s.owner, loc: s.id });
-      addBox(office, M.metal, mx, 0.94, mz - 0.04, 0.04, 0.3, 0.04);
-    });
-    addBox(office, M.plastic, s.x - 0.05, DESK_TOP_Y + 0.045, s.z + 0.2, 0.52, 0.02, 0.17);
-    addCyl(office, M.ceramic, s.x + 0.82, DESK_TOP_Y + 0.085, s.z + 0.22, 0.04, 0.1);
-    const strip = addBox(office, new THREE.MeshBasicMaterial({ color: BY_ID[s.owner].color, toneMapped: false }), s.x, DESK_TOP_Y - 0.02, s.z + 0.477, 1.95, 0.012, 0.012);
-    strip.castShadow = strip.receiveShadow = false;
-    const cx = s.x + 0.78, cz = s.z + 0.72, cr = 0.55;
-    const seat = addBox(office, M.fabric, cx, 0.48, cz, 0.5, 0.08, 0.48);
-    seat.rotation.y = cr;
-    const back = addBox(office, M.fabric, cx + Math.sin(cr) * 0.24, 0.8, cz + Math.cos(cr) * 0.24, 0.48, 0.52, 0.07);
-    back.rotation.set(-0.12, cr, 0);
-    addCyl(office, M.dark, cx, 0.25, cz, 0.03, 0.42);
-    addCyl(office, M.dark, cx, 0.03, cz, 0.28, 0.04);
-  });
-
-  const hubGrp = new THREE.Group();
-  hubGrp.position.set(HUB.x, 0, HUB.z);
-  addCyl(hubGrp, M.desk, 0, 0.42, 0, 1.0, 0.84);
-  addCyl(hubGrp, M.dark, 0, 0.04, 0, 1.1, 0.08);
-  const hubTop = addCyl(hubGrp, std("hubTop", "#070b12", { emissive: "#E8B04A", emissiveIntensity: 0.06, roughness: 0.15, metalness: 0.4 }), 0, 0.875, 0, 0.95, 0.05);
-  const hubRing = new THREE.Mesh(torusG, new THREE.MeshBasicMaterial({ color: "#E8B04A", transparent: true, opacity: 0.45, toneMapped: false }));
-  hubRing.rotation.x = PI / 2;
-  hubRing.position.y = 0.9;
-  hubGrp.add(hubRing);
-  const hubHalo = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.85, 48), new THREE.MeshBasicMaterial({ color: "#E8B04A", transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
-  hubHalo.rotation.x = -PI / 2;
-  hubHalo.position.y = 1.28;
-  hubGrp.add(hubHalo);
-  office.add(hubGrp);
-
-  const mcW = 1024, mcH = 384;
-  const mcCanvas = document.createElement("canvas");
-  mcCanvas.width = mcW; mcCanvas.height = mcH;
-  const mcCtx = mcCanvas.getContext("2d");
-  const mcTex = new THREE.CanvasTexture(mcCanvas);
-  const mcMat = new THREE.MeshBasicMaterial({ map: mcTex, toneMapped: false });
-  const MC = { x: 0, z: -7.4, W: 9, H: 9 * (mcH / mcW) };
-  addBox(office, M.trim, MC.x, 2.35, MC.z - 0.09, MC.W + 0.3, MC.H + 0.3, 0.12);
-  addBox(office, M.trim, MC.x - MC.W / 2 + 0.6, 4.05, MC.z - 0.12, 0.06, 0.95, 0.06);
-  addBox(office, M.trim, MC.x + MC.W / 2 - 0.6, 4.05, MC.z - 0.12, 0.06, 0.95, 0.06);
-  addBox(office, M.trim, MC.x, 0.4, MC.z + 0.15, 6.4, 0.8, 0.55);
-  const mcScreen = mesh(planeG, mcMat, MC.x, 2.35, MC.z - 0.02, MC.W, MC.H, 1);
-  mcScreen.castShadow = false;
-  office.add(mcScreen);
-  addBox(office, new THREE.MeshBasicMaterial({ color: "#7cc4d6", transparent: true, opacity: 0.55, toneMapped: false }), MC.x, 0.81, MC.z + 0.43, 6.3, 0.012, 0.012);
-
-  const BOARD = { x: -12.6, z: 4.9, y: 1.55, w: 2.9, h: 1.8 };
-  addBox(office, M.dark, BOARD.x - 0.02, BOARD.y, BOARD.z, 0.06, BOARD.h + 0.12, BOARD.w + 0.12);
-  const boardTex = canvasTex(640, 400, (g, w, h) => {
-    g.fillStyle = "#e9ecf1"; g.fillRect(0, 0, w, h);
-    g.fillStyle = "#3a4558"; g.font = "700 22px Inter, sans-serif"; g.fillText("PLANNING BOARD", 22, 36);
-    g.fillStyle = "#5b6678"; g.font = "500 16px Inter, sans-serif"; g.textAlign = "right";
-    g.fillText("Waiting for a plan", w - 22, 36);
-    g.textAlign = "left";
-    g.fillStyle = "#c7ced9"; g.fillRect(22, 50, w - 44, 2); g.fillRect(w / 2 - 1, 62, 2, h - 80);
-    g.fillStyle = "#7c8797"; g.font = "600 15px Inter, sans-serif";
-    g.fillText("PLANNED", 24, 76); g.fillText("DONE", w / 2 + 14, 76);
-  });
-  const board = mesh(planeG, new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.4 }), BOARD.x + 0.015, BOARD.y, BOARD.z, BOARD.w, BOARD.h, 1);
-  board.rotation.y = PI / 2;
-  office.add(board);
-
-  function ringPt(cx, cz, r, i, n) {
-    const a = (i / n) * PI * 2;
-    return { x: cx + Math.sin(a) * r, z: cz + Math.cos(a) * r, a };
-  }
-  addCyl(office, M.wood, -5, 0.76, 5.6, 1.05, 0.06);
-  addCyl(office, M.dark, -5, 0.38, 5.6, 0.11, 0.76);
-  addCyl(office, M.dark, -5, 0.02, 5.6, 0.5, 0.04);
-  for (let i = 0; i < 6; i++) {
-    const s = ringPt(-5, 5.6, 2.4, i, 6);
-    addCyl(office, M.fabric, s.x, 0.5, s.z, 0.22, 0.08);
-    addCyl(office, M.metal, s.x, 0.25, s.z, 0.035, 0.48);
-  }
-  const rug = mesh(new THREE.CircleGeometry(3.5, 32), std("rug", "#1d2433", { roughness: 0.95, metalness: 0 }), 7.5, 0.006, 6.2);
-  rug.rotation.x = -PI / 2;
-  rug.castShadow = false;
-  office.add(rug);
-  addCyl(office, M.wood, 7.5, 0.4, 6.2, 0.85, 0.05);
-  addCyl(office, M.dark, 7.5, 0.2, 6.2, 0.6, 0.36);
-  for (let i = 0; i < 6; i++) {
-    const s = ringPt(7.5, 6.2, 2.85, i, 6);
-    const seat = addBox(office, M.warmFab, s.x, 0.2, s.z, 1.25, 0.36, 0.62);
-    seat.rotation.y = s.a;
-    const bk = addBox(office, M.warmFab, s.x + Math.sin(s.a) * 0.3, 0.42, s.z + Math.cos(s.a) * 0.3, 1.25, 0.5, 0.18);
-    bk.rotation.y = s.a;
-  }
-
-  const dustN = 160;
-  const dustPos = new Float32Array(dustN * 3);
-  const dustBase = new Float32Array(dustN * 3);
-  for (let i = 0; i < dustN; i++) {
-    dustBase[i * 3] = FLOOR.minX + 0.5 + hash(i, 1, 21) * (FLOOR.width - 1);
-    dustBase[i * 3 + 1] = 0.3 + hash(i, 2, 21) * 3.6;
-    dustBase[i * 3 + 2] = FLOOR.minZ + 0.5 + hash(i, 3, 21) * (FLOOR.depth - 1);
-    dustPos[i * 3] = dustBase[i * 3];
-    dustPos[i * 3 + 1] = dustBase[i * 3 + 1];
-    dustPos[i * 3 + 2] = dustBase[i * 3 + 2];
-  }
-  const dustGeo = new THREE.BufferGeometry();
-  dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
-  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-    size: 0.07, color: "#ffe2bf", transparent: true, opacity: 0.5, depthWrite: false,
-    blending: THREE.AdditiveBlending, sizeAttenuation: true
-  }));
-  office.add(dust);
-
-  function glowMat(hex, k) {
-    return new THREE.MeshStandardMaterial({
-      color: hex, emissive: hex, emissiveIntensity: k == null ? 0.9 : k, roughness: 0.3, metalness: 0.2
-    });
-  }
-  function visorMat() {
-    return new THREE.MeshStandardMaterial({ color: "#0a121c", roughness: 0.15, metalness: 0.6, emissive: "#1a3048", emissiveIntensity: 0.4 });
-  }
-
-  function makeRobot(agent) {
-    const rig = RIGS[agent.id];
-    const shell = std("sh-" + agent.id, shellOf(agent.color), { roughness: 0.35, metalness: 0.25 });
-    const paint = std("pt-" + agent.id, paintOf(agent.color), { roughness: 0.4, metalness: 0.3 });
-    const glow = glowMat(agent.color, 1.0);
-    const visor = visorMat();
-    const root = new THREE.Group();
-    root.scale.setScalar(rig.s);
-    const hips = new THREE.Group();
-    hips.position.y = rig.hipY;
-    root.add(hips);
-    const spine = new THREE.Group();
-    hips.add(spine);
-    const head = new THREE.Group();
-    head.position.y = rig.headY;
-    spine.add(head);
-
-    function limb(side, hipX, shX) {
-      const thigh = new THREE.Group();
-      thigh.position.set(side * hipX, 0, 0);
-      hips.add(thigh);
-      addCyl(thigh, M.limb, 0, -rig.thigh / 2, 0, 0.055, rig.thigh);
-      const shin = new THREE.Group();
-      shin.position.y = -rig.thigh;
-      thigh.add(shin);
-      addCyl(shin, M.limb, 0, -rig.shin / 2, 0, 0.048, rig.shin);
-      addSph(shin, paint, 0, -rig.shin, 0.02, 0.06);
-      const arm = new THREE.Group();
-      arm.position.set(side * shX, rig.shY, 0);
-      spine.add(arm);
-      addCyl(arm, M.limb, 0, -rig.uArm / 2, 0, 0.048, rig.uArm);
-      const elbow = new THREE.Group();
-      elbow.position.y = -rig.uArm;
-      arm.add(elbow);
-      addCyl(elbow, M.limb, 0, -rig.fArm / 2, 0, 0.042, rig.fArm);
-      addSph(elbow, paint, 0, -rig.fArm, 0, 0.045);
-      return { thigh, shin, arm, elbow };
-    }
-    const L = limb(-1, rig.hipX, rig.shX);
-    const R = limb(1, rig.hipX, rig.shX);
-
-    if (agent.id === "orion") {
-      addBox(spine, shell, 0, 0.3, 0, 0.6, 0.56, 0.38);
-      addCyl(spine, paint, 0, 0.03, 0, 0.23, 0.09);
-      addSph(spine, paint, -rig.shX, rig.shY + 0.05, 0, 0.13);
-      addSph(spine, paint, rig.shX, rig.shY + 0.05, 0, 0.13);
-      addBox(spine, glow, 0, 0.36, 0.19, 0.12, 0.12, 0.03).rotation.z = PI / 4;
-      addBox(spine, glow, 0, 0.22, -0.21, 0.62, 0.7, 0.045);
-      addBox(head, shell, 0, 0.17, 0, 0.44, 0.34, 0.38);
-      addBox(head, visor, 0, 0.17, 0.17, 0.38, 0.15, 0.06);
-      addBox(head, glow, 0, 0.175, 0.205, 0.3, 0.035, 0.02);
-      addCyl(head, paint, 0, 0.35, 0, 0.2, 0.06);
-      [-0.15, -0.075, 0, 0.075, 0.15].forEach((x, i) => {
-        const h = [0.12, 0.16, 0.22, 0.16, 0.12][i];
-        const c = mesh(coneG, glow, x, 0.43 + (i === 2 ? 0.05 : 0), 0.08, 0.065, h, 0.065);
-        head.add(c);
-      });
-    } else if (agent.id === "iris") {
-      addCyl(spine, shell, 0, 0.29, 0, 0.2, 0.54);
-      addCyl(spine, paint, 0, 0.02, 0, 0.17, 0.08);
-      addBox(spine, paint, 0, 0.32, -0.2, 0.3, 0.34, 0.14);
-      addCyl(spine, M.metal, 0.09, 0.58, -0.22, 0.011, 0.32);
-      addSph(spine, glow, 0.09, 0.75, -0.22, 0.035);
-      addSph(head, shell, 0, 0.19, 0, 0.2);
-      addBox(head, visor, 0, 0.19, 0.15, 0.3, 0.15, 0.08);
-      addSph(head, glow, -0.08, 0.2, 0.192, 0.025);
-      const tel = addCyl(head, paint, 0.085, 0.2, 0.25, 0.075, 0.17);
-      tel.rotation.x = PI / 2;
-      const lens = addCyl(head, glow, 0.085, 0.2, 0.336, 0.055, 0.015);
-      lens.rotation.x = PI / 2;
-    } else if (agent.id === "piper") {
-      addBox(spine, shell, 0, 0.29, 0, 0.5, 0.52, 0.32);
-      addCyl(spine, paint, 0, 0.03, 0, 0.22, 0.1);
-      addBox(spine, glow, 0, 0.36, 0.158, 0.2, 0.11, 0.025);
-      addBox(spine, paint, 0, 0.3, -0.17, 0.36, 0.3, 0.07);
-      addBox(head, shell, 0, 0.16, 0, 0.46, 0.3, 0.34);
-      addBox(head, visor, 0, 0.165, 0.15, 0.4, 0.14, 0.06);
-      addSph(head, glow, -0.085, 0.17, 0.182, 0.035);
-      addSph(head, glow, 0.085, 0.17, 0.182, 0.035);
-      addCyl(head, M.metal, 0, 0.39, 0, 0.011, 0.2);
-      addSph(head, glow, 0, 0.5, 0, 0.04);
-      addBox(L.elbow, paint, -0.06, -rig.fArm * 0.55, 0.02, 0.035, 0.36, 0.27);
-      addBox(L.elbow, glow, -0.079, -rig.fArm * 0.55, 0.02, 0.006, 0.3, 0.21);
-    } else if (agent.id === "kai") {
-      addBox(spine, shell, 0, 0.29, 0, 0.56, 0.54, 0.38);
-      addCyl(spine, paint, 0, 0.03, 0, 0.25, 0.1);
-      addBox(spine, glow, -0.02, 0.41, 0.19, 0.18, 0.028, 0.02);
-      addBox(spine, paint, 0, 0.31, -0.25, 0.44, 0.42, 0.16);
-      addBox(head, shell, 0, 0.19, 0, 0.42, 0.38, 0.38);
-      addBox(head, visor, 0, 0.19, 0.16, 0.37, 0.2, 0.08);
-      addBox(head, glow, 0, 0.2, 0.202, 0.26, 0.04, 0.02);
-      const hsL = addCyl(head, paint, -0.235, 0.19, 0, 0.085, 0.08);
-      hsL.rotation.z = PI / 2;
-      const hsR = addCyl(head, paint, 0.235, 0.19, 0, 0.085, 0.08);
-      hsR.rotation.z = PI / 2;
-    } else if (agent.id === "quinn") {
-      addCyl(spine, shell, 0, 0.27, 0, 0.27, 0.5);
-      addCyl(spine, paint, 0, 0.08, 0, 0.28, 0.06);
-      addCyl(spine, paint, 0, 0.46, 0, 0.28, 0.06);
-      addBox(spine, glow, 0, 0.27, 0.215, 0.16, 0.11, 0.025);
-      addCyl(spine, paint, -0.1, 0.3, -0.24, 0.075, 0.4);
-      addCyl(spine, paint, 0.1, 0.3, -0.24, 0.075, 0.4);
-      addSph(head, shell, 0, 0.15, 0, 0.24);
-      addCyl(head, visor, 0, 0.16, 0, 0.235, 0.11);
-      addBox(head, glow, 0, 0.165, 0.212, 0.28, 0.035, 0.02);
-      const stL = addCyl(head, M.metal, -0.13, 0.42, 0, 0.013, 0.28);
-      stL.rotation.z = 0.32;
-      const stR = addCyl(head, M.metal, 0.13, 0.42, 0, 0.013, 0.28);
-      stR.rotation.z = -0.32;
-      addSph(head, glow, -0.178, 0.56, 0, 0.048);
-      addSph(head, glow, 0.178, 0.56, 0, 0.048);
-    } else {
-      addCyl(spine, shell, 0, 0.3, 0, 0.21, 0.58);
-      addCyl(spine, paint, 0, 0.02, 0, 0.17, 0.08);
-      addBox(spine, paint, 0, 0.34, -0.16, 0.1, 0.5, 0.12);
-      addBox(head, shell, 0, 0.22, 0, 0.36, 0.44, 0.36);
-      addBox(head, M.metal, 0, 0.33, 0.16, 0.37, 0.04, 0.09);
-      addBox(head, visor, 0, 0.22, 0.15, 0.3, 0.13, 0.07);
-      addSph(head, glow, -0.075, 0.22, 0.186, 0.025);
-      const mono = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.012, 8, 18), paint);
-      mono.position.set(0.075, 0.22, 0.2);
-      head.add(mono);
-      const lens = addCyl(head, glow, 0.075, 0.22, 0.196, 0.07, 0.01);
-      lens.rotation.x = PI / 2;
-    }
-
-    const isLead = agent.id === "orion";
-    const tag = canvasTex(640, 200, (g, w, h) => {
-      g.clearRect(0, 0, w, h);
-      g.fillStyle = isLead ? "rgba(38,26,4,0.92)" : "rgba(8,12,18,0.88)";
-      roundRect(g, 6, 6, w - 12, h - 12, 28); g.fill();
-      g.strokeStyle = agent.color; g.lineWidth = isLead ? 10 : 6;
-      roundRect(g, 10, 10, w - 20, h - 20, 24); g.stroke();
-      g.textAlign = "center";
-      g.textBaseline = "middle";
-      g.fillStyle = "#ffffff";
-      g.font = "800 " + (isLead ? 78 : 72) + "px Inter, sans-serif";
-      g.fillText(isLead ? "ORION — LEAD" : agent.name.toUpperCase(), w / 2, 72);
-      g.fillStyle = agent.color;
-      g.font = "700 40px Inter, sans-serif";
-      g.fillText(agent.role.toUpperCase(), w / 2, 146);
-    });
-    const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tag, transparent: true, depthWrite: false }));
-    if (isLead) { spr.scale.set(2.9, 0.91, 1); spr.position.y = 2.25; }
-    else { spr.scale.set(2.15, 0.67, 1); spr.position.y = 2.2; }
-    root.add(spr);
-
-    const home = LOC[agent.home];
-    root.position.set(home.x, 0, home.z);
-    root.rotation.y = home.face;
-    office.add(root);
-    return { agent, root, hips, spine, head, L, R, x: home.x, z: home.z, face: home.face, status: "idle", path: [], pathI: 0, workT: 0 };
-  }
-  function roundRect(g, x, y, w, h, r) {
-    g.beginPath();
-    g.moveTo(x + r, y);
-    g.arcTo(x + w, y, x + w, y + h, r);
-    g.arcTo(x + w, y + h, x, y + h, r);
-    g.arcTo(x, y + h, x, y, r);
-    g.arcTo(x, y, x + w, y, r);
-    g.closePath();
-  }
-
-  const robots = AGENTS.map(makeRobot);
-  const robotBy = Object.fromEntries(robots.map((r) => [r.agent.id, r]));
-
-  // TV board above Orion (Lead): cycles what he is doing, LIVE dot + progress bar.
-  const TV_LINES = [
-    "Watching Fiverr briefs / inbox / orders",
-    "4 gigs live · sourcing / container / web / furniture",
-    "Replying to real clients (package prices)",
-    "Blocking HTML-file scams",
-    "Next check ~14:51 · Rex reports 21:00"
-  ];
-  const tvCanvas = document.createElement("canvas");
-  tvCanvas.width = 1024; tvCanvas.height = 512;
-  const tvCtx = tvCanvas.getContext("2d");
-  const tvTex = new THREE.CanvasTexture(tvCanvas);
-  tvTex.anisotropy = 8;
-  const tv = new THREE.Sprite(new THREE.SpriteMaterial({ map: tvTex, transparent: true, depthWrite: false }));
-  tv.scale.set(5.2, 2.6, 1);
-  tv.position.set(0, 4.75, LOC.hub.z);
-  office.add(tv);
-  let tvIdx = 0, tvT = 0, tvAcc = 1;
-  function drawTV(t) {
-    const g = tvCtx, w = 1024, h = 512;
-    g.clearRect(0, 0, w, h);
-    g.fillStyle = "#05080d";
-    roundRect(g, 4, 4, w - 8, h - 8, 36); g.fill();
-    g.strokeStyle = "#E8B04A"; g.lineWidth = 14;
-    roundRect(g, 14, 14, w - 28, h - 28, 30); g.stroke();
-    g.fillStyle = "#0d1622";
-    roundRect(g, 34, 34, w - 68, h - 68, 22); g.fill();
-    // LIVE dot (blinking) + header
-    if (Math.floor(t * 2) % 2 === 0) {
-      g.fillStyle = "#ff4d4d";
-      g.beginPath(); g.arc(92, 96, 24, 0, PI * 2); g.fill();
-    }
-    g.textAlign = "left"; g.textBaseline = "middle";
-    g.fillStyle = "#ff8080"; g.font = "800 52px Inter, sans-serif";
-    g.fillText("LIVE", 132, 98);
-    g.textAlign = "right";
-    g.fillStyle = "#E8B04A"; g.font = "800 64px Inter, sans-serif";
-    g.fillText("ORION · LEAD", w - 64, 98);
-    g.strokeStyle = "rgba(232,176,74,0.45)"; g.lineWidth = 4;
-    g.beginPath(); g.moveTo(64, 152); g.lineTo(w - 64, 152); g.stroke();
-    // Current activity, big, wrapped to two lines max
-    g.textAlign = "center";
-    g.fillStyle = "#ffffff"; g.font = "800 62px Inter, sans-serif";
-    const words = TV_LINES[tvIdx].split(" ");
-    const lines = []; let cur = "";
-    words.forEach((word) => {
-      if (g.measureText(cur + " " + word).width > w - 140 && cur) { lines.push(cur); cur = word; }
-      else cur = cur ? cur + " " + word : word;
-    });
-    if (cur) lines.push(cur);
-    lines.slice(0, 3).forEach((ln, i) => g.fillText(ln, w / 2, 248 + i * 78));
-    // Progress bar for this line (2.5s cycle)
-    g.fillStyle = "#1c2534";
-    roundRect(g, 64, h - 76, w - 128, 22, 11); g.fill();
-    g.fillStyle = "#E8B04A";
-    const pw = Math.max(22, (w - 128) * Math.min(1, tvT / 2.5));
-    roundRect(g, 64, h - 76, pw, 22, 11); g.fill();
-    tvTex.needsUpdate = true;
-  }
-  drawTV(0);
-
-  function route(from, to) {
-    if (Math.hypot(to.x - from.x, to.z - from.z) < 0.05) return [];
-    const pts = [{ x: from.x, z: CORRIDOR_Z }, { x: to.x, z: CORRIDOR_Z }, { x: to.x, z: to.z }];
-    const out = [];
-    let prev = from;
-    pts.forEach((p) => {
-      if (Math.abs(p.x - prev.x) > 1e-4 || Math.abs(p.z - prev.z) > 1e-4) { out.push(p); prev = p; }
-    });
-    return out;
-  }
-  function goTo(bot, locId) {
-    const dest = LOC[locId];
-    bot.path = route({ x: bot.x, z: bot.z }, dest);
-    bot.pathI = 0;
-    bot.destFace = dest.face;
-    bot.targetLoc = locId;
-    if (!bot.path.length) {
-      bot.status = "working";
-      bot.face = dest.face;
-    } else bot.status = "walking";
-  }
-
-  const sim = {
-    status: "ready",
-    phase: -1,
-    t: 0,
-    progress: 0,
-    logs: [],
-    selected: null
-  };
-  function stamp() {
-    const d = new Date();
-    return d.toTimeString().slice(0, 8);
-  }
-  function log(text) {
-    sim.logs.unshift({ t: stamp(), text });
-    if (sim.logs.length > 24) sim.logs.pop();
-    if (tab === "activity") renderPanel();
-  }
-  function setStatus(s) {
-    sim.status = s;
-    document.getElementById("statusLabel").textContent = s === "running" ? "Running" : s === "paused" ? "Paused" : s === "done" ? "Ready" : "Ready";
-    const dot = document.getElementById("dot");
-    dot.className = "dot" + (s === "running" ? " run" : s === "paused" ? " pause" : "");
-    document.getElementById("btnPause").disabled = s !== "running" && s !== "paused";
-    document.getElementById("btnPause").textContent = s === "paused" ? "Resume" : "Pause";
-    document.getElementById("btnRun").textContent = s === "running" || s === "paused" ? "Stop" : "Run demo";
-  }
-  function startDemo() {
-    robots.forEach((b) => {
-      const h = LOC[b.agent.home];
-      b.x = h.x; b.z = h.z; b.face = h.face; b.path = []; b.status = "idle";
-      b.root.position.set(h.x, 0, h.z); b.root.rotation.y = h.face;
-    });
-    sim.phase = -1;
-    sim.t = 0;
-    sim.progress = 0;
-    sim.logs = [];
-    nextPhase();
-    setStatus("running");
-    log("Demo walkthrough started. Simulation only — no live session, no auto-send.");
-  }
-  function stopDemo() {
-    robots.forEach((b) => { b.status = "idle"; b.path = []; });
-    setStatus("ready");
-    sim.phase = -1;
-    log("Demo stopped.");
-    renderPanel();
-    drawMC();
-  }
-  function nextPhase() {
-    sim.phase += 1;
-    if (sim.phase >= PHASES.length) {
-      // Pretend-working loop: restart the pipeline forever until Stop is pressed.
-      sim.phase = -1;
-      sim.progress = 0;
-      log("Round complete — team starts the next round.");
-      nextPhase();
-      return;
-    }
-    const ph = PHASES[sim.phase];
-    sim.t = 0;
-    robots.forEach((b) => {
-      if (b.agent.id === ph.agent) goTo(b, ph.loc);
-      else if (b.status === "working") b.status = "idle";
-    });
-    log(ph.log);
-    renderPanel();
-    drawMC();
-  }
-
-  function drawMC() {
-    const g = mcCtx, w = mcW, h = mcH;
-    g.fillStyle = "#060a11"; g.fillRect(0, 0, w, h);
-    g.strokeStyle = "rgba(124,196,214,0.05)"; g.lineWidth = 1;
-    for (let x = 0; x < w; x += 32) { g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, h); g.stroke(); }
-    g.fillStyle = "#7c8797"; g.font = "600 17px Inter, sans-serif"; g.textAlign = "left";
-    g.fillText("MISSION CONTROL  ·  SIMULATION · NO LIVE INFERENCE", 28, 38);
-    g.textAlign = "right";
-    const done = sim.phase >= PHASES.length - 1 && sim.status !== "running" && sim.progress >= 1 ? 1 : 0;
-    g.fillText(done ? "1 shipped · 0 open" : "0 shipped · 1 open", w - 28, 38);
-    g.textAlign = "left";
-    g.fillStyle = "rgba(124,196,214,0.25)"; g.fillRect(28, 50, w - 56, 1);
-    const ph = PHASES[Math.max(0, sim.phase)] || PHASES[0];
-    if (sim.phase < 0) {
-      g.fillStyle = "#b7c1cf"; g.font = "500 26px Inter, sans-serif";
-      g.fillText("No task in flight.", 28, 120);
-      g.fillStyle = "#7c8797"; g.font = "500 18px Inter, sans-serif";
-      g.fillText("Press Run demo to watch the team pick it up.", 28, 152);
-    } else {
-      g.fillStyle = "#eef2f7"; g.font = "600 20px Inter, sans-serif";
-      g.fillText("T-01  Sample a six-robot office walkthrough", 28, 88);
-      const owner = BY_ID[ph.agent];
-      g.fillStyle = owner.color; g.font = "500 16px Inter, sans-serif"; g.textAlign = "right";
-      g.fillText(ph.title + " · " + owner.name, w - 28, 88);
-      g.textAlign = "left";
-      g.fillStyle = "#1c2534"; g.fillRect(28, 98, w - 56, 6);
-      g.fillStyle = owner.color;
-      const p = sim.phase < 0 ? 0 : (sim.phase + Math.min(1, sim.t / ph.sec)) / PHASES.length;
-      g.fillRect(28, 98, (w - 56) * p, 6);
-    }
-    g.fillStyle = "rgba(124,196,214,0.18)"; g.fillRect(28, h - 58, w - 56, 1);
-    AGENTS.forEach((a, i) => {
-      const bot = robotBy[a.id];
-      const x = 28 + i * 163;
-      g.fillStyle = a.color; g.fillRect(x, h - 48, 3, 34);
-      g.fillStyle = "#7f8a9b"; g.font = "600 12px Inter, sans-serif";
-      g.fillText(a.name.toUpperCase(), x + 12, h - 36);
-      g.fillStyle = "#c9d2de"; g.font = "500 15px Inter, sans-serif";
-      g.fillText(bot.status, x + 12, h - 16);
-    });
-    mcTex.needsUpdate = true;
-  }
-  drawMC();
-
-  const JOB_KEY = "claude-office-jobs-v2";
-  const KIND_DESK = { RFQ: "orion", load: "kai", PPT: "kai", web: "quinn", logo: "quinn", other: "orion" };
-  function loadJobs() {
-    try { return JSON.parse(localStorage.getItem(JOB_KEY) || "[]"); } catch (e) { return []; }
-  }
-  function saveJobs(list) {
-    localStorage.setItem(JOB_KEY, JSON.stringify(list));
-    refreshJobMetrics();
-  }
-  function refreshJobMetrics() {
-    const list = loadJobs();
-    const paid = list.filter((j) => j.status === "paid").length;
-    document.getElementById("mPending").textContent = String(list.length - paid);
-    document.getElementById("mDone").textContent = String(paid);
-  }
-  function esc(s) {
-    return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-  function jobCard(j) {
-    const a = BY_ID[j.assign] || { name: j.assign };
-    const hold = j.status === "hold" ? '<div class="hold-note">Hold — report to Philip. Do not send.</div>' : "";
-    const opts = ["inquiry", "quoted", "waiting", "paid", "hold"].map((s) =>
-      "<option" + (s === j.status ? " selected" : "") + ">" + s + "</option>"
-    ).join("");
-    return '<div class="job-card">'
-      + '<span class="chip ' + esc(j.status) + '">' + esc(j.status) + "</span>"
-      + '<span class="chip">' + esc(j.kind) + "</span>"
-      + "<h3>" + esc(j.title) + "</h3>"
-      + '<div class="meta">' + esc(j.id) + " · " + esc(a.name)
-      + (j.size ? " · " + esc(j.size) : "")
-      + (j.qty ? " · qty " + esc(j.qty) : "")
-      + " · " + esc(j.at) + "</div>"
-      + (j.notes ? '<div class="notes">' + esc(j.notes) + "</div>" : "")
-      + hold
-      + '<div class="job-actions"><select data-job-status="' + esc(j.id) + '">' + opts + "</select>"
-      + '<button type="button" data-job-del="' + esc(j.id) + '">Remove</button></div></div>';
-  }
-  function renderJobs() {
-    const el = document.getElementById("panel");
-    const list = loadJobs();
-    const desks = AGENTS.map((a) => '<option value="' + a.id + '">' + a.name + " · " + a.role + "</option>").join("");
-    el.innerHTML =
-      '<form class="job-form" id="jobForm">'
-      + '<label>Title</label><input name="title" required maxlength="80" placeholder="Handled tray RFQ">'
-      + '<div class="row"><div><label>Kind</label><select name="kind">'
-      + "<option>RFQ</option><option>load</option><option>PPT</option><option>web</option><option>logo</option><option>other</option>"
-      + '</select></div><div><label>Assign</label><select name="assign">' + desks + "</select></div></div>"
-      + '<div class="row"><div><label>Size</label><input name="size" maxlength="40" placeholder="45 / 40 / 35 cm"></div>'
-      + '<div><label>Qty</label><input name="qty" maxlength="20" placeholder="as given"></div></div>'
-      + '<label>Notes</label><textarea name="notes" maxlength="400" placeholder="Photo + size + qty in. No invented FOB."></textarea>'
-      + '<button class="btn primary" type="submit">Add job</button>'
-      + '<p class="hint">Stays in this browser. Hold = report to Philip. No email, no Upwork send.</p></form>'
-      + (list.length ? list.map(jobCard).join("") : '<p class="empty">No jobs yet. Add one RFQ to try the board.</p>');
-    const form = document.getElementById("jobForm");
-    form.kind.onchange = () => { form.assign.value = KIND_DESK[form.kind.value] || "orion"; };
-    form.onsubmit = (e) => {
-      e.preventDefault();
-      const title = form.title.value.trim();
-      if (!title) return;
-      const jobs = loadJobs();
-      jobs.unshift({
-        id: "J-" + Date.now().toString(36).toUpperCase(),
-        title: title,
-        kind: form.kind.value,
-        assign: form.assign.value,
-        size: form.size.value.trim(),
-        qty: form.qty.value.trim(),
-        notes: form.notes.value.trim(),
-        status: "inquiry",
-        at: new Date().toISOString().slice(0, 16).replace("T", " ")
-      });
-      saveJobs(jobs);
-      log("Job in: " + title + " → " + ((BY_ID[form.assign.value] || {}).name || form.assign.value) + ".");
-      renderPanel();
-    };
-    el.querySelectorAll("[data-job-status]").forEach((sel) => {
-      sel.onchange = () => {
-        const jobs = loadJobs();
-        const j = jobs.find((x) => x.id === sel.getAttribute("data-job-status"));
-        if (!j) return;
-        j.status = sel.value;
-        saveJobs(jobs);
-        log(j.title + " → " + j.status + (j.status === "hold" ? " · report to Philip" : "") + ".");
-        renderPanel();
-      };
-    });
-    el.querySelectorAll("[data-job-del]").forEach((btn) => {
-      btn.onclick = () => {
-        saveJobs(loadJobs().filter((x) => x.id !== btn.getAttribute("data-job-del")));
-        renderPanel();
-      };
-    });
-  }
-  let tab = "jobs";
-  function renderPanel() {
-    const el = document.getElementById("panel");
-    if (tab === "sessions") {
-      el.innerHTML = '<p class="empty">This page is a 3D office with a local jobs board. Jobs stay in this browser. No live Claude / Grok backend. No auto-send to Upwork, email, or Facebook.</p><p class="hint">Add an RFQ on Jobs. Hold means report to Philip. Run demo still walks the six desks — simulation only.</p>';
-      return;
-    }
-    if (tab === "jobs") {
-      renderJobs();
-      return;
-    }
-    if (tab === "activity") {
-      if (!sim.logs.length) {
-        el.innerHTML = '<p class="empty">No activity yet. Run demo to watch Orion → Piper → Iris → Kai → Quinn → Rex.</p>';
-        return;
-      }
-      el.innerHTML = '<ol class="log">' + sim.logs.map((l) => "<li><time>" + l.t + "</time>" + l.text + "</li>").join("") + "</ol>";
-      return;
-    }
-    el.innerHTML = robots.map((b) => {
-      const on = sim.selected === b.agent.id ? ' style="background:rgba(124,196,214,.08)"' : "";
-      return '<div class="agent" data-id="' + b.agent.id + '"' + on + ">"
-        + '<i class="swatch" style="background:' + b.agent.color + ';color:' + b.agent.color + '"></i>'
-        + '<div><div class="n">' + b.agent.name + '</div><div class="r">' + b.agent.role + "</div></div>"
-        + '<div class="st">' + b.status + "</div></div>";
-    }).join("") + (sim.phase >= 0 ? '<div class="task" style="margin-top:12px"><div class="id">T-01</div><h3>Sample a six-robot office walkthrough</h3><div class="bar"><i id="pbar"></i></div></div>' : "");
-    el.querySelectorAll(".agent").forEach((n) => n.onclick = () => {
-      sim.selected = n.getAttribute("data-id");
-      const b = robotBy[sim.selected];
-      flyTo([b.x, 4.2, b.z + 6.2], [b.x, 1.1, b.z]);
-      renderPanel();
-    });
-    const bar = document.getElementById("pbar");
-    if (bar) {
-      const p = sim.phase < 0 ? 0 : Math.min(1, (sim.phase + Math.min(1, sim.t / (PHASES[sim.phase] || { sec: 1 }).sec)) / PHASES.length);
-      bar.style.width = (p * 100).toFixed(1) + "%";
-      bar.style.background = (PHASES[Math.max(0, sim.phase)] && BY_ID[PHASES[Math.max(0, sim.phase)].agent].color) || "#7cc4d6";
+function roomCenter(id){ const r=ROOMS.find(r=>r.id===id); return [r.x+r.w/2, r.y+r.h/2]; }
+function planTrip(w){
+  const a = w.a;
+  const spots = w.isAgent
+    ? [roomCenter("meet"), roomCenter("pantry"), [4+Math.random()*20, 8.0], roomCenter("play"),
+       [a.desk[0]+2.6, a.desk[1]+2.2], roomCenter(a.room)]
+    : [[2+Math.random()*24, 7.7+Math.random()*.7], roomCenter("pantry"), roomCenter("meet"), [2+Math.random()*24, 8.1]];
+  const dest = spots[Math.floor(Math.random()*spots.length)];
+  /* đi qua hành lang cho tự nhiên */
+  w.path = [[w.x, 8.0], [dest[0], 8.0], [dest[0], dest[1]]];
+  w.state = "walk";
+}
+function updateWalker(w, dt){
+  w.timer -= dt;
+  if (w.state === "sit"){
+    w.phase += dt*7;
+    if (w.timer <= 0){ planTrip(w); }
+  } else if (w.state === "walk"){
+    const target = w.path[0];
+    if (!target){ w.state="pause"; w.timer=1.6+Math.random()*2.4; return; }
+    const dx = target[0]-w.x, dy = target[1]-w.y, dist = Math.hypot(dx,dy);
+    const step = w.speed*dt;
+    w.phase += dt*9;
+    if (dist <= step){ w.x=target[0]; w.y=target[1]; w.path.shift(); }
+    else { w.x += dx/dist*step; w.y += dy/dist*step; w.dir = (dx-dy) >= 0 ? 1 : -1; }
+  } else { /* pause */
+    w.phase += dt*2;
+    if (w.timer <= 0){
+      if (w.isAgent){
+        const home = w.a.desk;
+        w.path = [[w.x,8.0],[home[0],8.0],[home[0],home[1]]];
+        w.state = "return";
+      } else planTrip(w);
     }
   }
-  renderPanel();
-  refreshJobMetrics();
-  document.querySelectorAll(".tab").forEach((btn) => {
-    btn.onclick = () => {
-      tab = btn.getAttribute("data-tab");
-      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t === btn));
-      renderPanel();
-    };
-  });
-
-  const camRow = document.getElementById("cams");
-  let camId = "overview";
-  Object.keys(CAMS).forEach((id) => {
-    const b = document.createElement("button");
-    b.className = "cam" + (id === "overview" ? " on" : "");
-    b.type = "button";
-    b.textContent = CAMS[id].label;
-    b.onclick = () => flyPreset(id);
-    camRow.appendChild(b);
-  });
-  let fly = null;
-  function flyTo(pos, tgt) {
-    fly = {
-      t: 0,
-      fromP: camera.position.clone(),
-      toP: new THREE.Vector3(pos[0], pos[1], pos[2]),
-      fromT: controls.target.clone(),
-      toT: new THREE.Vector3(tgt[0], tgt[1], tgt[2])
-    };
+  if (w.state === "return"){
+    const target = w.path[0];
+    if (!target){ w.state="sit"; w.timer=5+Math.random()*7; return; }
+    const dx = target[0]-w.x, dy = target[1]-w.y, dist = Math.hypot(dx,dy), step = w.speed*dt;
+    w.phase += dt*9;
+    if (dist <= step){ w.x=target[0]; w.y=target[1]; w.path.shift(); }
+    else { w.x += dx/dist*step; w.y += dy/dist*step; w.dir = (dx-dy) >= 0 ? 1 : -1; }
   }
-  function flyPreset(id) {
-    camId = id;
-    camRow.querySelectorAll(".cam").forEach((n, i) => n.classList.toggle("on", Object.keys(CAMS)[i] === id));
-    const c = CAMS[id];
-    flyTo(c.pos, c.tgt);
+}
+function roundRectPath(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function drawPerson(w){
+  const a = w.a, p = proj(w.x, w.y, 0);
+  const u = U*view.zoom*(a.scale||1);
+  const sitting = w.state === "sit";
+  const walking = w.state === "walk" || w.state === "return";
+  const bob = walking ? Math.abs(Math.sin(w.phase))*.09*u : (sitting ? Math.sin(w.phase)*.02*u : Math.sin(w.phase)*.03*u);
+  const hipY = p[1] - (sitting ? .52 : .78)*u - bob;
+  ctx.save();
+  /* bóng */
+  ctx.beginPath(); ctx.fillStyle = "rgba(20,16,40,.28)";
+  ctx.ellipse(p[0], p[1]+.06*u, .34*u, .15*u, 0, 0, Math.PI*2); ctx.fill();
+  /* chân */
+  ctx.strokeStyle = "#2b3350"; ctx.lineWidth = .17*u; ctx.lineCap = "round";
+  if (walking){
+    const sw = Math.sin(w.phase)*.3*u;
+    ctx.beginPath(); ctx.moveTo(p[0],hipY); ctx.lineTo(p[0]+sw, p[1]); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p[0],hipY); ctx.lineTo(p[0]-sw, p[1]); ctx.stroke();
+  } else if (!sitting){
+    ctx.beginPath(); ctx.moveTo(p[0]-.1*u,hipY); ctx.lineTo(p[0]-.13*u,p[1]); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p[0]+.1*u,hipY); ctx.lineTo(p[0]+.13*u,p[1]); ctx.stroke();
   }
-
-  document.getElementById("btnRun").onclick = () => {
-    if (sim.status === "running" || sim.status === "paused") stopDemo();
-    else startDemo();
-  };
-  document.getElementById("btnPause").onclick = () => {
-    if (sim.status === "running") setStatus("paused");
-    else if (sim.status === "paused") setStatus("running");
-  };
-
-  const ray = new THREE.Raycaster();
-  const mouse = new THREE.Vector2();
-  renderer.domElement.addEventListener("pointerdown", (e) => {
-    const r = renderer.domElement.getBoundingClientRect();
-    mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-    mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-    ray.setFromCamera(mouse, camera);
-    const hits = ray.intersectObjects(robots.map((b) => b.root), true);
-    if (hits.length) {
-      let obj = hits[0].object;
-      while (obj && !robots.some((b) => b.root === obj)) obj = obj.parent;
-      const bot = robots.find((b) => b.root === obj);
-      if (bot) {
-        sim.selected = bot.agent.id;
-        tab = "agents";
-        document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.getAttribute("data-tab") === "agents"));
-        flyTo([bot.x, 4.2, bot.z + 6.2], [bot.x, 1.1, bot.z]);
-        renderPanel();
-      }
-    }
-  });
-
-  addEventListener("resize", () => {
-    camera.aspect = innerWidth / innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight);
-  });
-
-  const clock = new THREE.Clock();
-  let mcAcc = 0;
-  function tick() {
-    requestAnimationFrame(tick);
-    const dt = Math.min(clock.getDelta(), 0.05);
-    const t = clock.elapsedTime;
-
-    if (fly) {
-      fly.t = Math.min(1, fly.t + dt * 1.6);
-      const k = 1 - Math.pow(1 - fly.t, 3);
-      camera.position.lerpVectors(fly.fromP, fly.toP, k);
-      controls.target.lerpVectors(fly.fromT, fly.toT, k);
-      if (fly.t >= 1) fly = null;
-    }
-    controls.update();
-
-    if (sim.status === "running") {
-      const ph = PHASES[sim.phase];
-      if (ph) {
-        const bot = robotBy[ph.agent];
-        if (bot.status !== "walking") {
-          sim.t += dt;
-          if (sim.t >= ph.sec) nextPhase();
-        }
-        sim.progress = (sim.phase + Math.min(1, sim.t / ph.sec)) / PHASES.length;
-      }
-    }
-
-    let active = 0;
-    robots.forEach((b, bi) => {
-      if (b.status === "walking" && b.path.length) {
-        const dest = b.path[b.pathI];
-        const dx = dest.x - b.x, dz = dest.z - b.z;
-        const dist = Math.hypot(dx, dz);
-        const spd = 2.4;
-        if (dist < 0.04) {
-          b.x = dest.x; b.z = dest.z; b.pathI += 1;
-          if (b.pathI >= b.path.length) {
-            b.path = [];
-            b.status = "working";
-            b.face = b.destFace;
-          }
-        } else {
-          const step = Math.min(dist, spd * dt);
-          b.x += (dx / dist) * step;
-          b.z += (dz / dist) * step;
-          b.face = Math.atan2(dx, dz);
-        }
-      }
-      b.root.position.set(b.x, 0, b.z);
-      let fy = b.root.rotation.y;
-      let d = b.face - fy;
-      while (d > PI) d -= PI * 2;
-      while (d < -PI) d += PI * 2;
-      b.root.rotation.y = fy + d * Math.min(1, dt * 8);
-
-      const walk = b.status === "walking";
-      const work = b.status === "working" || b.status === "idle"; // idle = pretend-working at desk
-      const type = Math.sin(t * 9 + bi * 1.7);       // typing rhythm, offset per robot
-      const type2 = Math.sin(t * 11 + bi * 2.3 + 1.2);
-      const bob = walk ? Math.sin(t * 8) * 0.03 : Math.sin(t * 2.6 + bi) * 0.014;
-      b.hips.position.y = RIGS[b.agent.id].hipY + bob;
-      const swing = walk ? Math.sin(t * 8) * 0.55 : 0;
-      b.L.thigh.rotation.x = swing;
-      b.R.thigh.rotation.x = -swing;
-      b.L.arm.rotation.x = walk ? -swing * 0.7 : -0.62 + type * 0.16;
-      b.R.arm.rotation.x = walk ? swing * 0.7 : -0.62 + type2 * 0.16;
-      b.L.elbow.rotation.x = walk ? 0.4 : 0.85 + type2 * 0.22;
-      b.R.elbow.rotation.x = walk ? 0.4 : 0.85 + type * 0.22;
-      b.head.rotation.y = work ? Math.sin(t * 0.8 + bi * 1.3) * 0.16 : 0;
-      b.head.rotation.x = walk ? 0 : 0.1 + Math.sin(t * 1.7 + bi) * 0.05;
-      b.spine.rotation.x = walk ? 0.04 : 0.07 + Math.sin(t * 2.2 + bi) * 0.02;
-      if (walk || work) active++;
-    });
-
-    document.getElementById("mActive").textContent = String(active);
-
-    const workingHere = (owner, loc) => {
-      const b = robotBy[owner];
-      return b.status === "working" && b.targetLoc === loc;
-    };
-    deskScreens.forEach((s) => {
-      const on = sim.status === "running";
-      s.mat.emissiveIntensity += ((on ? 2.0 : 0.14) - s.mat.emissiveIntensity) * Math.min(1, dt * 3);
-      if (s.mat.emissiveMap) s.mat.emissiveMap.offset.y = (s.mat.emissiveMap.offset.y + dt * (on ? 0.09 : 0.004)) % 1;
-    });
-    const orionBusy = sim.status === "running";
-    const pulse = orionBusy ? 0.5 + 0.5 * Math.sin(t * 4.2) : 0.5;
-    hubRing.material.opacity = 0.25 + (orionBusy ? 1 : 0.3) * (0.25 + 0.25 * pulse);
-    hubTop.material.emissiveIntensity = 0.04 + (orionBusy ? 0.14 : 0.04);
-    hubHalo.material.opacity = 0.06 + (orionBusy ? 0.22 : 0.08) * (0.6 + 0.4 * pulse);
-    hubHalo.rotation.z += dt * (orionBusy ? 0.75 : 0.15);
-    hubHalo.position.y = 1.28 + Math.sin(t * 1.3) * 0.03;
-
-    const arr = dustGeo.attributes.position.array;
-    for (let i = 0; i < dustN; i++) {
-      const k = i * 3, phase = i * 1.37;
-      arr[k] = dustBase[k] + Math.sin(t * 0.07 + phase) * 0.6;
-      const y = dustBase[k + 1] - 0.3 + t * 0.025 * (0.5 + (i % 5) * 0.15);
-      arr[k + 1] = 0.3 + (y % 3.6);
-      arr[k + 2] = dustBase[k + 2] + Math.cos(t * 0.05 + phase) * 0.5;
-    }
-    dustGeo.attributes.position.needsUpdate = true;
-
-    // TV board: hover above Orion, rotate activity line every 2.5s
-    tv.position.x = robotBy.orion.x;
-    tv.position.z = robotBy.orion.z;
-    tv.position.y = 4.75 + Math.sin(t * 1.1) * 0.05;
-    tvT += dt; tvAcc += dt;
-    if (tvT >= 2.5) { tvT = 0; tvIdx = (tvIdx + 1) % TV_LINES.length; }
-    if (tvAcc > 0.12) { tvAcc = 0; drawTV(t); }
-
-    mcAcc += dt;
-    if (mcAcc > 0.25) { mcAcc = 0; drawMC(); if (tab === "agents") renderPanel(); }
-
-    renderer.render(scene, camera);
+  /* thân áo màu agent */
+  const torsoH = .62*u, torsoW = .52*u;
+  ctx.fillStyle = a.color;
+  roundRectPath(p[0]-torsoW/2, hipY-torsoH, torsoW, torsoH+.12*u, .18*u); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.22)";
+  roundRectPath(p[0]-torsoW/2, hipY-torsoH, torsoW*.42, torsoH+.12*u, .18*u); ctx.fill();
+  /* tay */
+  ctx.strokeStyle = shade(a.color.startsWith("#")?a.color:"#888888", .88); ctx.lineWidth = .14*u;
+  if (sitting){
+    const tap = Math.sin(w.phase*1.7)*.05*u, tap2 = Math.cos(w.phase*1.7)*.05*u;
+    ctx.beginPath(); ctx.moveTo(p[0]-.24*u,hipY-.42*u); ctx.lineTo(p[0]-.3*u,hipY-.1*u+tap); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p[0]+.24*u,hipY-.42*u); ctx.lineTo(p[0]+.3*u,hipY-.1*u+tap2); ctx.stroke();
+  } else if (walking){
+    const sw = Math.sin(w.phase)*.26*u;
+    ctx.beginPath(); ctx.moveTo(p[0]-.26*u,hipY-.45*u); ctx.lineTo(p[0]-.3*u-sw,hipY-.02*u); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p[0]+.26*u,hipY-.45*u); ctx.lineTo(p[0]+.3*u+sw,hipY-.02*u); ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.moveTo(p[0]-.26*u,hipY-.45*u); ctx.lineTo(p[0]-.32*u,hipY-.02*u); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p[0]+.26*u,hipY-.45*u); ctx.lineTo(p[0]+.32*u,hipY-.02*u); ctx.stroke();
   }
-  /* LIVE board: one tab, running dots, rotating tasks */
-  (function liveBoard() {
-    const TASKS = {
-      orion: ["Watching Fiverr briefs / inbox / orders", "Replying to real clients (package prices)", "Blocking HTML-file scams", "Next Fiverr check in ~3h cycle"],
-      iris: ["Hunting buyers on Facebook", "Scanning sourcing groups & posts", "Costing from photo + size + qty"],
-      piper: ["Vetting importer companies", "Drafting outreach for Philip to approve", "Matching SKU to factory quotes"],
-      kai: ["Building 3D container demo", "Drawing 20DC / 40DC / 40HC load plan", "Making 3D portfolio samples"],
-      quinn: ["Finding website clients", "Building catalog template for factories", "Drafting website pitches"],
-      rex: ["Logging leads, offers, orders", "Daily report 21:17", "Checking gig impressions"]
-    };
-    const STEPS = ["Read photo", "Cut SKU / size / $", "Group by category", "Build PPT"];
-    const body = document.getElementById("liveBody");
-    if (!body) return;
-    body.innerHTML = AGENTS.map((a, i) =>
-      '<div class="live-row">' +
-        '<span class="pulse-dot" style="background:' + a.color + ';color:' + a.color + ';animation-delay:' + (i * 0.3) + 's"></span>' +
-        '<div><div class="live-name" style="color:' + a.color + '">' + a.name.toUpperCase() +
-          (a.id === "orion" ? '<span class="lead-tag">LEAD</span>' : "") + "</div>" +
-        '<div class="live-task" data-task="' + a.id + '">' + TASKS[a.id][0] + "</div>" +
-        (a.id === "orion"
-          ? '<div class="steps">' + STEPS.map((s) => '<span class="step"><i></i>' + s + "</span>").join("") + "</div>"
-          : "") +
-        '<div class="live-bar" style="color:' + a.color + '"><i style="animation-delay:' + (i * 0.35) + 's"></i></div>' +
-      "</div></div>"
-    ).join("");
-    let tickN = 0;
-    setInterval(() => {
-      tickN += 1;
-      AGENTS.forEach((a, i) => {
-        if ((tickN + i) % 2) return; // stagger rotations
-        const el = body.querySelector('[data-task="' + a.id + '"]');
-        if (!el) return;
-        const list = TASKS[a.id];
-        const next = list[(list.indexOf(el.textContent) + 1) % list.length];
-        el.classList.add("fade");
-        setTimeout(() => { el.textContent = next; el.classList.remove("fade"); }, 360);
-      });
-      const steps = body.querySelectorAll(".step");
-      steps.forEach((s, i) => s.classList.toggle("on", i <= (tickN % STEPS.length)));
-    }, 2600);
-    const board = document.getElementById("liveBoard");
-    const toggle = document.getElementById("liveToggle");
-    if (toggle && board) toggle.addEventListener("click", () => {
-      board.classList.toggle("closed");
-      toggle.textContent = board.classList.contains("closed") ? "+" : "–";
-    });
-  })();
+  /* đầu */
+  const headY = hipY - torsoH - .3*u;
+  ctx.beginPath(); ctx.fillStyle = a.skin;
+  ctx.arc(p[0], headY, .3*u, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.fillStyle = a.hair;
+  ctx.arc(p[0], headY-.07*u, .305*u, Math.PI*.95, Math.PI*2.05); ctx.fill();
+  ctx.beginPath(); ctx.fillStyle = "#26304a";
+  ctx.arc(p[0]-.1*u, headY+.03*u, .035*u, 0, Math.PI*2);
+  ctx.arc(p[0]+.1*u, headY+.03*u, .035*u, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+  return {x:p[0], y:headY-.42*u, u};
+}
+function drawNameplate(w, pos){
+  if (!w.isAgent) return;
+  const a = w.a;
+  ctx.save();
+  const fs = Math.max(11, Math.min(16, pos.u*.52)) * (a.lead?1.18:1);
+  ctx.font = "800 "+fs+"px 'Be Vietnam Pro',sans-serif";
+  const label = a.lead ? "♛ ORION · LEAD" : a.name.toUpperCase();
+  const tw = ctx.measureText(label).width;
+  const bw = tw + fs*1.15, bh = fs*1.62;
+  const bx = pos.x - bw/2, by = pos.y - bh - (a.lead?34:6);
+  ctx.shadowColor = a.color; ctx.shadowBlur = a.lead?16:9;
+  ctx.fillStyle = a.lead ? "rgba(58,40,4,.92)" : "rgba(7,13,30,.88)";
+  roundRectPath(bx, by, bw, bh, bh/2); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = a.color; ctx.lineWidth = a.lead?1.8:1.2; ctx.stroke();
+  /* chấm chạy nhấp nháy */
+  const blink = .35 + .65*Math.abs(Math.sin(simT*2.6 + w.phase));
+  ctx.beginPath(); ctx.fillStyle = a.color; ctx.globalAlpha = blink;
+  ctx.arc(bx+fs*.58, by+bh/2, fs*.21, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.fillStyle = a.lead ? "#fde68a" : "#eaf1ff";
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText(label, bx+fs*.95, by+bh/2+1);
+  ctx.restore();
+  if (a.lead) drawTV(pos);
+}
+function drawTV(pos){
+  /* Bảng TV trên đầu Orion, chữ trạng thái xoay vòng */
+  const idx = Math.floor(simT/2.6) % TV_LINES.length;
+  const text = TV_LINES[idx];
+  ctx.save();
+  const fs = Math.max(11.5, Math.min(15, pos.u*.5));
+  ctx.font = "700 "+fs+"px 'Be Vietnam Pro',sans-serif";
+  const tw = ctx.measureText(text).width;
+  const bw = tw + fs*3.1, bh = fs*2.05;
+  const bx = pos.x - bw/2, by = pos.y - bh - 78;
+  ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 18;
+  ctx.fillStyle = "rgba(10,14,30,.94)";
+  roundRectPath(bx, by, bw, bh, 10); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "rgba(251,191,36,.75)"; ctx.lineWidth = 1.4; ctx.stroke();
+  /* chấm LIVE + 3 chấm đang chạy nối tiếp */
+  const blink = .3 + .7*Math.abs(Math.sin(simT*3.4));
+  ctx.beginPath(); ctx.fillStyle = "#f43f5e"; ctx.globalAlpha = blink;
+  ctx.arc(bx+fs*.85, by+bh/2, fs*.3, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText(text, bx+fs*1.5, by+bh/2+1);
+  for (let i=0;i<3;i++){
+    const ph = (simT*2.2 - i*.33) % 1.65;
+    const on = ph < .55 ? Math.sin(ph/.55*Math.PI) : 0;
+    ctx.beginPath(); ctx.fillStyle = "#fbbf24";
+    ctx.globalAlpha = .25 + .75*on;
+    ctx.arc(bx+bw-fs*1.55+i*fs*.52, by+bh/2 - on*3.5, fs*.17*(1+on*.25), 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  /* thanh tiến trình */
+  const prog = (simT % 2.6) / 2.6;
+  ctx.fillStyle = "rgba(251,191,36,.18)";
+  roundRectPath(bx+8, by+bh-6, bw-16, 3, 2); ctx.fill();
+  ctx.fillStyle = "#fbbf24";
+  roundRectPath(bx+8, by+bh-6, (bw-16)*prog, 3, 2); ctx.fill();
+  /* chân nối xuống nameplate */
+  ctx.strokeStyle = "rgba(251,191,36,.55)"; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(pos.x, by+bh); ctx.lineTo(pos.x, by+bh+16); ctx.stroke();
+  ctx.restore();
+}
 
-  startDemo(); // auto-start: team pretends to work and loops until Stop
-  tick();
+/* ================= Vẽ cảnh ================= */
+const STARS = [];
+(function(){ let seed = 42; const rnd = ()=>{ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; };
+  for (let i=0;i<340;i++) STARS.push([rnd(), rnd(), rnd()]);
 })();
+function drawBackground(){
+  const g = ctx.createRadialGradient(W/2,H*.32,60,W/2,H*.55,Math.max(W,H)*.75);
+  g.addColorStop(0,"#12224d"); g.addColorStop(.55,"#0a1531"); g.addColorStop(1,"#04070f");
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  /* thành phố đêm chấm sáng */
+  STARS.forEach(s=>{
+    const tw = .35 + .65*Math.abs(Math.sin(simT*.9 + s[2]*6.28));
+    ctx.globalAlpha = tw*(.25+s[2]*.6);
+    ctx.fillStyle = s[2]>.8 ? "#fde68a" : (s[2]>.5 ? "#a5d8ff" : "#e2e8f0");
+    const sz = s[2]>.92 ? 2.2 : 1.3;
+    ctx.fillRect(s[0]*W, s[1]*H, sz, sz);
+  });
+  ctx.globalAlpha = 1;
+}
+function drawPlatform(){
+  /* đế sàn dày + bóng đổ */
+  const t = .55;
+  const a=proj(-.7,-.7,0), b=proj(WORLD.w+.7,-.7,0), c=proj(WORLD.w+.7,WORLD.h+.7,0), e=proj(-.7,WORLD.h+.7,0);
+  ctx.save();
+  ctx.shadowColor = "rgba(34,211,238,.35)"; ctx.shadowBlur = 42;
+  poly([a,b,c,e], "#16244a");
+  ctx.restore();
+  const c0=proj(WORLD.w+.7,WORLD.h+.7,-t), e0=proj(-.7,WORLD.h+.7,-t), b0=proj(WORLD.w+.7,-.7,-t);
+  poly([e,c,c0,e0], "#0b1734");
+  poly([b,c,c0,b0], "#101f42");
+  ctx.strokeStyle = "rgba(103,232,249,.5)"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(e[0],e[1]); ctx.lineTo(c[0],c[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+}
+function drawFloors(){
+  /* hành lang */
+  floorRect(0, 6.8, WORLD.w, 2.4, "#cdbb98");
+  ctx.save(); ctx.globalAlpha = .5;
+  for (let x=1;x<WORLD.w;x+=2) floorRect(x, 7.75, 1.1, .5, "#8fb8d8");
+  ctx.restore();
+  ROOMS.forEach(r=>{
+    floorRect(r.x, r.y, r.w, r.h, r.floor);
+    /* vân gỗ */
+    ctx.save(); ctx.globalAlpha = .16; ctx.strokeStyle = "#8a6844"; ctx.lineWidth = 1;
+    for (let i=1;i<r.h;i++){
+      const p1=proj(r.x,r.y+i), p2=proj(r.x+r.w,r.y+i);
+      ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p2[0],p2[1]); ctx.stroke();
+    }
+    ctx.restore();
+    /* thảm màu phòng */
+    floorRect(r.x+.55, r.y+r.h-2.5, r.w-1.1, 1.9, r.rug);
+    if (selectedRoom && selectedRoom !== r.id){
+      floorRect(r.x, r.y, r.w, r.h, "rgba(5,10,26,.42)");
+    }
+    if (selectedRoom === r.id){
+      ctx.save(); ctx.strokeStyle = r.color; ctx.lineWidth = 2.6;
+      ctx.shadowColor = r.color; ctx.shadowBlur = 14;
+      const pts=[proj(r.x,r.y),proj(r.x+r.w,r.y),proj(r.x+r.w,r.y+r.h),proj(r.x,r.y+r.h)];
+      ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+      ctx.closePath(); ctx.stroke(); ctx.restore();
+    }
+  });
+}
+function drawRoutes(){
+  if (!showRoutes) return;
+  ctx.save();
+  ctx.setLineDash([7,7]); ctx.lineDashOffset = -simT*26; ctx.lineWidth = 2.4;
+  AGENTS.forEach(a=>{
+    ctx.strokeStyle = a.color; ctx.globalAlpha = .85;
+    ctx.shadowColor = a.color; ctx.shadowBlur = 7;
+    const pts = [proj(a.desk[0],a.desk[1],.1), proj(a.desk[0],8,.1), proj(14,8,.1), proj(14,12.9,.1)];
+    ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke();
+  });
+  ctx.restore();
+}
+function drawRoomLabels(){
+  ROOMS.forEach(r=>{
+    const p = proj(r.x + r.w/2, r.y + .1, 2.15);
+    const active = !selectedRoom || selectedRoom === r.id;
+    ctx.save();
+    ctx.globalAlpha = active ? 1 : .38;
+    const fs = Math.max(11, Math.min(15.5, U*view.zoom*.55)) * (selectedRoom===r.id?1.14:1);
+    ctx.font = "800 "+fs+"px 'Be Vietnam Pro',sans-serif";
+    const label = r.icon+"  "+r.name;
+    const tw = ctx.measureText(label).width;
+    const bw = tw + fs*1.3, bh = fs*1.85;
+    ctx.shadowColor = r.color; ctx.shadowBlur = selectedRoom===r.id ? 22 : 13;
+    ctx.fillStyle = "rgba(6,12,28,.88)";
+    roundRectPath(p[0]-bw/2, p[1]-bh/2, bw, bh, bh/2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = r.color; ctx.lineWidth = selectedRoom===r.id?2:1.4; ctx.stroke();
+    ctx.fillStyle = "#f2f7ff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(label, p[0], p[1]+1);
+    ctx.restore();
+  });
+  /* chip trạng thái nổi kiểu ảnh mẫu */
+  const chips = [
+    {x:14, y:9.0, z:2.5, text:"♛ Trưởng phòng · Orion Lead", color:"#fbbf24"},
+    {x:24.4, y:6.6, z:2.3, text:"▤ Bạn duyệt · 2", color:"#a78bfa"},
+    {x:19.6, y:15.9, z:1.5, text:"✓ Xong hôm nay · 4 gig live", color:"#34d399"},
+  ];
+  chips.forEach(ch=>{
+    const p = proj(ch.x, ch.y, ch.z);
+    ctx.save();
+    const fs = Math.max(10.5, Math.min(13.5, U*view.zoom*.48));
+    ctx.font = "700 "+fs+"px 'Be Vietnam Pro',sans-serif";
+    const tw = ctx.measureText(ch.text).width, bw = tw+fs*1.3, bh = fs*1.8;
+    ctx.shadowColor = ch.color; ctx.shadowBlur = 11;
+    ctx.fillStyle = "rgba(6,12,28,.85)";
+    roundRectPath(p[0]-bw/2, p[1]-bh/2, bw, bh, bh/2); ctx.fill();
+    ctx.shadowBlur = 0; ctx.strokeStyle = ch.color; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = "#eaf1ff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(ch.text, p[0], p[1]+1);
+    ctx.restore();
+  });
+}
+function drawScene(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  drawBackground();
+  drawPlatform();
+  drawFloors();
+  ROOMS.forEach(glassWalls);
+  drawRoutes();
+  /* đèn trần phát sáng */
+  ROOMS.forEach(r=> lampGlow(r.x+r.w/2, r.y+r.h/2, 2.0, r.color, 2.6));
+  /* nội thất + nhân vật theo độ sâu */
+  const items = FURNITURE.map(f=>({d:f.d, fn:f.fn}));
+  walkers.forEach(w=> items.push({d:w.x+w.y+.35, fn:()=>{ w._pos = drawPerson(w); }}));
+  items.sort((a,b)=>a.d-b.d).forEach(it=>it.fn());
+  walkers.forEach(w=>{ if (w._pos) drawNameplate(w, w._pos); });
+  drawRoomLabels();
+}
+/* ================= Vòng lặp ================= */
+let lastTs = performance.now();
+function loop(ts){
+  const dt = Math.min(.05, (ts-lastTs)/1000); lastTs = ts;
+  /* camera mượt */
+  view.zoom += (view.tZoom-view.zoom)*.07;
+  view.panX += (view.tPanX-view.panX)*.07;
+  view.panY += (view.tPanY-view.panY)*.07;
+  if (playing){
+    simT += dt;
+    walkers.forEach(w=>updateWalker(w, dt));
+  }
+  drawScene();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ================= Điều khiển ================= */
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 2600);
+}
+function focusRoom(id){
+  selectedRoom = id;
+  document.querySelectorAll("#filters button").forEach(b=>
+    b.classList.toggle("active", b.dataset.room === (id || "all")));
+  if (!id){ view.tZoom = 1; view.tPanX = 0; view.tPanY = 0; return; }
+  const r = ROOMS.find(r=>r.id===id);
+  view.tZoom = 1.55;
+  /* đưa tâm phòng về giữa khung hình */
+  const cx = (WORLD.w-WORLD.h)/2, cy = (WORLD.w+WORLD.h)/4;
+  const rx = r.x+r.w/2, ry = r.y+r.h/2;
+  view.tPanX = -(((rx-ry)-cx) * U * view.tZoom);
+  view.tPanY = -(((rx+ry)/2-cy) * U * view.tZoom) + H*.06;
+}
+const filtersEl = document.getElementById("filters");
+function addFilter(id, label, color){
+  const b = document.createElement("button");
+  b.dataset.room = id;
+  b.innerHTML = (color ? '<span class="dot" style="background:'+color+'"></span>' : "") + label;
+  b.addEventListener("click", ()=>{
+    if (id === "all"){ focusRoom(null); toast("Toàn cảnh văn phòng — 6 agent đang chạy"); }
+    else if (id === "gold"){ focusRoom("lead"); toast("♛ Bảng vàng: Orion Lead canh Fiverr 24/7 — 4 gig đang live"); }
+    else {
+      focusRoom(id);
+      const r = ROOMS.find(r=>r.id===id);
+      toast(r.icon+" "+r.name);
+    }
+  });
+  filtersEl.appendChild(b);
+  return b;
+}
+addFilter("all","⛶ Toàn cảnh").classList.add("active");
+addFilter("gold","♛ Bảng vàng");
+ROOMS.forEach(r=> addFilter(r.id, r.name, r.color));
+
+const btnPlay = document.getElementById("btnPlay");
+function setPlaying(v){
+  playing = v;
+  btnPlay.textContent = playing ? "⏸" : "▶";
+  btnPlay.title = playing ? "Tạm dừng" : "Chạy tiếp";
+}
+setPlaying(playing);
+btnPlay.addEventListener("click", ()=>{
+  setPlaying(!playing);
+  toast(playing ? "Đội agent đang chạy" : "Đã tạm dừng hình ảnh");
+});
+document.getElementById("btnZoomIn").addEventListener("click", ()=>{
+  view.tZoom = Math.min(2.4, view.tZoom*1.22);
+});
+document.getElementById("btnZoomOut").addEventListener("click", ()=>{
+  view.tZoom = Math.max(.72, view.tZoom/1.22);
+  if (view.tZoom <= 1.01){ view.tPanX = 0; view.tPanY = 0; }
+});
+document.getElementById("btnReset").addEventListener("click", ()=>{
+  focusRoom(null); toast("Về toàn cảnh");
+});
+document.getElementById("btnFull").addEventListener("click", ()=>{
+  const el = document.getElementById("stageWrap");
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (el.requestFullscreen) el.requestFullscreen();
+});
+/* kéo để di chuyển cảnh khi đã zoom */
+let dragging = null;
+canvas.addEventListener("pointerdown", e=>{ dragging = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", e=>{
+  if (!dragging) return;
+  view.tPanX += e.clientX - dragging[0];
+  view.tPanY += e.clientY - dragging[1];
+  dragging = [e.clientX, e.clientY];
+});
+canvas.addEventListener("pointerup", ()=> dragging = null);
+canvas.addEventListener("wheel", e=>{
+  e.preventDefault();
+  view.tZoom = Math.max(.72, Math.min(2.4, view.tZoom * (e.deltaY < 0 ? 1.09 : .92)));
+}, {passive:false});
+
+/* Tab trên cùng */
+const timelineEl = document.getElementById("timeline");
+timelineEl.innerHTML = TIMELINE.map(t=>
+  "<div><b><i>"+t[0]+"</i>"+t[1]+"</b>"+t[2]+"</div>").join("");
+document.querySelectorAll("#tabs button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    showRoutes = b.dataset.view === "routes";
+    timelineEl.classList.toggle("show", b.dataset.view === "timeline");
+    if (showRoutes) toast("Sơ đồ tuyến: đường mỗi agent về báo cho Orion Lead");
+    if (b.dataset.view === "timeline") toast("Dòng thời gian làm việc trong ngày của cả đội");
+    if (b.dataset.view === "office") toast("Văn phòng 3D — cả đội đang làm việc");
+  });
+});
+/* Đồng hồ thật */
+function tickClock(){
+  const d = new Date();
+  document.getElementById("clock").textContent =
+    String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+}
+tickClock(); setInterval(tickClock, 20000);
+
+/* ================= Bảng việc duy nhất ================= */
+const DOTS = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+document.getElementById("empList").innerHTML = AGENTS.map(a=>
+  '<div class="emp">' +
+    '<div class="ava" style="background:linear-gradient(145deg,'+a.color+','+shade(a.color,.72)+')">'+a.name[0]+'</div>' +
+    '<div class="who"><b>'+a.name+(a.lead?'<span class="lead">LEAD</span>':"")+'</b><p>'+a.role+'</p></div>' +
+    '<span class="st">Đang chạy'+DOTS+'</span>' +
+  '</div>').join("");
+const TASK_ICON = {run:"◌", wait:"▤", done:"✓"};
+document.getElementById("taskList").innerHTML = TASKS.map(t=>
+  '<div class="task"><span class="tic '+t.st+'">'+TASK_ICON[t.st]+'</span>' +
+  '<p>'+t.text+(t.st==="run" ? DOTS : "")+'</p>' +
+  '<span class="tag">'+t.tag+'</span></div>').join("");
+document.getElementById("barList").innerHTML = BARS.map(b=>
+  '<div class="bar-row"><span class="nm">'+b.name+'</span>' +
+  '<span class="bar"><i data-w="'+b.pct+'" style="background:linear-gradient(92deg,'+b.color+','+shade(b.color,.75)+')"></i></span>' +
+  '<b>'+b.pct+'%</b></div>').join("");
+requestAnimationFrame(()=> setTimeout(()=>{
+  document.querySelectorAll(".bar i").forEach(el=> el.style.width = el.dataset.w+"%");
+  const C = 314.2;
+  document.getElementById("donutArc").style.transition = "stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)";
+  document.getElementById("donutArc2").style.transition = "stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)";
+  document.getElementById("donutArc").style.strokeDashoffset = C*(1-.67);
+  document.getElementById("donutArc2").style.strokeDashoffset = C*(1-.33);
+  document.getElementById("donutArc2").style.transform = "rotate(241deg)";
+  document.getElementById("donutArc2").style.transformOrigin = "62px 62px";
+}, 120));
 </script>
 </body>
 </html>
