@@ -224,7 +224,7 @@
   const HUB = { x: 0, z: -0.6 };
 
   const AGENTS = [
-    { id: "orion", name: "Orion", role: "Fiverr watch 24/7", tagline: "Watches Fiverr briefs, inbox and orders around the clock. Replies to real clients within package prices, blocks HTML-file scams, hard jobs go to Philip. Rex reports daily.", color: "#E8B04A", home: "hub" },
+    { id: "orion", name: "Orion", role: "LEAD · Fiverr watch 24/7", tagline: "Watches Fiverr briefs, inbox and orders around the clock. Replies to real clients within package prices, blocks HTML-file scams, hard jobs go to Philip. Rex reports daily.", color: "#E8B04A", home: "hub" },
     { id: "iris",  name: "Iris",  role: "Costing",      tagline: "Builds cost from photo + size + qty. No invented FOB.", color: "#5CC8D7", home: "research" },
     { id: "piper", name: "Piper", role: "Quote match",  tagline: "Matches the SKU to factory quotes on file.", color: "#A78BFA", home: "product" },
     { id: "kai",   name: "Kai",   role: "3D / PPT",     tagline: "Draws the 20/40/40HC load or the customer deck.", color: "#6C9EFF", home: "dev" },
@@ -271,7 +271,7 @@
   };
 
   const RIGS = {
-    orion: { s: 1.12, hipY: 0.70, thigh: 0.31, shin: 0.31, hipX: 0.13, shY: 0.50, shX: 0.36, uArm: 0.26, fArm: 0.25, headY: 0.64 },
+    orion: { s: 1.28, hipY: 0.70, thigh: 0.31, shin: 0.31, hipX: 0.13, shY: 0.50, shX: 0.36, uArm: 0.26, fArm: 0.25, headY: 0.64 },
     iris:  { s: 0.98, hipY: 0.66, thigh: 0.29, shin: 0.29, hipX: 0.11, shY: 0.44, shX: 0.29, uArm: 0.25, fArm: 0.24, headY: 0.58 },
     piper: { s: 1.00, hipY: 0.66, thigh: 0.29, shin: 0.29, hipX: 0.12, shY: 0.46, shX: 0.31, uArm: 0.25, fArm: 0.24, headY: 0.60 },
     kai:   { s: 1.04, hipY: 0.66, thigh: 0.29, shin: 0.29, hipX: 0.13, shY: 0.47, shX: 0.34, uArm: 0.26, fArm: 0.25, headY: 0.61 },
@@ -862,20 +862,25 @@
       lens.rotation.x = PI / 2;
     }
 
-    const tag = canvasTex(256, 64, (g, w, h) => {
+    const isLead = agent.id === "orion";
+    const tag = canvasTex(640, 200, (g, w, h) => {
       g.clearRect(0, 0, w, h);
-      g.fillStyle = "rgba(10,14,20,0.72)";
-      roundRect(g, 8, 10, w - 16, h - 20, 12); g.fill();
-      g.fillStyle = agent.color;
-      g.beginPath(); g.arc(28, 32, 6, 0, PI * 2); g.fill();
-      g.fillStyle = "#eef2f7";
-      g.font = "600 22px Inter, sans-serif";
+      g.fillStyle = isLead ? "rgba(38,26,4,0.92)" : "rgba(8,12,18,0.88)";
+      roundRect(g, 6, 6, w - 12, h - 12, 28); g.fill();
+      g.strokeStyle = agent.color; g.lineWidth = isLead ? 10 : 6;
+      roundRect(g, 10, 10, w - 20, h - 20, 24); g.stroke();
+      g.textAlign = "center";
       g.textBaseline = "middle";
-      g.fillText(agent.name, 44, 32);
+      g.fillStyle = "#ffffff";
+      g.font = "800 " + (isLead ? 78 : 72) + "px Inter, sans-serif";
+      g.fillText(isLead ? "ORION — LEAD" : agent.name.toUpperCase(), w / 2, 72);
+      g.fillStyle = agent.color;
+      g.font = "700 40px Inter, sans-serif";
+      g.fillText(agent.role.toUpperCase(), w / 2, 146);
     });
     const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tag, transparent: true, depthWrite: false }));
-    spr.scale.set(0.9, 0.22, 1);
-    spr.position.y = 1.95;
+    if (isLead) { spr.scale.set(2.9, 0.91, 1); spr.position.y = 2.25; }
+    else { spr.scale.set(2.15, 0.67, 1); spr.position.y = 2.2; }
     root.add(spr);
 
     const home = LOC[agent.home];
@@ -896,6 +901,67 @@
 
   const robots = AGENTS.map(makeRobot);
   const robotBy = Object.fromEntries(robots.map((r) => [r.agent.id, r]));
+
+  // TV board above Orion (Lead): cycles what he is doing, LIVE dot + progress bar.
+  const TV_LINES = [
+    "Watching Fiverr briefs / inbox / orders",
+    "4 gigs live · sourcing / container / web / furniture",
+    "Replying to real clients (package prices)",
+    "Blocking HTML-file scams",
+    "Next check ~14:51 · Rex reports 21:00"
+  ];
+  const tvCanvas = document.createElement("canvas");
+  tvCanvas.width = 1024; tvCanvas.height = 512;
+  const tvCtx = tvCanvas.getContext("2d");
+  const tvTex = new THREE.CanvasTexture(tvCanvas);
+  tvTex.anisotropy = 8;
+  const tv = new THREE.Sprite(new THREE.SpriteMaterial({ map: tvTex, transparent: true, depthWrite: false }));
+  tv.scale.set(5.2, 2.6, 1);
+  tv.position.set(0, 4.75, LOC.hub.z);
+  office.add(tv);
+  let tvIdx = 0, tvT = 0, tvAcc = 1;
+  function drawTV(t) {
+    const g = tvCtx, w = 1024, h = 512;
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = "#05080d";
+    roundRect(g, 4, 4, w - 8, h - 8, 36); g.fill();
+    g.strokeStyle = "#E8B04A"; g.lineWidth = 14;
+    roundRect(g, 14, 14, w - 28, h - 28, 30); g.stroke();
+    g.fillStyle = "#0d1622";
+    roundRect(g, 34, 34, w - 68, h - 68, 22); g.fill();
+    // LIVE dot (blinking) + header
+    if (Math.floor(t * 2) % 2 === 0) {
+      g.fillStyle = "#ff4d4d";
+      g.beginPath(); g.arc(92, 96, 24, 0, PI * 2); g.fill();
+    }
+    g.textAlign = "left"; g.textBaseline = "middle";
+    g.fillStyle = "#ff8080"; g.font = "800 52px Inter, sans-serif";
+    g.fillText("LIVE", 132, 98);
+    g.textAlign = "right";
+    g.fillStyle = "#E8B04A"; g.font = "800 64px Inter, sans-serif";
+    g.fillText("ORION · LEAD", w - 64, 98);
+    g.strokeStyle = "rgba(232,176,74,0.45)"; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(64, 152); g.lineTo(w - 64, 152); g.stroke();
+    // Current activity, big, wrapped to two lines max
+    g.textAlign = "center";
+    g.fillStyle = "#ffffff"; g.font = "800 62px Inter, sans-serif";
+    const words = TV_LINES[tvIdx].split(" ");
+    const lines = []; let cur = "";
+    words.forEach((word) => {
+      if (g.measureText(cur + " " + word).width > w - 140 && cur) { lines.push(cur); cur = word; }
+      else cur = cur ? cur + " " + word : word;
+    });
+    if (cur) lines.push(cur);
+    lines.slice(0, 3).forEach((ln, i) => g.fillText(ln, w / 2, 248 + i * 78));
+    // Progress bar for this line (2.5s cycle)
+    g.fillStyle = "#1c2534";
+    roundRect(g, 64, h - 76, w - 128, 22, 11); g.fill();
+    g.fillStyle = "#E8B04A";
+    const pw = Math.max(22, (w - 128) * Math.min(1, tvT / 2.5));
+    roundRect(g, 64, h - 76, pw, 22, 11); g.fill();
+    tvTex.needsUpdate = true;
+  }
+  drawTV(0);
 
   function route(from, to) {
     if (Math.hypot(to.x - from.x, to.z - from.z) < 0.05) return [];
@@ -970,12 +1036,11 @@
   function nextPhase() {
     sim.phase += 1;
     if (sim.phase >= PHASES.length) {
-      sim.progress = 1;
-      robots.forEach((b) => { b.status = "idle"; });
-      setStatus("done");
-      log("Pipeline complete. Jobs board is unchanged.");
-      renderPanel();
-      drawMC();
+      // Pretend-working loop: restart the pipeline forever until Stop is pressed.
+      sim.phase = -1;
+      sim.progress = 0;
+      log("Round complete — team starts the next round.");
+      nextPhase();
       return;
     }
     const ph = PHASES[sim.phase];
@@ -1268,7 +1333,7 @@
     }
 
     let active = 0;
-    robots.forEach((b) => {
+    robots.forEach((b, bi) => {
       if (b.status === "walking" && b.path.length) {
         const dest = b.path[b.pathI];
         const dx = dest.x - b.x, dz = dest.z - b.z;
@@ -1296,17 +1361,21 @@
       b.root.rotation.y = fy + d * Math.min(1, dt * 8);
 
       const walk = b.status === "walking";
-      const work = b.status === "working";
-      const bob = walk ? Math.sin(t * 8) * 0.03 : work ? Math.sin(t * 2.4) * 0.008 : 0;
+      const work = b.status === "working" || b.status === "idle"; // idle = pretend-working at desk
+      const type = Math.sin(t * 9 + bi * 1.7);       // typing rhythm, offset per robot
+      const type2 = Math.sin(t * 11 + bi * 2.3 + 1.2);
+      const bob = walk ? Math.sin(t * 8) * 0.03 : Math.sin(t * 2.6 + bi) * 0.014;
       b.hips.position.y = RIGS[b.agent.id].hipY + bob;
       const swing = walk ? Math.sin(t * 8) * 0.55 : 0;
       b.L.thigh.rotation.x = swing;
       b.R.thigh.rotation.x = -swing;
-      b.L.arm.rotation.x = walk ? -swing * 0.7 : work ? -0.55 : -0.15;
-      b.R.arm.rotation.x = walk ? swing * 0.7 : work ? -0.35 : -0.12;
-      b.L.elbow.rotation.x = walk ? 0.4 : work ? 0.7 : 0.25;
-      b.R.elbow.rotation.x = walk ? 0.4 : work ? 0.55 : 0.25;
-      b.head.rotation.y = work ? Math.sin(t * 0.8) * 0.12 : 0;
+      b.L.arm.rotation.x = walk ? -swing * 0.7 : -0.62 + type * 0.16;
+      b.R.arm.rotation.x = walk ? swing * 0.7 : -0.62 + type2 * 0.16;
+      b.L.elbow.rotation.x = walk ? 0.4 : 0.85 + type2 * 0.22;
+      b.R.elbow.rotation.x = walk ? 0.4 : 0.85 + type * 0.22;
+      b.head.rotation.y = work ? Math.sin(t * 0.8 + bi * 1.3) * 0.16 : 0;
+      b.head.rotation.x = walk ? 0 : 0.1 + Math.sin(t * 1.7 + bi) * 0.05;
+      b.spine.rotation.x = walk ? 0.04 : 0.07 + Math.sin(t * 2.2 + bi) * 0.02;
       if (walk || work) active++;
     });
 
@@ -1317,11 +1386,11 @@
       return b.status === "working" && b.targetLoc === loc;
     };
     deskScreens.forEach((s) => {
-      const on = sim.status === "running" && workingHere(s.owner, s.loc);
+      const on = sim.status === "running";
       s.mat.emissiveIntensity += ((on ? 2.0 : 0.14) - s.mat.emissiveIntensity) * Math.min(1, dt * 3);
       if (s.mat.emissiveMap) s.mat.emissiveMap.offset.y = (s.mat.emissiveMap.offset.y + dt * (on ? 0.09 : 0.004)) % 1;
     });
-    const orionBusy = robotBy.orion.status === "working" && robotBy.orion.targetLoc === "hub" && sim.status === "running";
+    const orionBusy = sim.status === "running";
     const pulse = orionBusy ? 0.5 + 0.5 * Math.sin(t * 4.2) : 0.5;
     hubRing.material.opacity = 0.25 + (orionBusy ? 1 : 0.3) * (0.25 + 0.25 * pulse);
     hubTop.material.emissiveIntensity = 0.04 + (orionBusy ? 0.14 : 0.04);
@@ -1339,11 +1408,20 @@
     }
     dustGeo.attributes.position.needsUpdate = true;
 
+    // TV board: hover above Orion, rotate activity line every 2.5s
+    tv.position.x = robotBy.orion.x;
+    tv.position.z = robotBy.orion.z;
+    tv.position.y = 4.75 + Math.sin(t * 1.1) * 0.05;
+    tvT += dt; tvAcc += dt;
+    if (tvT >= 2.5) { tvT = 0; tvIdx = (tvIdx + 1) % TV_LINES.length; }
+    if (tvAcc > 0.12) { tvAcc = 0; drawTV(t); }
+
     mcAcc += dt;
     if (mcAcc > 0.25) { mcAcc = 0; drawMC(); if (tab === "agents") renderPanel(); }
 
     renderer.render(scene, camera);
   }
+  startDemo(); // auto-start: team pretends to work and loops until Stop
   tick();
 })();
 </script>
