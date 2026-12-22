@@ -260,7 +260,7 @@
     <button data-view="timeline">Dòng thời gian</button>
   </nav>
   <div class="stats">
-    <button type="button" class="stat run" data-panel="run" title="Xem 6 agent đang chạy"><div class="ic">⚡</div><div><small>Đang chạy</small><b>6</b></div><span class="chev">›</span></button>
+    <button type="button" class="stat run" data-panel="run" title="Xem 7 agent đang chạy"><div class="ic">⚡</div><div><small>Đang chạy</small><b>7</b></div><span class="chev">›</span></button>
     <button type="button" class="stat wait" data-panel="wait" title="Xem việc chờ Long duyệt"><div class="ic">▤</div><div><small>Cần duyệt</small><b id="waitCount">0</b></div><span class="chev">›</span></button>
     <button type="button" class="stat done" data-panel="done" title="Xem việc đã hoàn thành"><div class="ic">✓</div><div><small>Hoàn thành</small><b>4<em>67%</em></b></div><span class="chev">›</span></button>
   </div>
@@ -269,7 +269,7 @@
 <main>
   <section class="stage-wrap" id="stageWrap">
     <canvas id="scene"></canvas>
-    <div class="live-chip"><i></i>LIVE <span>· 6 agent đang làm việc · <span id="clock">--:--</span></span></div>
+    <div class="live-chip"><i></i>LIVE <span>· 7 agent đang làm việc · <span id="clock">--:--</span></span></div>
     <div class="controls">
       <button id="btnPlay" title="Tạm dừng / chạy tiếp">⏸</button>
       <button id="btnRotL" title="Xoay văn phòng sang trái">⟲</button>
@@ -291,14 +291,14 @@
     <div class="board-head">
       <h2>Bảng việc cả đội <span>· 1 trang duy nhất</span></h2>
       <div class="sum">
-        <span class="g">● 6 agent đang chạy</span>
+        <span class="g">● 7 agent đang chạy</span>
         <span class="v" id="waitSum">▤ 0 việc chờ Long duyệt</span>
         <span>✓ 4 gig Fiverr đang live</span>
       </div>
     </div>
     <div class="board-grid">
       <div class="board-col">
-        <h3>Nhân viên đang chạy · 6/6</h3>
+        <h3>Nhân viên đang chạy · 7/7</h3>
         <div id="empList"></div>
       </div>
       <div class="board-col">
@@ -308,7 +308,7 @@
       <div class="board-col">
         <h3>Hiệu suất theo phòng</h3>
         <div id="barList"></div>
-        <h3 style="margin-top:16px">Tiến độ hôm nay · 6 việc</h3>
+        <h3 style="margin-top:16px">Tiến độ hôm nay · 7 việc</h3>
         <div class="donut-wrap">
           <div class="donut">
             <svg width="124" height="124" viewBox="0 0 124 124">
@@ -322,7 +322,7 @@
           </div>
           <div class="legend">
             <div><i style="background:#34d399"></i>Hoàn thành<b>4</b></div>
-            <div><i style="background:#fbbf24"></i>Đang chạy<b>6</b></div>
+            <div><i style="background:#fbbf24"></i>Đang chạy<b>7</b></div>
             <div><i style="background:#60a5fa"></i>Đang chờ<b>0</b></div>
             <div><i style="background:#a78bfa"></i>Chờ duyệt<b id="waitLegend">0</b></div>
             <div><i style="background:#fb7185"></i>Lỗi<b>0</b></div>
@@ -350,7 +350,7 @@
 
 <div class="appr-toast" id="apprToast" role="status"></div>
 
-<footer>Đội agent của Long · Orion Lead canh Fiverr 24/7 · Orion Lead báo cáo cả đội 21:17 mỗi ngày</footer>
+<footer>Đội agent của Long · Orion Lead canh Fiverr 24/7 · Hana headhunt Concentrix · Orion Lead báo cáo cả đội 21:17 mỗi ngày</footer>
 
 <script>
 "use strict";
@@ -406,13 +406,17 @@ const AGENTS = [
    role:"Số liệu + cải tiến gig, hỗ trợ Orion",
    room:"rex", desk:[25.0,12.9], scale:1,
    board:["Kiểm tra số liệu 4 gig","Đề xuất cải tiến gig/upsell","Gửi số liệu cho Orion Lead"]},
+  {id:"hana",  name:"Hana",  color:"#f43f5e", skin:"#f6cfa8", hair:"#1f2937",
+   role:"Headhunt CSKH Concentrix: Trung · Nhật · Anh",
+   room:"meet", desk:[3.1,14.6], scale:1,
+   board:["Đăng JD tiếng Trung vào group HSK","Săn ứng viên N2/B2","Báo cáo comment/CV cuối ngày","Chờ Long duyệt draft"]},
 ];
 const ROOMS = [
   {id:"iris",  name:"Săn khách Facebook", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
   {id:"piper", name:"Outreach Buyer",     icon:"✉", color:"#f472b6", x:6.8,  y:0,   w:6.4, h:6.8, floor:"#ecdcbe", rug:"#fbd3e6"},
   {id:"kai",   name:"Studio 3D",          icon:"⬡", color:"#a78bfa", x:13.2, y:0,   w:6.6, h:6.8, floor:"#e3d6c2", rug:"#ddd0fb"},
   {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:8.2, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
-  {id:"meet",  name:"Phòng họp",          icon:"◉", color:"#60a5fa", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#c9ddfb"},
+  {id:"meet",  name:"Headhunt · Hana",    icon:"⌖", color:"#f43f5e", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#fecdd3"},
   {id:"play",  name:"Khu giải trí",       icon:"♪", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
   {id:"lead",  name:"Ban điều hành · Fiverr", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
   {id:"quinn", name:"Website & Template", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
@@ -435,6 +439,7 @@ const TASKS = [
   {st:"run",  text:"Orion Lead tổng hợp báo cáo cả đội 21:17", tag:"Ban điều hành"},
   {st:"done", text:"4 gig Fiverr đã live: sourcing · container · web · nội thất/pet", tag:"Fiverr"},
   {st:"run",  text:"Iris đang lùng lead Facebook, soạn nháp chào chờ Long duyệt", tag:"Săn khách FB"},
+  {st:"run",  text:"Hana headhunt Concentrix — JD Trung/Nhật/Anh, chờ Long duyệt draft", tag:"Headhunt"},
 ];
 const BARS = [
   {name:"Ban điều hành", pct:96, color:"#22d3ee"},
@@ -443,12 +448,14 @@ const BARS = [
   {name:"Studio 3D",     pct:92, color:"#fb7185"},
   {name:"Website",       pct:90, color:"#a78bfa"},
   {name:"Báo cáo",       pct:100,color:"#60a5fa"},
+  {name:"Headhunt",      pct:72, color:"#f43f5e"},
 ];
 const TIMELINE = [
   ["☀","Sáng","Iris lùng Facebook tìm buyer"],
   ["✉","Cuối sáng","Piper tìm công ty nhập khẩu"],
   ["⬡","Đầu chiều","Kai làm sản phẩm 3D / container"],
   ["▣","Chiều","Quinn tìm khách website"],
+  ["⌖","Trong ngày","Hana đăng JD, săn ứng viên Concentrix"],
   ["⚡","Mỗi 3 giờ","Orion canh Fiverr 24/7"],
   ["▤","21:17","Orion Lead báo cáo cả đội"],
 ];
@@ -631,7 +638,7 @@ function buildFurniture(){
     const r = room(a.room);
     addFurn(a.desk[0]+1, a.desk[1]+1, ()=> deskUnit(a.desk[0]-.55, a.desk[1]-.9, a.color, a.lead));
     addFurn(r.x+.7, r.y+.7, ()=> plant(r.x+.75, r.y+.8, 1.05));
-    addFurn(r.x+r.w-.7, r.y+.8, ()=> shelf(r.x+r.w-2.0, r.y+.35, a.color));
+    if (a.id !== "hana") addFurn(r.x+r.w-.7, r.y+.8, ()=> shelf(r.x+r.w-2.0, r.y+.35, a.color));
     addFurn(r.x+r.w-.6, r.y+r.h-.6, ()=> plant(r.x+r.w-.65, r.y+r.h-.7, .85));
   });
   /* bàn phụ cho đông vui */
@@ -643,9 +650,9 @@ function buildFurniture(){
   addFurn(25.5, 5, ()=> roundTable(25.2,4.9,.85,"#8a6844","#e6c491"));
   addFurn(20.6, 5.8, ()=> sofa(20.4,5.5,2.6,"#2dd4bf"));
   addFurn(27.2, 6, ()=> plant(27.2,6.0,1.15));
-  /* Phòng họp */
-  addFurn(3.4, 13.4, ()=> roundTable(3.1,12.9,1.85,"#7a5c3e","#d9b57f"));
-  [[1.2,11.4],[4.9,11.4],[1.2,14.6],[4.9,14.6]].forEach(c=>
+  /* Headhunt · Hana: bàn phỏng vấn nhỏ phía trên, bàn làm việc của Hana phía dưới */
+  addFurn(3.4, 12.3, ()=> roundTable(3.1,11.9,1.3,"#7a5c3e","#d9b57f"));
+  [[1.2,11.0],[4.9,11.0]].forEach(c=>
     addFurn(c[0],c[1], ()=> box(c[0],c[1],.62,.55,.45,"#3b5bdb","#5c7cfa")));
   addFurn(3.2, 9.9, ()=>{ box(1.4,9.55,3.4,.14,1.7,"#1e3a5f","#2b4c7e");
     const p=proj(1.6,9.72,1.62),q=proj(4.6,9.72,1.62),q2=proj(4.6,9.72,.35),p2=proj(1.6,9.72,.35);
@@ -1044,7 +1051,7 @@ function addFilter(id, label, color){
   b.dataset.room = id;
   b.innerHTML = (color ? '<span class="dot" style="background:'+color+'"></span>' : "") + label;
   b.addEventListener("click", ()=>{
-    if (id === "all"){ focusRoom(null); toast("Toàn cảnh văn phòng — 6 agent đang chạy"); }
+    if (id === "all"){ focusRoom(null); toast("Toàn cảnh văn phòng — 7 agent đang chạy"); }
     else if (id === "gold"){ focusRoom("lead"); toast("♛ Bảng vàng: Orion Lead canh Fiverr 24/7 — 4 gig đang live"); }
     else {
       focusRoom(id);
@@ -1182,7 +1189,7 @@ requestAnimationFrame(()=> setTimeout(()=>{
 /* ================= Panel từ thẻ số liệu header ================= */
 const PANELS = {
   run: {
-    title: "⚡ Đang chạy · 6 agent",
+    title: "⚡ Đang chạy · 7 agent",
     sub: "Cả đội đang làm việc theo lịch mỗi ngày. Việc khó hoặc giá ngoài package sẽ báo Long trước.",
     sections: [{h:"Nhân viên đang chạy", items: AGENTS.map(a=>({
       ic:a.name[0], t:a.name+(a.lead?" · LEAD":""), st:["run","Đang chạy"], p:a.role
