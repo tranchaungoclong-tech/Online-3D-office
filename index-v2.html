@@ -330,16 +330,16 @@
   </div>
 </div>
 
-<footer>Đội agent của Long · Orion Lead canh Fiverr 24/7 · Rex báo cáo cả đội 21:17 mỗi ngày</footer>
+<footer>Đội agent của Long · Orion Lead canh Fiverr 24/7 · Orion Lead báo cáo cả đội 21:17 mỗi ngày</footer>
 
 <script>
 "use strict";
 /* ================= Dữ liệu đội ================= */
 const AGENTS = [
   {id:"orion", name:"Orion", lead:true,  color:"#fbbf24", skin:"#f2c79b", hair:"#3b2a1a",
-   role:"Lead · canh Fiverr 24/7, trả lời khách thật, chặn lừa đảo",
+   role:"Lead · canh Fiverr 24/7, báo cáo cả đội 21:17",
    room:"lead", desk:[13.1,12.9], scale:1.22,
-   board:["Canh briefs · inbox Fiverr","Chặn lừa đảo file HTML","4 gig live, chờ đơn đầu","Trả lời khách trong package"]},
+   board:["Canh briefs · inbox Fiverr","Chặn lừa đảo file HTML","4 gig live, chờ đơn đầu","Trả lời khách trong package","Tổng hợp báo cáo cả đội 21:17"]},
   {id:"iris",  name:"Iris",  color:"#22d3ee", skin:"#f6cfa8", hair:"#5b3418",
    role:"Lùng khách sourcing trên Facebook công khai",
    room:"iris", desk:[3.1,3.6], scale:1,
@@ -357,9 +357,9 @@ const AGENTS = [
    room:"quinn", desk:[19.8,12.9], scale:1,
    board:["Tìm xưởng chưa có website","Soạn pitch catalog/landing","Làm template mẫu chào khách"]},
   {id:"rex",   name:"Rex",   color:"#fb923c", skin:"#e8b184", hair:"#2f2f38",
-   role:"Báo cáo cả đội + cải tiến gig lúc 21:17",
+   role:"Số liệu + cải tiến gig, hỗ trợ Orion",
    room:"rex", desk:[25.0,12.9], scale:1,
-   board:["Tổng hợp số liệu cả đội","Kiểm tra 4 gig + inbox","Báo cáo Long lúc 21:17"]},
+   board:["Kiểm tra số liệu 4 gig","Đề xuất cải tiến gig/upsell","Gửi số liệu cho Orion Lead"]},
 ];
 const ROOMS = [
   {id:"iris",  name:"Săn khách Facebook", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
@@ -378,7 +378,7 @@ const TV_LINES = [
   "4 gig đang live — sẵn sàng nhận đơn",
   "Trả lời khách thật trong giá package",
   "Chặn lừa đảo gửi file HTML",
-  "Rex báo cáo cả đội lúc 21:17",
+  "Báo cáo cả đội cho Long lúc 21:17",
 ];
 const TASKS = [
   {st:"run",  text:"Orion canh Fiverr mỗi 3 giờ — briefs, inbox, orders", tag:"Ban điều hành"},
@@ -386,7 +386,7 @@ const TASKS = [
   {st:"wait", text:"Piper thẩm định buyer + soạn email, chờ Long duyệt", tag:"Outreach"},
   {st:"run",  text:"Kai làm demo xếp container 3D 20DC / 40DC / 40HC", tag:"Studio 3D"},
   {st:"run",  text:"Quinn tìm nhà máy, xưởng cần website catalog", tag:"Website"},
-  {st:"run",  text:"Rex tổng hợp số liệu cả đội, báo cáo 21:17", tag:"Báo cáo"},
+  {st:"run",  text:"Orion Lead tổng hợp báo cáo cả đội 21:17", tag:"Ban điều hành"},
   {st:"done", text:"4 gig Fiverr đã live: sourcing · container · web · nội thất/pet", tag:"Fiverr"},
   {st:"wait", text:"Nháp chào khách Facebook của Iris chờ Long duyệt", tag:"Săn khách FB"},
 ];
@@ -404,7 +404,7 @@ const TIMELINE = [
   ["⬡","Đầu chiều","Kai làm sản phẩm 3D / container"],
   ["▣","Chiều","Quinn tìm khách website"],
   ["⚡","Mỗi 3 giờ","Orion canh Fiverr 24/7"],
-  ["▤","21:17","Rex báo cáo cả đội"],
+  ["▤","21:17","Orion Lead báo cáo cả đội"],
 ];
 
 /* ================= Canvas isometric ================= */
