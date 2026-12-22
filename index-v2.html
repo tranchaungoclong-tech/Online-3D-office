@@ -354,7 +354,7 @@
 
 <div class="appr-toast" id="apprToast" role="status"></div>
 
-<footer data-i18n="footer">Đội agent của Long · Orion Lead canh Fiverr 24/7 · Hana headhunt Concentrix · Orion Lead báo cáo cả đội 21:17 mỗi ngày</footer>
+<footer data-i18n="footer">Đội agent của Long · Philip Lead canh Fiverr 24/7 · Hana headhunt Concentrix · Philip Lead báo cáo cả đội 21:17 mỗi ngày</footer>
 
 <script>
 "use strict";
@@ -373,11 +373,11 @@ const I18N = {
     hint:"<b>Kéo ngang</b> để xoay 3D · kéo dọc nghiêng góc · lăn chuột zoom",
     boardTitle:"Bảng việc cả đội <span>· 1 trang duy nhất</span>",sumRun:"● 7 agent đang chạy",empHead:"Nhân viên đang chạy · 7/7",
     taskHead:"Việc nổi bật hôm nay",barHead:"Hiệu suất theo phòng",
-    footer:"Đội agent của Long · Orion Lead canh Fiverr 24/7 · Hana headhunt Concentrix · Orion Lead báo cáo cả đội 21:17 mỗi ngày",
+    footer:"Đội agent của Long · Philip Lead canh Fiverr 24/7 · Hana headhunt Concentrix · Philip Lead báo cáo cả đội 21:17 mỗi ngày",
     allView:"⛶ Toàn cảnh",goldBoard:"♛ Bảng vàng",allToast:"Toàn cảnh văn phòng — 7 agent đang chạy",
-    goldToast:"♛ Bảng vàng: Orion Lead canh Fiverr 24/7 — 4 gig đang live",pause:"Tạm dừng",resume:"Chạy tiếp",
+    goldToast:"♛ Bảng vàng: Philip Lead canh Fiverr 24/7 — 4 gig đang live",pause:"Tạm dừng",resume:"Chạy tiếp",
     teamRunning:"Đội agent đang chạy",pausedVisual:"Đã tạm dừng hình ảnh",resetToast:"Về toàn cảnh, góc nhìn mặc định",
-    rotateToast:"Xoay văn phòng {rel}° — kéo ngang để xoay tiếp",routesToast:"Sơ đồ tuyến: đường mỗi agent về báo cho Orion Lead",
+    rotateToast:"Xoay văn phòng {rel}° — kéo ngang để xoay tiếp",routesToast:"Sơ đồ tuyến: đường mỗi agent về báo cho Philip Lead",
     timelineToast:"Dòng thời gian làm việc trong ngày của cả đội",officeToast:"Văn phòng 3D — cả đội đang làm việc"},
   en:{pageTitle:"AI Office — Long's Agent Team",brandTitle:"AI Office",brandSub:"Every station lights up for real work.",
     tabOffice:"3D Office",tabRoutes:"Route Map",tabTimeline:"Timeline",running:"Running",needsApproval:"Needs approval",
@@ -388,11 +388,11 @@ const I18N = {
     hint:"<b>Drag sideways</b> to rotate in 3D · drag vertically to tilt · scroll to zoom",
     boardTitle:"Team task board <span>· one page only</span>",sumRun:"● 7 agents running",empHead:"Agents running · 7/7",
     taskHead:"Today's highlights",barHead:"Performance by room",
-    footer:"Long's agent team · Orion Lead watches Fiverr 24/7 · Hana runs Concentrix headhunting · Orion Lead reports daily at 21:17",
+    footer:"Long's agent team · Philip Lead watches Fiverr 24/7 · Hana runs Concentrix headhunting · Philip Lead reports daily at 21:17",
     allView:"⛶ Overview",goldBoard:"♛ Gold board",allToast:"Office overview — 7 agents running",
-    goldToast:"♛ Gold board: Orion Lead watches Fiverr 24/7 — 4 gigs live",pause:"Pause",resume:"Resume",
+    goldToast:"♛ Gold board: Philip Lead watches Fiverr 24/7 — 4 gigs live",pause:"Pause",resume:"Resume",
     teamRunning:"The agent team is running",pausedVisual:"Animation paused",resetToast:"Back to the default overview",
-    rotateToast:"Office rotated {rel}° — drag sideways to keep rotating",routesToast:"Route map: each agent reports back to Orion Lead",
+    rotateToast:"Office rotated {rel}° — drag sideways to keep rotating",routesToast:"Route map: each agent reports back to Philip Lead",
     timelineToast:"The team's working timeline for today",officeToast:"3D office — the whole team is working"}
 };
 function t(key){ return (I18N[LANG] && I18N[LANG][key]) || I18N.vi[key] || key; }
@@ -418,7 +418,7 @@ const APPROVALS = [
 
 /* ================= Dữ liệu đội ================= */
 const AGENTS = [
-  {id:"orion", name:"Orion", lead:true,  color:"#fbbf24", skin:"#f2c79b", hair:"#3b2a1a",
+  {id:"philip", name:"Philip", lead:true,  color:"#fbbf24", skin:"#f2c79b", hair:"#3b2a1a",
    role:"Lead · canh Fiverr 24/7, báo cáo cả đội 21:17",
    room:"lead", desk:[13.1,12.9], scale:1.22,
    board:["Canh briefs · inbox Fiverr","Chặn lừa đảo file HTML","4 gig live, chờ đơn đầu","Trả lời khách trong package","Tổng hợp báo cáo cả đội 21:17"]},
@@ -439,9 +439,9 @@ const AGENTS = [
    room:"quinn", desk:[19.8,12.9], scale:1,
    board:["Tìm xưởng chưa có website","Soạn pitch catalog/landing","Làm template mẫu chào khách"]},
   {id:"rex",   name:"Rex",   color:"#fb923c", skin:"#e8b184", hair:"#2f2f38",
-   role:"Số liệu + cải tiến gig, hỗ trợ Orion",
+   role:"Số liệu + cải tiến gig, hỗ trợ Philip",
    room:"rex", desk:[25.0,12.9], scale:1,
-   board:["Kiểm tra số liệu 4 gig","Đề xuất cải tiến gig/upsell","Gửi số liệu cho Orion Lead"]},
+   board:["Kiểm tra số liệu 4 gig","Đề xuất cải tiến gig/upsell","Gửi số liệu cho Philip Lead"]},
   {id:"hana",  name:"Hana",  color:"#f43f5e", skin:"#f6cfa8", hair:"#1f2937",
    role:"Headhunt CSKH Concentrix: Trung · Nhật · Anh",
    room:"meet", desk:[3.1,14.6], scale:1,
@@ -467,12 +467,12 @@ const TV_LINES = [
   "Báo cáo cả đội cho Long lúc 21:17",
 ];
 const TASKS = [
-  {st:"run",  text:"Orion canh Fiverr mỗi 3 giờ — briefs, inbox, orders", tag:"Ban điều hành"},
+  {st:"run",  text:"Philip canh Fiverr mỗi 3 giờ — briefs, inbox, orders", tag:"Ban điều hành"},
   {st:"run",  text:"Iris lùng bài Facebook công khai tìm buyer sourcing", tag:"Săn khách FB"},
   {st:"run",  text:"Piper đang tìm/thẩm định buyer + soạn email chờ Long duyệt", tag:"Outreach"},
   {st:"run",  text:"Kai làm demo xếp container 3D 20DC / 40DC / 40HC", tag:"Studio 3D"},
   {st:"run",  text:"Quinn tìm nhà máy, xưởng cần website catalog", tag:"Website"},
-  {st:"run",  text:"Orion Lead tổng hợp báo cáo cả đội 21:17", tag:"Ban điều hành"},
+  {st:"run",  text:"Philip Lead tổng hợp báo cáo cả đội 21:17", tag:"Ban điều hành"},
   {st:"done", text:"4 gig Fiverr đã live: sourcing · container · web · nội thất/pet", tag:"Fiverr"},
   {st:"run",  text:"Iris đang lùng lead Facebook, soạn nháp chào chờ Long duyệt", tag:"Săn khách FB"},
   {st:"run",  text:"Hana headhunt Concentrix — JD Trung/Nhật/Anh, chờ Long duyệt draft", tag:"Headhunt"},
@@ -492,35 +492,35 @@ const TIMELINE = [
   ["⬡","Đầu chiều","Kai làm sản phẩm 3D / container"],
   ["▣","Chiều","Quinn tìm khách website"],
   ["⌖","Trong ngày","Hana đăng JD, săn ứng viên Concentrix"],
-  ["⚡","Mỗi 3 giờ","Orion canh Fiverr 24/7"],
-  ["▤","21:17","Orion Lead báo cáo cả đội"],
+  ["⚡","Mỗi 3 giờ","Philip canh Fiverr 24/7"],
+  ["▤","21:17","Philip Lead báo cáo cả đội"],
 ];
 
 
 const AGENT_EN = {
-  orion:{role:"Lead · watches Fiverr 24/7, reports on the team at 21:17",board:["Watching Fiverr briefs · inbox","Blocking HTML-file scams","4 gigs live, awaiting first order","Replying within package pricing","Compiling the 21:17 team report"]},
+  philip:{role:"Lead · watches Fiverr 24/7, reports on the team at 21:17",board:["Watching Fiverr briefs · inbox","Blocking HTML-file scams","4 gigs live, awaiting first order","Replying within package pricing","Compiling the 21:17 team report"]},
   iris:{role:"Hunts sourcing clients on public Facebook posts",board:["Scanning public Facebook posts","Finding buyers who need Vietnam sourcing","Drafting outreach for approval"]},
   piper:{role:"Finds importer companies, drafts emails for Long's approval",board:["Finding US/EU importer companies","Vetting buyer strength","Drafting emails for Long's approval"]},
   kai:{role:"Sellable 3D products / container-load demos",board:["3D container-load demo","20DC · 40DC · 40HC","Building 3D portfolio samples"]},
   quinn:{role:"Finds website / template clients among factories and workshops",board:["Finding workshops without a website","Drafting catalog/landing pitches","Building a sample template"]},
-  rex:{role:"Data + gig improvements, supporting Orion",board:["Checking data for 4 gigs","Proposing gig/upsell improvements","Sending data to Orion Lead"]},
+  rex:{role:"Data + gig improvements, supporting Philip",board:["Checking data for 4 gigs","Proposing gig/upsell improvements","Sending data to Philip Lead"]},
   hana:{role:"Concentrix CS headhunting: Chinese · Japanese · English",board:["Posting Chinese JD in HSK groups","Hunting N2/B2 candidates","Reporting comments/CVs daily","Awaiting Long's draft approval"]}
 };
 const ROOM_EN = {iris:"Facebook Client Hunt",piper:"Buyer Outreach",kai:"3D Studio",pantry:"Pantry",meet:"Headhunt · Hana",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
 const TV_LINES_EN = ["Watching Fiverr briefs · inbox · orders","4 gigs live — ready for the first order","Replying to real clients within package pricing","Blocking HTML-file scams","Reporting to Long at 21:17"];
 const TASKS_EN = [
-  ["Orion watches Fiverr every 3 hours — briefs, inbox, orders","Executive"],
+  ["Philip watches Fiverr every 3 hours — briefs, inbox, orders","Executive"],
   ["Iris scans public Facebook posts for sourcing buyers","FB Client Hunt"],
   ["Piper finds/vets buyers and drafts emails for Long's approval","Outreach"],
   ["Kai built the 3D container-load demo for 20DC / 40DC / 40HC","3D Studio"],
   ["Quinn finds factories and workshops that need a catalog website","Website"],
-  ["Orion Lead compiles the team report at 21:17","Executive"],
+  ["Philip Lead compiles the team report at 21:17","Executive"],
   ["4 Fiverr gigs live: sourcing · container · web · furniture/pet","Fiverr"],
   ["Iris hunts Facebook leads and drafts outreach for Long's approval","FB Client Hunt"],
   ["Hana runs Concentrix headhunting — Chinese/Japanese/English JDs","Headhunt"]
 ];
 const BARS_EN = ["Executive","FB Client Hunt","Buyer Outreach","3D Studio","Website","Reporting","Headhunt"];
-const TIMELINE_EN = [["☀","Morning","Iris hunts Facebook for buyers"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai builds 3D / container products"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Hana posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Orion watches Fiverr 24/7"],["▤","21:17","Orion Lead reports on the team"]];
+const TIMELINE_EN = [["☀","Morning","Iris hunts Facebook for buyers"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai builds 3D / container products"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Hana posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
 function agentRole(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].role : a.role; }
 function agentBoard(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].board : (a.board || [a.role]); }
 function roomName(r){ return LANG === "en" && ROOM_EN[r.id] ? ROOM_EN[r.id] : r.name; }
@@ -893,7 +893,7 @@ function drawAgentBoard(w, pos){
     ctx.arc(bx+bw-fs*1.35+i*fs*.46, by+bh/2 - on*3, fs*.15*(1+on*.3), 0, Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha = 1;
-  /* thanh tiến trình đổi dòng (Orion) */
+  /* thanh tiến trình đổi dòng (Philip) */
   if (a.lead){
     const prog = ((simT + (w._seed||0)*2.8) % 2.8) / 2.8;
     ctx.fillStyle = "rgba(251,191,36,.18)";
@@ -912,7 +912,7 @@ function drawNameplate(w, pos){
   ctx.save();
   const fs = Math.max(10.5, Math.min(15, pos.u*.48)) * (a.lead?1.16:1);
   ctx.font = "800 "+fs+"px 'Be Vietnam Pro',sans-serif";
-  const label = a.lead ? "♛ ORION · LEAD" : a.name.toUpperCase();
+  const label = a.lead ? "♛ PHILIP · LEAD" : a.name.toUpperCase();
   const tw = ctx.measureText(label).width;
   const bw = tw + fs*1.15, bh = fs*1.6;
   const bx = pos.x - bw/2, by = pos.y - bh - 4;
@@ -1031,7 +1031,7 @@ function drawRoomLabels(){
   });
   /* chip trạng thái nổi kiểu ảnh mẫu */
   const chips = [
-    {x:14, y:9.0, z:2.5, text:"♛ Trưởng phòng · Orion Lead", color:"#fbbf24"},
+    {x:14, y:9.0, z:2.5, text:"♛ Trưởng phòng · Philip Lead", color:"#fbbf24"},
     {x:24.4, y:6.6, z:2.3, text:"▤ Bạn duyệt · 2", color:"#a78bfa"},
     {x:19.6, y:15.9, z:1.5, text:"✓ Xong hôm nay · 4 gig live", color:"#34d399"},
   ];
