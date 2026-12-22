@@ -361,8 +361,10 @@
    link (lead/buyer, có thể rỗng), created ("22/12/2026 14:11").
    Khi nháp xong: đổi status "running" -> "pending", điền summary/draft/link/created,
    rồi đẩy lại index.html + index-v2.html lên GitHub. Quyết định của Long lưu ở
-   localStorage theo id; trang tĩnh không tự gửi về Muse, nút bấm copy câu lệnh
-   để Long dán vào chat Muse. Lưu ý: trong draft tránh chuỗi đóng thẻ script. */
+   localStorage theo id; mục đã bấm Duyệt/Yêu cầu sửa/Từ chối biến mất ngay khỏi
+   bảng và không hiện lại khi tải lại trang. Trang tĩnh không tự gửi về Muse,
+   nút bấm copy câu lệnh để Long dán vào chat Muse. Lưu ý: trong draft tránh
+   chuỗi đóng thẻ script. */
 const APPROVALS = [
   {id:"iris-longhoang-20261222", agent:"Iris", title:"Long Hoàng — tìm nhà cung cấp sỉ đồ chơi/phụ kiện chó mèo số lượng lớn (bài 30/11/2026)",
    status:"pending",
@@ -1281,20 +1283,23 @@ function apprItemHtml(a){
     '<p>'+escHtml(a.summary)+'</p>' + link + actions + draftBox + '</div>' + badge + '</div>';
 }
 function renderApprovals(){
-  const pending = APPROVALS.filter(a => a.status === "pending");
-  const approved = APPROVALS.filter(a => a.status === "approved");
-  const running = APPROVALS.filter(a => a.status === "running");
+  /* Mục Long đã bấm Duyệt / Yêu cầu sửa / Từ chối (lưu ở localStorage)
+     biến mất ngay khỏi bảng và không hiện lại khi tải lại trang. */
+  const pending = APPROVALS.filter(a => a.status === "pending" && !apprDecisions[a.id]);
+  const approved = APPROVALS.filter(a => a.status === "approved" && !apprDecisions[a.id]);
+  const running = APPROVALS.filter(a => a.status === "running" && !apprDecisions[a.id]);
   const n = apprPendingCount();
   document.getElementById("modalTitle").textContent = "▤ Chờ Long duyệt";
   document.getElementById("modalSub").textContent =
     n + " việc đang chờ Long duyệt — duyệt mới gửi, đội không tự gửi ra ngoài.";
   document.getElementById("modalBody").innerHTML =
     '<div class="appr-note">Trang GitHub là trang tĩnh, không tự gửi quyết định về Muse được. ' +
-    'Bấm <b>Duyệt / Yêu cầu sửa / Từ chối</b> sẽ copy câu lệnh sẵn — dán vào chat Muse để đội thực hiện.</div>' +
+    'Bấm <b>Duyệt / Yêu cầu sửa / Từ chối</b> sẽ copy câu lệnh sẵn — dán vào chat Muse để đội thực hiện. ' +
+    'Mục đã bấm quyết định sẽ biến mất ngay khỏi bảng này.</div>' +
     "<h3>Cần Long duyệt</h3>" +
     (pending.length ? pending.map(apprItemHtml).join("")
-      : '<div class="mitem"><div class="mic">✓</div><div class="mtx"><b>Chưa có việc chờ duyệt</b>' +
-        '<p>Iris/Piper đang làm, nháp xong sẽ hiện ở đây và gửi chat cho Long.</p></div>' +
+      : '<div class="mitem"><div class="mic">✓</div><div class="mtx"><b>Không còn việc chờ duyệt</b>' +
+        '<p>Các mục đã duyệt/từ chối đã được gỡ khỏi bảng. Nháp mới của Iris/Piper xong sẽ hiện ở đây.</p></div>' +
         '<span class="mst info">Trống</span></div>') +
     (approved.length ? "<h3>Đã duyệt — chờ thực hiện</h3>" + approved.map(apprItemHtml).join("") : "") +
     "<h3>Đang làm</h3>" +
@@ -1326,6 +1331,7 @@ document.getElementById("modalBody").addEventListener("click", e=>{
   }
   apprDecisions[item.id] = {act: act, at: new Date().toISOString()};
   try { localStorage.setItem(APPROVAL_LS_KEY, JSON.stringify(apprDecisions)); } catch(err){}
+  if (apprOpenDraftId === item.id) apprOpenDraftId = null;
   const cmd = act === "approved" ? "DUYỆT ["+item.id+"] — "+item.title
             : act === "revise"   ? "SỬA ["+item.id+"]: "
             :                      "TỪ CHỐI ["+item.id+"]";
