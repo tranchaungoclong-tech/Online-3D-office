@@ -201,6 +201,24 @@
   .mst.run{color:var(--green);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4)}
   .mst.done{color:#06101f;background:var(--green)}
   .mst.info{color:var(--cyan);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.4)}
+  .mst.approved{color:#06101f;background:var(--green);border:1px solid var(--green)}
+  .mst.revise{color:#fbbf24;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.5)}
+  .mst.rejected{color:#fb7185;background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.5)}
+  .appr-note{font-size:12.5px;line-height:1.55;color:#c7d5f2;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.3);border-radius:12px;padding:10px 12px;margin-top:10px}
+  .appr-meta{font-size:11.5px;color:#7d90b8;margin-top:2px}
+  .appr-link{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--cyan);word-break:break-all}
+  .appr-link:hover{text-decoration:underline}
+  .appr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .appr-actions button{font-size:12.5px;font-weight:800;padding:7px 13px;border-radius:999px;color:#dbe7ff;background:rgba(96,165,250,.1);border:1px solid var(--line);transition:.2s;cursor:pointer}
+  .appr-actions button:hover{transform:translateY(-1px);border-color:rgba(125,211,252,.8)}
+  .appr-actions .btn-draft{color:var(--cyan);border-color:rgba(34,211,238,.45)}
+  .appr-actions .btn-approve{color:#06101f;background:var(--green);border-color:var(--green)}
+  .appr-actions .btn-revise{color:#fbbf24;border-color:rgba(251,191,36,.55)}
+  .appr-actions .btn-reject{color:#fb7185;border-color:rgba(251,113,133,.55)}
+  .appr-draft{display:none;margin-top:10px;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e6efff;background:rgba(3,8,20,.65);border:1px solid rgba(120,160,255,.25);border-radius:12px;padding:12px}
+  .appr-draft.show{display:block}
+  .appr-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:90;opacity:0;pointer-events:none;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;text-align:center;background:rgba(8,15,34,.95);border:1px solid rgba(52,211,153,.6);color:#eafff5;transition:.3s;max-width:92%}
+  .appr-toast.show{opacity:1;transform:translate(-50%,0)}
   footer{max-width:1720px;margin:16px auto 0;text-align:center;font-size:12px;color:#5f7099}
   @media(max-width:1180px){
     .board-grid{grid-template-columns:1fr 1fr}
@@ -243,7 +261,7 @@
   </nav>
   <div class="stats">
     <button type="button" class="stat run" data-panel="run" title="Xem 6 agent đang chạy"><div class="ic">⚡</div><div><small>Đang chạy</small><b>6</b></div><span class="chev">›</span></button>
-    <button type="button" class="stat wait" data-panel="wait" title="Xem việc chờ Long duyệt"><div class="ic">▤</div><div><small>Cần duyệt</small><b>2</b></div><span class="chev">›</span></button>
+    <button type="button" class="stat wait" data-panel="wait" title="Xem việc chờ Long duyệt"><div class="ic">▤</div><div><small>Cần duyệt</small><b id="waitCount">0</b></div><span class="chev">›</span></button>
     <button type="button" class="stat done" data-panel="done" title="Xem việc đã hoàn thành"><div class="ic">✓</div><div><small>Hoàn thành</small><b>4<em>67%</em></b></div><span class="chev">›</span></button>
   </div>
 </header>
@@ -274,7 +292,7 @@
       <h2>Bảng việc cả đội <span>· 1 trang duy nhất</span></h2>
       <div class="sum">
         <span class="g">● 6 agent đang chạy</span>
-        <span class="v">▤ 2 việc chờ Long duyệt</span>
+        <span class="v" id="waitSum">▤ 0 việc chờ Long duyệt</span>
         <span>✓ 4 gig Fiverr đang live</span>
       </div>
     </div>
@@ -306,14 +324,14 @@
             <div><i style="background:#34d399"></i>Hoàn thành<b>4</b></div>
             <div><i style="background:#fbbf24"></i>Đang chạy<b>6</b></div>
             <div><i style="background:#60a5fa"></i>Đang chờ<b>0</b></div>
-            <div><i style="background:#a78bfa"></i>Chờ duyệt<b>2</b></div>
+            <div><i style="background:#a78bfa"></i>Chờ duyệt<b id="waitLegend">0</b></div>
             <div><i style="background:#fb7185"></i>Lỗi<b>0</b></div>
           </div>
         </div>
       </div>
     </div>
     <p class="foot">4 gig Fiverr đang live: sourcing nến/gốm/thủ công · xếp container 3D · website/app · nội thất/decor/pet.
-    Chờ Long duyệt: email buyer của Piper và nháp chào khách Facebook của Iris — duyệt mới gửi, không tự gửi.</p>
+    Piper đã trình 3 email buyer ở thẻ “Cần duyệt”, Iris đang lùng lead Facebook — Long duyệt mới gửi, không tự gửi.</p>
   </section>
 </main>
 
@@ -330,10 +348,40 @@
   </div>
 </div>
 
+<div class="appr-toast" id="apprToast" role="status"></div>
+
 <footer>Đội agent của Long · Orion Lead canh Fiverr 24/7 · Orion Lead báo cáo cả đội 21:17 mỗi ngày</footer>
 
 <script>
 "use strict";
+/* ================= BẢNG DUYỆT (cập nhật tại đây khi có nháp thật) =================
+   Mỗi mục: id (duy nhất, vd "iris-20261222-1"), agent, title,
+   status: "pending" (chờ Long duyệt, tính vào thẻ Cần duyệt) | "running" (đang làm),
+   summary (tóm tắt/thẩm định), draft (nguyên văn nháp, có thể rỗng),
+   link (lead/buyer, có thể rỗng), created ("22/12/2026 14:11").
+   Khi nháp xong: đổi status "running" -> "pending", điền summary/draft/link/created,
+   rồi đẩy lại index.html + index-v2.html lên GitHub. Quyết định của Long lưu ở
+   localStorage theo id; trang tĩnh không tự gửi về Muse, nút bấm copy câu lệnh
+   để Long dán vào chat Muse. Lưu ý: trong draft tránh chuỗi đóng thẻ script. */
+const APPROVALS = [
+  {id:"iris-20261222-1411", agent:"Iris", title:"Nháp chào khách Facebook của Iris",
+   status:"running",
+   summary:"Đang lùng lead Facebook, nháp sẽ hiện ở đây + gửi chat",
+   draft:"", link:"", created:"22/12/2026 14:11"},
+  {id:"piper-benzara-20261222", agent:"Piper", title:"Email buyer Benzara Inc (Mỹ) — ưu tiên 1",
+   status:"pending",
+   summary:"MẠNH/ĐÁNG TIN: wholesaler+importer home decor/furniture Bắc Mỹ từ 2009, 51–200 nhân viên, catalog candle holder/ceramic/basket/furniture/pet, đã nhập từ Ấn Độ. Gửi supplier@benzara.com (đúng đầu mối nhà cung cấp). Rủi ro: có sẵn đội Ấn Độ, pitch VN là nguồn bổ sung.",
+   draft:"To: supplier@benzara.com\nSubject: Vietnam sourcing support for candle, ceramic, handicraft & rattan lines — Benzara\n\nHello Benzara team,\n\nI'm Philip Tran, a Vietnam-based sourcing specialist for candle, ceramic, handicraft, rattan/water-hyacinth, home decor and pet products. I saw Benzara's wholesale range across candle holders, ceramic tableware, baskets, accent furniture and pet items, and I'm writing to offer a Vietnam option alongside your existing Asia supply.\n\nHow I work is simple: you send a photo, size and target quantity, and I come back with a factory-based quote pack (MOQ, packing, sample cost and lead time where the factory confirms them — I don't invent FOB or MOQ). I can also follow samples in Vietnamese with the factory and prepare a 3D container load plan (20DC/40DC/40HC) before you commit to a shipment.\n\nIf it's useful, send me 3–5 SKUs you're reviewing for the next season and I'll cost them from Vietnam factories for comparison. No obligation — if the numbers don't work, you keep the comparison.\n\nBest regards,\nPhilip Tran\nVietnam sourcing — candle, ceramic, handicraft, furniture & pet products\nHo Chi Minh City, Vietnam", link:"https://www.benzara.com", created:"22/12/2026 14:12"},
+  {id:"piper-lavida-20261222", agent:"Piper", title:"Email buyer LaVida Trading (Úc) — ưu tiên 2",
+   status:"pending",
+   summary:"MẠNH/ĐÁNG TIN: wholesale homewares/giftware Úc+NZ từ 2000, 11–50 nhân viên, ceramic handmade/candle holder/basket/furniture, nhập hàng toàn cầu. Gửi orders@lavida.com.au, xin forward buying team (rủi ro hộp đơn hàng).",
+   draft:"To: orders@lavida.com.au\nSubject: For your buying team: Vietnam-made ceramic, candle holders & basketware — costing on request\n\nHello LaVida team,\n\nCould you please forward this to your buying/sourcing team? Thank you.\n\nI'm Philip Tran, a sourcing specialist based in Ho Chi Minh City, Vietnam, working in candle, ceramic, handicraft, rattan/water-hyacinth basketware, home decor and pet products. LaVida's wholesale range — handmade ceramics, candle holders, basket ware, furniture and planters — matches what Vietnamese factories do well, so I'd like to offer a Vietnam costing option for your next range review.\n\nSend me a photo, size and target quantity for any SKU and I'll return a factory-based quote pack: MOQ, packing, sample cost and lead time as confirmed by the factory (no invented prices). I handle sample follow-up in Vietnamese and can add a 3D container load plan (20DC/40DC/40HC) so you see the landed cube before ordering.\n\nHappy to start with 3–5 SKUs as a no-obligation comparison against your current supply.\n\nBest regards,\nPhilip Tran\nVietnam sourcing — candle, ceramic, handicraft, furniture & pet products\nHo Chi Minh City, Vietnam", link:"https://www.lavida.com.au/wholesale-homewares-australia", created:"22/12/2026 14:12"},
+  {id:"piper-bluebone-20261222", agent:"Piper", title:"Email buyer Bluebone (UK) — ưu tiên 3",
+   status:"pending",
+   summary:"MẠNH/ĐÁNG TIN: trade-only furniture/homeware UK, 11–50 nhân viên, 1.300+ dòng, mạnh rattan/basket/kiln pot. Gửi sales@bluebone.co.uk, xin chuyển buying team; pitch homeware nhỏ, không tranh furniture gỗ lớn.",
+   draft:"To: sales@bluebone.co.uk\nSubject: For your buying team: Vietnam rattan, basketware & ceramic homeware to sit alongside Bluebone furniture\n\nHello Bluebone team,\n\nCould you please pass this to your buying team? Thank you.\n\nI'm Philip Tran, a Vietnam-based sourcing specialist for rattan/water-hyacinth, handicraft, ceramic, candle and home decor. I noticed Bluebone's expanding homeware section — baskets, kiln pots and accessories — and the smoked oak and rattan Lille range. Those smaller woven and ceramic lines are exactly what Vietnamese factories produce well, and I'd like to offer a Vietnam costing option to sit alongside your furniture.\n\nThe process is straightforward: photo + size + target quantity from you, and I return a factory-confirmed quote pack (MOQ, packing, sample cost, lead time — nothing invented). I follow samples locally in Vietnamese and can prepare a 3D container load plan (20DC/40DC/40HC) before shipment.\n\nIf helpful, send 3–5 homeware SKUs from your next range plan and I'll cost them for comparison, no obligation.\n\nBest regards,\nPhilip Tran\nVietnam sourcing — candle, ceramic, handicraft, furniture & pet products\nHo Chi Minh City, Vietnam", link:"https://bluebone.co.uk/", created:"22/12/2026 14:12"},
+];
+
 /* ================= Dữ liệu đội ================= */
 const AGENTS = [
   {id:"orion", name:"Orion", lead:true,  color:"#fbbf24", skin:"#f2c79b", hair:"#3b2a1a",
@@ -383,12 +431,12 @@ const TV_LINES = [
 const TASKS = [
   {st:"run",  text:"Orion canh Fiverr mỗi 3 giờ — briefs, inbox, orders", tag:"Ban điều hành"},
   {st:"run",  text:"Iris lùng bài Facebook công khai tìm buyer sourcing", tag:"Săn khách FB"},
-  {st:"wait", text:"Piper thẩm định buyer + soạn email, chờ Long duyệt", tag:"Outreach"},
+  {st:"run",  text:"Piper đang tìm/thẩm định buyer + soạn email chờ Long duyệt", tag:"Outreach"},
   {st:"run",  text:"Kai làm demo xếp container 3D 20DC / 40DC / 40HC", tag:"Studio 3D"},
   {st:"run",  text:"Quinn tìm nhà máy, xưởng cần website catalog", tag:"Website"},
   {st:"run",  text:"Orion Lead tổng hợp báo cáo cả đội 21:17", tag:"Ban điều hành"},
   {st:"done", text:"4 gig Fiverr đã live: sourcing · container · web · nội thất/pet", tag:"Fiverr"},
-  {st:"wait", text:"Nháp chào khách Facebook của Iris chờ Long duyệt", tag:"Săn khách FB"},
+  {st:"run",  text:"Iris đang lùng lead Facebook, soạn nháp chào chờ Long duyệt", tag:"Săn khách FB"},
 ];
 const BARS = [
   {name:"Ban điều hành", pct:96, color:"#22d3ee"},
@@ -1135,24 +1183,6 @@ requestAnimationFrame(()=> setTimeout(()=>{
 
 /* ================= Panel từ thẻ số liệu header ================= */
 const PANELS = {
-  wait: {
-    title: "▤ Chờ Long duyệt",
-    sub: "2 việc đang chờ Long duyệt — duyệt mới gửi, đội không tự gửi ra ngoài.",
-    sections: [
-      {h:"Cần Long duyệt", items:[
-        {ic:"◎", t:"Nháp chào khách Facebook của Iris", st:["wait","Chờ duyệt"],
-         p:"Iris lùng bài/nhóm Facebook công khai tìm buyer cần sourcing từ Việt Nam, soạn sẵn comment/tin chào Philip Tran cho từng lead. Long duyệt nội dung mới đăng/gửi, không spam, không nhắn hàng loạt."},
-        {ic:"✉", t:"Email chào buyer của Piper", st:["wait","Chờ duyệt"],
-         p:"Piper tìm công ty nhập khẩu/brand (Mỹ/EU/Úc), thẩm định buyer mạnh hay yếu, đáng tin không, rồi soạn nguyên văn email chào dịch vụ sourcing. Long duyệt buyer + nội dung trước từng email, tuyệt đối không tự gửi."},
-      ]},
-      {h:"Kết nối đang chờ", items:[
-        {ic:"✉", t:"Outlook mail công ty — chưa kết nối", st:["info","Chờ kết nối"],
-         p:"Long đăng nhập mail công ty qua link Connect Outlook Mail đã gửi thì Piper mới gửi được email buyer (vẫn phải Long duyệt trước từng email)."},
-        {ic:"◎", t:"Facebook — đã chốt không kết nối", st:["done","Đã chốt"],
-         p:"Profile Facebook nằm trong Meta Account khác, Long quyết không chuyển. Iris lùng bài/nhóm công khai là đủ, không cần kết nối nữa."},
-      ]},
-    ]
-  },
   run: {
     title: "⚡ Đang chạy · 6 agent",
     sub: "Cả đội đang làm việc theo lịch mỗi ngày. Việc khó hoặc giá ngoài package sẽ báo Long trước.",
@@ -1183,8 +1213,132 @@ const PANELS = {
     ]
   },
 };
+
+/* ================= Bảng duyệt động từ APPROVALS ================= */
+const APPROVAL_LS_KEY = "long-approvals-v1";
+let apprDecisions = {};
+try { apprDecisions = JSON.parse(localStorage.getItem(APPROVAL_LS_KEY) || "{}") || {}; } catch(e){ apprDecisions = {}; }
+let apprOpenDraftId = null;
+let apprToastTimer = null;
+function escHtml(x){
+  return String(x == null ? "" : x).replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function apprPendingCount(){
+  return APPROVALS.filter(a => a.status === "pending" && !apprDecisions[a.id]).length;
+}
+function updateWaitCount(){
+  const n = apprPendingCount();
+  const wc = document.getElementById("waitCount"); if (wc) wc.textContent = n;
+  const ws = document.getElementById("waitSum"); if (ws) ws.textContent = "▤ " + n + " việc chờ Long duyệt";
+  const wl = document.getElementById("waitLegend"); if (wl) wl.textContent = n;
+}
+function apprToast(msg){
+  const el = document.getElementById("apprToast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(apprToastTimer);
+  apprToastTimer = setTimeout(()=>el.classList.remove("show"), 3600);
+}
+function copyText(text){
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    return navigator.clipboard.writeText(text);
+  return new Promise((resolve, reject)=>{
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy") ? resolve() : reject(new Error("copy failed")); }
+    catch(e){ reject(e); }
+    ta.remove();
+  });
+}
+const APPR_BADGE = {
+  approved:["approved","Đã duyệt"],
+  revise:["revise","Yêu cầu sửa"],
+  rejected:["rejected","Đã từ chối"],
+};
+function apprItemHtml(a){
+  const dec = apprDecisions[a.id];
+  const badge = a.status === "running"
+    ? '<span class="mst run">Đang làm</span>'
+    : (dec ? '<span class="mst '+APPR_BADGE[dec.act][0]+'">'+APPR_BADGE[dec.act][1]+'</span>'
+           : '<span class="mst wait">Chờ duyệt</span>');
+  const link = (a.link && /^https?:\/\//i.test(a.link))
+    ? '<a class="appr-link" href="'+escHtml(a.link)+'" target="_blank" rel="noopener noreferrer">Mở lead/buyer: '+escHtml(a.link)+'</a>' : "";
+  let actions = "", draftBox = "";
+  if (a.status === "pending"){
+    const open = apprOpenDraftId === a.id;
+    actions = '<div class="appr-actions">' +
+      '<button type="button" class="btn-draft" data-appr="draft" data-id="'+escHtml(a.id)+'">'+(open ? "Ẩn nháp" : "Xem nháp")+'</button>' +
+      '<button type="button" class="btn-approve" data-appr="approved" data-id="'+escHtml(a.id)+'">Duyệt</button>' +
+      '<button type="button" class="btn-revise" data-appr="revise" data-id="'+escHtml(a.id)+'">Yêu cầu sửa</button>' +
+      '<button type="button" class="btn-reject" data-appr="rejected" data-id="'+escHtml(a.id)+'">Từ chối</button>' +
+      '</div>';
+    draftBox = '<pre class="appr-draft'+(open ? " show" : "")+'">'+escHtml(a.draft || "Chưa có nội dung nháp.")+'</pre>';
+  }
+  return '<div class="mitem"><div class="mic">'+escHtml((a.agent || "?")[0])+'</div>' +
+    '<div class="mtx"><b>'+escHtml(a.title)+'</b>' +
+    '<div class="appr-meta">'+escHtml(a.agent)+(a.created ? " · "+escHtml(a.created) : "")+'</div>' +
+    '<p>'+escHtml(a.summary)+'</p>' + link + actions + draftBox + '</div>' + badge + '</div>';
+}
+function renderApprovals(){
+  const pending = APPROVALS.filter(a => a.status === "pending");
+  const running = APPROVALS.filter(a => a.status === "running");
+  const n = apprPendingCount();
+  document.getElementById("modalTitle").textContent = "▤ Chờ Long duyệt";
+  document.getElementById("modalSub").textContent =
+    n + " việc đang chờ Long duyệt — duyệt mới gửi, đội không tự gửi ra ngoài.";
+  document.getElementById("modalBody").innerHTML =
+    '<div class="appr-note">Trang GitHub là trang tĩnh, không tự gửi quyết định về Muse được. ' +
+    'Bấm <b>Duyệt / Yêu cầu sửa / Từ chối</b> sẽ copy câu lệnh sẵn — dán vào chat Muse để đội thực hiện.</div>' +
+    "<h3>Cần Long duyệt</h3>" +
+    (pending.length ? pending.map(apprItemHtml).join("")
+      : '<div class="mitem"><div class="mic">✓</div><div class="mtx"><b>Chưa có việc chờ duyệt</b>' +
+        '<p>Iris/Piper đang làm, nháp xong sẽ hiện ở đây và gửi chat cho Long.</p></div>' +
+        '<span class="mst info">Trống</span></div>') +
+    "<h3>Đang làm</h3>" +
+    (running.length ? running.map(apprItemHtml).join("")
+      : '<div class="mitem"><div class="mtx"><p>Không có mục đang làm.</p></div></div>') +
+    "<h3>Kết nối đang chờ</h3>" +
+    '<div class="mitem"><div class="mic">✉</div><div class="mtx"><b>Outlook mail công ty — chưa kết nối</b>' +
+    '<p>Long đăng nhập mail công ty qua link Connect Outlook Mail đã gửi thì Piper mới gửi được email buyer (vẫn phải Long duyệt trước từng email).</p></div>' +
+    '<span class="mst info">Chờ kết nối</span></div>' +
+    '<div class="mitem"><div class="mic">◎</div><div class="mtx"><b>Facebook — đã chốt không kết nối</b>' +
+    '<p>Profile Facebook nằm trong Meta Account khác, Long quyết không chuyển. Iris lùng bài/nhóm công khai là đủ, không cần kết nối nữa.</p></div>' +
+    '<span class="mst done">Đã chốt</span></div>';
+}
+function openApprovals(){
+  renderApprovals();
+  modalBackdrop.classList.add("show");
+  document.getElementById("modalClose").focus();
+}
+document.getElementById("modalBody").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-appr]");
+  if (!btn) return;
+  const item = APPROVALS.find(a => a.id === btn.dataset.id);
+  if (!item) return;
+  const act = btn.dataset.appr;
+  if (act === "draft"){
+    apprOpenDraftId = apprOpenDraftId === item.id ? null : item.id;
+    renderApprovals();
+    return;
+  }
+  apprDecisions[item.id] = {act: act, at: new Date().toISOString()};
+  try { localStorage.setItem(APPROVAL_LS_KEY, JSON.stringify(apprDecisions)); } catch(err){}
+  const cmd = act === "approved" ? "DUYỆT ["+item.id+"] — "+item.title
+            : act === "revise"   ? "SỬA ["+item.id+"]: "
+            :                      "TỪ CHỐI ["+item.id+"]";
+  renderApprovals();
+  updateWaitCount();
+  copyText(cmd).then(
+    ()=> apprToast("Đã copy, dán vào chat Muse để đội thực hiện"),
+    ()=> apprToast("Copy không được, gõ vào chat Muse: " + cmd));
+});
+updateWaitCount();
+
 const modalBackdrop = document.getElementById("modalBackdrop");
 function openPanel(key){
+  if (key === "wait") return openApprovals();
   const panel = PANELS[key];
   if (!panel) return;
   document.getElementById("modalTitle").textContent = panel.title;
