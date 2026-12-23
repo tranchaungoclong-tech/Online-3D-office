@@ -495,7 +495,7 @@ const AGENTS = [
 const ROOMS = [
   {id:"iris",  name:"Trading XAUUSD", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
   {id:"piper", name:"Outreach Buyer",     icon:"✉", color:"#f472b6", x:6.8,  y:0,   w:6.4, h:6.8, floor:"#ecdcbe", rug:"#fbd3e6"},
-  {id:"kai",   name:"Studio 3D",          icon:"⬡", color:"#a78bfa", x:13.2, y:0,   w:6.6, h:6.8, floor:"#e3d6c2", rug:"#ddd0fb"},
+  {id:"kai",   name:"TikTok Affiliate",          icon:"⬡", color:"#a78bfa", x:13.2, y:0,   w:6.6, h:6.8, floor:"#e3d6c2", rug:"#ddd0fb"},
   {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:8.2, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
   {id:"meet",  name:"Headhunt · Joy",    icon:"⌖", color:"#f43f5e", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#fecdd3"},
   {id:"play",  name:"Khu giải trí",       icon:"♪", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
@@ -515,7 +515,7 @@ const TASKS = [
   {st:"run",  text:"Philip canh Fiverr mỗi 3 giờ — briefs, inbox, orders", tag:"Ban điều hành"},
   {st:"run",  text:"Iris canh chart XAUUSD, vẽ trendline, đánh demo", tag:"Săn khách FB"},
   {st:"run",  text:"Piper đang tìm/thẩm định buyer + soạn email chờ Long duyệt", tag:"Outreach"},
-  {st:"run",  text:"Kai làm demo xếp container 3D 20DC / 40DC / 40HC", tag:"Studio 3D"},
+  {st:"run",  text:"Kai dựng video TikTok affiliate người thật dùng sản phẩm", tag:"TikTok"},
   {st:"run",  text:"Quinn tìm nhà máy, xưởng cần website catalog", tag:"Website"},
   {st:"run",  text:"Philip Lead tổng hợp báo cáo cả đội 21:17", tag:"Ban điều hành"},
   {st:"done", text:"4 gig Fiverr đã live: sourcing · container · web · nội thất/pet", tag:"Fiverr"},
@@ -526,7 +526,7 @@ const BARS = [
   {name:"Ban điều hành", pct:96, color:"#22d3ee"},
   {name:"Săn khách FB",  pct:88, color:"#34d399"},
   {name:"Outreach Buyer",pct:84, color:"#fbbf24"},
-  {name:"Studio 3D",     pct:92, color:"#fb7185"},
+  {name:"TikTok Affiliate",     pct:92, color:"#fb7185"},
   {name:"Website",       pct:90, color:"#a78bfa"},
   {name:"Báo cáo",       pct:100,color:"#60a5fa"},
   {name:"Headhunt",      pct:72, color:"#f43f5e"},
@@ -534,7 +534,7 @@ const BARS = [
 const TIMELINE = [
   ["☀","Sáng","Iris trading XAUUSD demo"],
   ["✉","Cuối sáng","Piper tìm công ty nhập khẩu"],
-  ["⬡","Đầu chiều","Kai làm sản phẩm 3D / container"],
+  ["⬡","Đầu chiều","Kai dựng video TikTok affiliate"],
   ["▣","Chiều","Quinn tìm khách website"],
   ["⌖","Trong ngày","Joy đăng JD, săn ứng viên Concentrix"],
   ["⚡","Mỗi 3 giờ","Philip canh Fiverr 24/7"],
@@ -551,21 +551,21 @@ const AGENT_EN = {
   rex:{role:"Data + gig improvements, supporting Philip",board:["Checking data for 4 gigs","Proposing gig/upsell improvements","Sending data to Philip Lead"]},
   hana:{role:"Concentrix CS headhunting: Chinese · Japanese · English",board:["Posting Chinese JD in HSK groups","Hunting N2/B2 candidates","Reporting comments/CVs daily","Awaiting Long's draft approval"]}
 };
-const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"3D Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
+const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"TikTok Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
 const TV_LINES_EN = ["Watching Fiverr briefs · inbox · orders","4 gigs live — ready for the first order","Replying to real clients within package pricing","Blocking HTML-file scams","Reporting to Long at 21:17"];
 const TASKS_EN = [
   ["Philip watches Fiverr every 3 hours — briefs, inbox, orders","Executive"],
   ["Iris watches XAUUSD trendlines and paper trades","XAUUSD Desk"],
   ["Piper finds/vets buyers and drafts emails for Long's approval","Outreach"],
-  ["Kai built the 3D container-load demo for 20DC / 40DC / 40HC","3D Studio"],
+  ["Kai built the 3D container-load demo for 20DC / 40DC / 40HC","TikTok Studio"],
   ["Quinn finds factories and workshops that need a catalog website","Website"],
   ["Philip Lead compiles the team report at 21:17","Executive"],
   ["4 Fiverr gigs live: sourcing · container · web · furniture/pet","Fiverr"],
   ["Iris runs the XAUUSD demo bot and journals lessons","XAUUSD Desk"],
   ["Joy runs Concentrix headhunting — Chinese/Japanese/English JDs","Headhunt"]
 ];
-const BARS_EN = ["Executive","XAUUSD Desk","Buyer Outreach","3D Studio","Website","Reporting","Headhunt"];
-const TIMELINE_EN = [["☀","Morning","Iris trades XAUUSD demo"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai builds 3D / container products"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Joy posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
+const BARS_EN = ["Executive","XAUUSD Desk","Buyer Outreach","TikTok Studio","Website","Reporting","Headhunt"];
+const TIMELINE_EN = [["☀","Morning","Iris trades XAUUSD demo"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai makes TikTok affiliate videos"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Joy posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
 function agentRole(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].role : a.role; }
 function agentBoard(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].board : (a.board || [a.role]); }
 function roomName(r){ return LANG === "en" && ROOM_EN[r.id] ? ROOM_EN[r.id] : r.name; }
@@ -793,6 +793,49 @@ function joyFacebookTV(){
   ctx.restore();
 }
 
+
+/* Màn hình Iris: chart XAUUSD trendline */
+function irisTradingTV(){
+  box(1.2,.55,3.6,.14,1.7,"#0b1220","#16233a");
+  if (Math.cos(view.az) < .1) return;
+  const p=proj(1.38,.72,1.60), q=proj(4.62,.72,1.60), q2=proj(4.62,.72,.38), p2=proj(1.38,.72,.38);
+  const pt=(u,v)=>{const tx=p[0]+(q[0]-p[0])*u,ty=p[1]+(q[1]-p[1])*u,bx=p2[0]+(q2[0]-p2[0])*u,by=p2[1]+(q2[1]-p2[1])*u;return[tx+(bx-tx)*v,ty+(by-ty)*v];};
+  const quad=(u0,v0,u1,v1,f)=>poly([pt(u0,v0),pt(u1,v0),pt(u1,v1),pt(u0,v1)],f);
+  const txt=(t,u,v,sz,c,b,al)=>{const a=pt(u,v);ctx.save();ctx.translate(a[0],a[1]);ctx.font=(b?"700 ":"")+sz+"px system-ui";ctx.fillStyle=c;ctx.textAlign=al||"left";ctx.textBaseline="middle";ctx.fillText(t,0,0);ctx.restore();};
+  const Wd=Math.hypot(q[0]-p[0],q[1]-p[1]), fs=Math.max(7,Math.min(13,Wd*.052));
+  poly([p,q,q2,p2],"#0b1220");
+  txt("XAUUSD · DEMO",.05,.10,fs,"#f5c542",true);
+  txt("TRENDLINE",.95,.10,fs*.8,"#22d3ee",true,"right");
+  // candles
+  for(let i=0;i<14;i++){const u=.06+i*.065, base=.62-Math.sin(i*.7+simT*.8)*.12-i*.012, h=.10+((i*37)%5)*.02;
+    quad(u,base-h/2,u+.035,base+h/2,i%3?"#22c55e":"#ef4444");}
+  // trendline
+  ctx.save();ctx.strokeStyle="#f5c542";ctx.lineWidth=2;ctx.beginPath();
+  let a=pt(.05,.78),b=pt(.95,.30);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+  ctx.strokeStyle="#22d3ee";ctx.setLineDash([4,3]);ctx.beginPath();
+  a=pt(.05,.88);b=pt(.95,.42);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+  txt("BUY demo · TP/SL ghi sổ",.05,.93,fs*.75,"#e2e8f0",false);
+}
+/* Màn hình Kai: TikTok affiliate */
+function kaiTikTokTV(){
+  box(14.4,.55,3.6,.14,1.7,"#111111","#222222");
+  if (Math.cos(view.az) < .1) return;
+  const p=proj(14.58,.72,1.60), q=proj(17.82,.72,1.60), q2=proj(17.82,.72,.38), p2=proj(14.58,.72,.38);
+  const pt=(u,v)=>{const tx=p[0]+(q[0]-p[0])*u,ty=p[1]+(q[1]-p[1])*u,bx=p2[0]+(q2[0]-p2[0])*u,by=p2[1]+(q2[1]-p2[1])*u;return[tx+(bx-tx)*v,ty+(by-ty)*v];};
+  const quad=(u0,v0,u1,v1,f)=>poly([pt(u0,v0),pt(u1,v0),pt(u1,v1),pt(u0,v1)],f);
+  const txt=(t,u,v,sz,c,b,al)=>{const a=pt(u,v);ctx.save();ctx.translate(a[0],a[1]);ctx.font=(b?"700 ":"")+sz+"px system-ui";ctx.fillStyle=c;ctx.textAlign=al||"left";ctx.textBaseline="middle";ctx.fillText(t,0,0);ctx.restore();};
+  const Wd=Math.hypot(q[0]-p[0],q[1]-p[1]), fs=Math.max(7,Math.min(13,Wd*.052));
+  poly([p,q,q2,p2],"#000000");
+  txt("♪ TikTok",.05,.10,fs*1.1,"#ffffff",true);
+  txt("@topmen.vn",.95,.10,fs*.8,"#fe2c55",true,"right");
+  quad(.38,.20,.62,.82,"#1f2937");
+  txt("▶",.50,.48,fs*1.6,"#ffffff",true,"center");
+  txt("VIDEO AI",.50,.90,fs*.75,"#25f4ee",true,"center");
+  txt("♥",.90,.55,fs*1.2,"#fe2c55",true,"center");
+  txt("💬",.90,.72,fs,"#ffffff",true,"center");
+  txt("7 video/ngày",.05,.93,fs*.75,"#e2e8f0",false);
+}
+
 /* Danh sách vật thể vẽ theo độ sâu */
 const FURNITURE = [];
 function addFurn(x, y, fn){ FURNITURE.push({x, y, fn}); }
@@ -820,6 +863,8 @@ function buildFurniture(){
   [[1.2,11.0],[4.9,11.0]].forEach(c=>
     addFurn(c[0],c[1], ()=> box(c[0],c[1],.62,.55,.45,"#3b5bdb","#5c7cfa")));
   addFurn(3.2, 9.9, joyFacebookTV);
+  addFurn(3.0, 1.0, irisTradingTV);
+  addFurn(16.2, 1.0, kaiTikTokTV);
   /* Khu giải trí: bàn bóng bàn + sofa + máy game */
   addFurn(8.4, 12.6, ()=>{ box(6.9,11.6,2.9,1.6,.72,"#1d7a4f","#25a366");
     const a=proj(8.35,11.6,.74),b=proj(8.35,13.2,.74);
@@ -855,7 +900,7 @@ const NPCS = [
 function roomCenter(id){ const r=ROOMS.find(r=>r.id===id); return [r.x+r.w/2, r.y+r.h/2]; }
 function updateWalker(w, dt){
   /* Agent ngồi tại desk làm việc (gõ phím), chỉ nhích rất ngắn quanh bàn,
-     không đi hành lang / sang phòng khác. Philip ở bàn Lead, Kai ở 3D Studio. */
+     không đi hành lang / sang phòng khác. Philip ở bàn Lead, Kai ở TikTok Studio. */
   w.state = "sit";
   w.path = [];
   w.phase += dt*7;
@@ -1615,7 +1660,7 @@ const REPORT = {
      "7 buyer chuỗi >100 store đã duyệt: 6 email chờ Long bấm Send Outlook; At Home chờ dán form; 0 đã gửi",
      "6 approved buyer emails awaiting Long to press Send in Outlook; At Home form pending",
      "0 email đã gửi","0","0 đơn",0,0],
-    ["Kai","3D / container","3D / container",
+    ["Kai","TikTok affiliate","TikTok affiliate",
      "1 demo container 3D v3 đã lên gallery gig container (mục tiêu 2 sản phẩm/ngày)",
      "1 product: 3D container demo v3 live in gig gallery (target 2 products/day)",
      "1 demo gallery","—","0 đơn",0,0],
