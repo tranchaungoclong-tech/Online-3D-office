@@ -370,7 +370,7 @@
         </div>
       </div>
     </div>
-    <p class="foot" id="boardFoot">Hoàn thành hôm nay: 15 việc thật (4 gig live + 4 comment Iris + 2 bài Hana đã đăng chờ admin + 3 group Thái đã join + demo Kai + template Quinn). % = hoàn thành / (hoàn thành + chờ duyệt). Thẻ “Cần duyệt” còn 3 việc — Long duyệt mới gửi, không tự gửi.</p>
+    <p class="foot" id="boardFoot">Hoàn thành hôm nay: 15 việc thật (4 gig live + 4 comment Iris + 2 bài Joy đã đăng chờ admin + 3 group Thái đã join + demo Kai + template Quinn). % = hoàn thành / (hoàn thành + chờ duyệt). Thẻ “Cần duyệt” còn 3 việc — Long duyệt mới gửi, không tự gửi.</p>
   </section>
 
   <!-- BÁO CÁO THEO KỲ TỪNG CÁN BỘ + DAILY TASK -->
@@ -399,7 +399,7 @@
 
 <div class="appr-toast" id="apprToast" role="status"></div>
 
-<footer data-i18n="footer">Đội agent của Long · Philip Lead canh Fiverr 24/7 · Hana headhunt Concentrix · Philip Lead báo cáo cả đội 21:17 mỗi ngày</footer>
+<footer data-i18n="footer">Đội agent của Long · Philip Lead canh Fiverr 24/7 · Joy headhunt Concentrix · Philip Lead báo cáo cả đội 21:17 mỗi ngày</footer>
 
 <script>
 "use strict";
@@ -418,7 +418,7 @@ const I18N = {
     hint:"<b>Kéo ngang</b> để xoay 3D · kéo dọc nghiêng góc · lăn chuột zoom",
     boardTitle:"Bảng việc cả đội <span>· 1 trang duy nhất</span>",sumRun:"● 7 agent đang chạy",empHead:"Nhân viên đang chạy · 7/7",
     taskHead:"Việc nổi bật hôm nay",barHead:"Hiệu suất theo phòng",
-    footer:"Đội agent của Long · Philip Lead canh Fiverr 24/7 · Hana headhunt Concentrix · Philip Lead báo cáo cả đội 21:17 mỗi ngày",
+    footer:"Đội agent của Long · Philip Lead canh Fiverr 24/7 · Joy headhunt Concentrix · Philip Lead báo cáo cả đội 21:17 mỗi ngày",
     allView:"⛶ Toàn cảnh",goldBoard:"♛ Bảng vàng",allToast:"Toàn cảnh văn phòng — 7 agent đang chạy",
     goldToast:"♛ Bảng vàng: Philip Lead canh Fiverr 24/7 — 4 gig đang live",pause:"Tạm dừng",resume:"Chạy tiếp",
     teamRunning:"Đội agent đang chạy",pausedVisual:"Đã tạm dừng hình ảnh",resetToast:"Về toàn cảnh, góc nhìn mặc định",
@@ -433,7 +433,7 @@ const I18N = {
     hint:"<b>Drag sideways</b> to rotate in 3D · drag vertically to tilt · scroll to zoom",
     boardTitle:"Team task board <span>· one page only</span>",sumRun:"● 7 agents running",empHead:"Agents running · 7/7",
     taskHead:"Today's highlights",barHead:"Performance by room",
-    footer:"Long's agent team · Philip Lead watches Fiverr 24/7 · Hana runs Concentrix headhunting · Philip Lead reports daily at 21:17",
+    footer:"Long's agent team · Philip Lead watches Fiverr 24/7 · Joy runs Concentrix headhunting · Philip Lead reports daily at 21:17",
     allView:"⛶ Overview",goldBoard:"♛ Gold board",allToast:"Office overview — 7 agents running",
     goldToast:"♛ Gold board: Philip Lead watches Fiverr 24/7 — 4 gigs live",pause:"Pause",resume:"Resume",
     teamRunning:"The agent team is running",pausedVisual:"Animation paused",resetToast:"Back to the default overview",
@@ -442,7 +442,7 @@ const I18N = {
 };
 function t(key){ return (I18N[LANG] && I18N[LANG][key]) || I18N.vi[key] || key; }
 function L(vi,en){ return LANG === "en" ? en : vi; }
-const DONE_TODAY_COUNT = 15; /* 4 gig + 4 comment Iris + 2 bài Hana + 3 group join + demo Kai + template Quinn */
+const DONE_TODAY_COUNT = 15; /* 4 gig + 4 comment Iris + 2 bài Joy + 3 group join + demo Kai + template Quinn */
 /* ================= BẢNG DUYỆT (cập nhật tại đây khi có nháp thật) =================
    Mỗi mục: id (duy nhất, vd "iris-20261222-1"), agent, title,
    status: "pending" (chờ Long duyệt, tính vào thẻ Cần duyệt) | "approved" (đã duyệt, chờ thực hiện) | "running" (đang làm),
@@ -487,7 +487,7 @@ const AGENTS = [
    role:"Số liệu + cải tiến gig, hỗ trợ Philip",
    room:"rex", desk:[25.0,12.9], scale:1,
    board:["Kiểm tra số liệu 4 gig","Đề xuất cải tiến gig/upsell","Gửi số liệu cho Philip Lead"]},
-  {id:"hana",  name:"Hana",  color:"#f43f5e", skin:"#f6cfa8", hair:"#1f2937",
+  {id:"hana",  name:"Joy",  color:"#f43f5e", skin:"#f6cfa8", hair:"#1f2937",
    role:"Headhunt CSKH Concentrix: Trung · Nhật · Anh",
    room:"meet", desk:[3.1,14.6], scale:1,
    board:["Đăng JD tiếng Trung vào group HSK","Săn ứng viên N2/B2","Báo cáo comment/CV cuối ngày","Chờ Long duyệt draft"]},
@@ -497,7 +497,7 @@ const ROOMS = [
   {id:"piper", name:"Outreach Buyer",     icon:"✉", color:"#f472b6", x:6.8,  y:0,   w:6.4, h:6.8, floor:"#ecdcbe", rug:"#fbd3e6"},
   {id:"kai",   name:"Studio 3D",          icon:"⬡", color:"#a78bfa", x:13.2, y:0,   w:6.6, h:6.8, floor:"#e3d6c2", rug:"#ddd0fb"},
   {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:8.2, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
-  {id:"meet",  name:"Headhunt · Hana",    icon:"⌖", color:"#f43f5e", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#fecdd3"},
+  {id:"meet",  name:"Headhunt · Joy",    icon:"⌖", color:"#f43f5e", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#fecdd3"},
   {id:"play",  name:"Khu giải trí",       icon:"♪", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
   {id:"lead",  name:"Ban điều hành · Fiverr", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
   {id:"quinn", name:"Website & Template", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
@@ -520,7 +520,7 @@ const TASKS = [
   {st:"run",  text:"Philip Lead tổng hợp báo cáo cả đội 21:17", tag:"Ban điều hành"},
   {st:"done", text:"4 gig Fiverr đã live: sourcing · container · web · nội thất/pet", tag:"Fiverr"},
   {st:"run",  text:"Iris đang lùng lead Facebook, soạn nháp chào chờ Long duyệt", tag:"Săn khách FB"},
-  {st:"run",  text:"Hana headhunt Concentrix — JD Trung/Nhật/Anh, chờ Long duyệt draft", tag:"Headhunt"},
+  {st:"run",  text:"Joy headhunt Concentrix — JD Trung/Nhật/Anh, chờ Long duyệt draft", tag:"Headhunt"},
 ];
 const BARS = [
   {name:"Ban điều hành", pct:96, color:"#22d3ee"},
@@ -536,7 +536,7 @@ const TIMELINE = [
   ["✉","Cuối sáng","Piper tìm công ty nhập khẩu"],
   ["⬡","Đầu chiều","Kai làm sản phẩm 3D / container"],
   ["▣","Chiều","Quinn tìm khách website"],
-  ["⌖","Trong ngày","Hana đăng JD, săn ứng viên Concentrix"],
+  ["⌖","Trong ngày","Joy đăng JD, săn ứng viên Concentrix"],
   ["⚡","Mỗi 3 giờ","Philip canh Fiverr 24/7"],
   ["▤","21:17","Philip Lead báo cáo cả đội"],
 ];
@@ -551,7 +551,7 @@ const AGENT_EN = {
   rex:{role:"Data + gig improvements, supporting Philip",board:["Checking data for 4 gigs","Proposing gig/upsell improvements","Sending data to Philip Lead"]},
   hana:{role:"Concentrix CS headhunting: Chinese · Japanese · English",board:["Posting Chinese JD in HSK groups","Hunting N2/B2 candidates","Reporting comments/CVs daily","Awaiting Long's draft approval"]}
 };
-const ROOM_EN = {iris:"Facebook Client Hunt",piper:"Buyer Outreach",kai:"3D Studio",pantry:"Pantry",meet:"Headhunt · Hana",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
+const ROOM_EN = {iris:"Facebook Client Hunt",piper:"Buyer Outreach",kai:"3D Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
 const TV_LINES_EN = ["Watching Fiverr briefs · inbox · orders","4 gigs live — ready for the first order","Replying to real clients within package pricing","Blocking HTML-file scams","Reporting to Long at 21:17"];
 const TASKS_EN = [
   ["Philip watches Fiverr every 3 hours — briefs, inbox, orders","Executive"],
@@ -562,10 +562,10 @@ const TASKS_EN = [
   ["Philip Lead compiles the team report at 21:17","Executive"],
   ["4 Fiverr gigs live: sourcing · container · web · furniture/pet","Fiverr"],
   ["Iris hunts Facebook leads and drafts outreach for Long's approval","FB Client Hunt"],
-  ["Hana runs Concentrix headhunting — Chinese/Japanese/English JDs","Headhunt"]
+  ["Joy runs Concentrix headhunting — Chinese/Japanese/English JDs","Headhunt"]
 ];
 const BARS_EN = ["Executive","FB Client Hunt","Buyer Outreach","3D Studio","Website","Reporting","Headhunt"];
-const TIMELINE_EN = [["☀","Morning","Iris hunts Facebook for buyers"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai builds 3D / container products"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Hana posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
+const TIMELINE_EN = [["☀","Morning","Iris hunts Facebook for buyers"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai builds 3D / container products"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Joy posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
 function agentRole(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].role : a.role; }
 function agentBoard(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].board : (a.board || [a.role]); }
 function roomName(r){ return LANG === "en" && ROOM_EN[r.id] ? ROOM_EN[r.id] : r.name; }
@@ -738,6 +738,61 @@ function lampGlow(x, y, z, color, rad){
   ctx.save(); ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(p[0],p[1],rad*u,0,Math.PI*2); ctx.fill(); ctx.restore();
 }
+
+/* Tivi phòng Joy: mô phỏng đang đăng bài Facebook (logo f vẽ tay, không tải ngoài) */
+function joyFacebookTV(){
+  box(1.4,9.55,3.4,.14,1.7,"#1e3a5f","#2b4c7e");
+  if (Math.cos(view.az) < .1) return;
+  const p=proj(1.58,9.72,1.60), q=proj(4.62,9.72,1.60),
+        q2=proj(4.62,9.72,.38), p2=proj(1.58,9.72,.38);
+  const Wd=Math.hypot(q[0]-p[0],q[1]-p[1]);
+  const fs=Math.max(7,Math.min(13,Wd*.052));
+  const ang=Math.atan2(q[1]-p[1],q[0]-p[0]);
+  const pt=(u,v)=>{const tx=p[0]+(q[0]-p[0])*u, ty=p[1]+(q[1]-p[1])*u,
+                         bx=p2[0]+(q2[0]-p2[0])*u, by=p2[1]+(q2[1]-p2[1])*u;
+                    return [tx+(bx-tx)*v, ty+(by-ty)*v];};
+  const quad=(u0,v0,u1,v1,fill)=>poly([pt(u0,v0),pt(u1,v0),pt(u1,v1),pt(u0,v1)],fill);
+  const txt=(t,u,v,size,color,bold,align)=>{
+    const a=pt(u,v); ctx.save(); ctx.translate(a[0],a[1]); ctx.rotate(ang);
+    ctx.font=(bold?"700 ":"")+size+"px system-ui,sans-serif";
+    ctx.fillStyle=color; ctx.textAlign=align||"left"; ctx.textBaseline="middle";
+    ctx.fillText(t,0,0); ctx.restore(); };
+  const circ=(u,v,r,fill)=>{const a=pt(u,v);ctx.save();ctx.beginPath();
+    ctx.fillStyle=fill;ctx.arc(a[0],a[1],r,0,Math.PI*2);ctx.fill();ctx.restore();};
+  ctx.save();
+  poly([p,q,q2,p2],"#f0f2f5");
+  /* header Facebook */
+  quad(0,0,1,.17,"#1877f2");
+  circ(.085,.085,fs*.78,"#ffffff");
+  txt("f",.085,.095,fs*1.25,"#1877f2",true,"center");
+  txt("facebook",.16,.088,fs*1.05,"#ffffff",true);
+  txt("···",.94,.085,fs*1.1,"#ffffff",true,"center");
+  /* thẻ soạn bài */
+  quad(.045,.225,.955,.82,"#ffffff");
+  circ(.13,.335,fs*.95,"#f43f5e");
+  txt("J",.13,.34,fs*1.05,"#ffffff",true,"center");
+  txt("Joy · Headhunt",.225,.305,fs*.92,"#050505",true);
+  txt("Đang đăng vào group việc làm",.225,.385,fs*.72,"#65676b",false);
+  txt("[Xin Phép Admin] Tuyển CSKH tiếng Thái",.075,.50,fs*.86,"#050505",true);
+  txt("Concentrix · Q12 · 11–12,5tr · phỏng vấn dễ",.075,.585,fs*.78,"#050505",false);
+  const dots=".".repeat(1+Math.floor(simT*2)%3);
+  txt("Đang soạn nội dung JD"+dots,.075,.67,fs*.78,"#65676b",false);
+  /* thanh tiến trình đăng */
+  quad(.075,.735,.925,.765,"#e4e6eb");
+  quad(.075,.735,.075+.85*((simT%3)/3),.765,"#1877f2");
+  /* hàng nút */
+  quad(.045,.855,.52,.965,"#e4e6eb");
+  txt("Ảnh / Video",.28,.91,fs*.8,"#050505",true,"center");
+  const pulse=.82+.18*Math.abs(Math.sin(simT*2.4));
+  ctx.save(); ctx.globalAlpha=pulse;
+  quad(.55,.855,.955,.965,"#1877f2"); ctx.restore();
+  txt("Đăng",.75,.91,fs*.9,"#ffffff",true,"center");
+  /* trạng thái */
+  circ(.90,.27,fs*.30,Math.sin(simT*4)>0?"#31a24c":"#8fd0a2");
+  txt("Đang đăng bài"+dots,.865,.27,fs*.68,"#31a24c",true,"right");
+  ctx.restore();
+}
+
 /* Danh sách vật thể vẽ theo độ sâu */
 const FURNITURE = [];
 function addFurn(x, y, fn){ FURNITURE.push({x, y, fn}); }
@@ -760,13 +815,11 @@ function buildFurniture(){
   addFurn(25.5, 5, ()=> roundTable(25.2,4.9,.85,"#8a6844","#e6c491"));
   addFurn(20.6, 5.8, ()=> sofa(20.4,5.5,2.6,"#2dd4bf"));
   addFurn(27.2, 6, ()=> plant(27.2,6.0,1.15));
-  /* Headhunt · Hana: bàn phỏng vấn nhỏ phía trên, bàn làm việc của Hana phía dưới */
+  /* Headhunt · Joy: bàn phỏng vấn nhỏ phía trên, bàn làm việc của Joy phía dưới */
   addFurn(3.4, 12.3, ()=> roundTable(3.1,11.9,1.3,"#7a5c3e","#d9b57f"));
   [[1.2,11.0],[4.9,11.0]].forEach(c=>
     addFurn(c[0],c[1], ()=> box(c[0],c[1],.62,.55,.45,"#3b5bdb","#5c7cfa")));
-  addFurn(3.2, 9.9, ()=>{ box(1.4,9.55,3.4,.14,1.7,"#1e3a5f","#2b4c7e");
-    const p=proj(1.6,9.72,1.62),q=proj(4.6,9.72,1.62),q2=proj(4.6,9.72,.35),p2=proj(1.6,9.72,.35);
-    poly([p,q,q2,p2],"#0b2740"); });
+  addFurn(3.2, 9.9, joyFacebookTV);
   /* Khu giải trí: bàn bóng bàn + sofa + máy game */
   addFurn(8.4, 12.6, ()=>{ box(6.9,11.6,2.9,1.6,.72,"#1d7a4f","#25a366");
     const a=proj(8.35,11.6,.74),b=proj(8.35,13.2,.74);
@@ -1354,7 +1407,7 @@ function getPanels(){
          p:L("Đã xác nhận bài gốc và comment kèm Zalo; đang chờ phản hồi.",
              "Verified the original post and commented with the Zalo line; awaiting a reply.")},
       ]},
-      {h:L("Hana — 2 bài đã đăng + 3 group đã join","Hana — 2 posts submitted + 3 groups joined"), items:[
+      {h:L("Joy — 2 bài đã đăng + 3 group đã join","Joy — 2 posts submitted + 3 groups joined"), items:[
         {ic:"⌖", t:L("JD tiếng Thái → Việc làm Chăm sóc khách hàng (Thuần CSKH)","Thai JD → Customer Service Jobs group"), st:["done",L("Đã đăng","Submitted")],
          p:L("Bài đang chờ admin group duyệt, chưa published nên chưa có comment/CV.",
              "The post is awaiting group-admin approval, so no comments/CVs yet.")},
@@ -1411,8 +1464,8 @@ function updateWaitCount(){
   const donutPct = document.getElementById("donutPct"); if (donutPct) donutPct.textContent = pct + "%";
   const foot = document.getElementById("boardFoot");
   if (foot) foot.textContent = L(
-    "Hoàn thành hôm nay: " + DONE_TODAY_COUNT + " việc thật (4 gig live + 4 comment Iris + 2 bài Hana đã đăng chờ admin + 3 group Thái đã join + demo Kai + template Quinn). % = hoàn thành / (hoàn thành + chờ duyệt). Thẻ “Cần duyệt” còn " + n + " việc — Long duyệt mới gửi, không tự gửi.",
-    "Completed today: " + DONE_TODAY_COUNT + " real items (4 gigs live + 4 Iris comments + 2 Hana posts awaiting admin approval + 3 Thai groups joined + Kai's demo + Quinn's template). % = completed / (completed + awaiting approval). " + n + " items still need Long's approval before anything is sent.");
+    "Hoàn thành hôm nay: " + DONE_TODAY_COUNT + " việc thật (4 gig live + 4 comment Iris + 2 bài Joy đã đăng chờ admin + 3 group Thái đã join + demo Kai + template Quinn). % = hoàn thành / (hoàn thành + chờ duyệt). Thẻ “Cần duyệt” còn " + n + " việc — Long duyệt mới gửi, không tự gửi.",
+    "Completed today: " + DONE_TODAY_COUNT + " real items (4 gigs live + 4 Iris comments + 2 Joy posts awaiting admin approval + 3 Thai groups joined + Kai's demo + Quinn's template). % = completed / (completed + awaiting approval). " + n + " items still need Long's approval before anything is sent.");
   const C = 314.2;
   const arc = document.getElementById("donutArc"), arc2 = document.getElementById("donutArc2");
   if (arc && arc2){
@@ -1608,7 +1661,7 @@ const REPORT = {
      "Số liệu KPI cho Philip; đề xuất 22/12: thêm FAQ+tags gig sourcing candle/ceramic, chờ Long duyệt",
      "KPI data for Philip; 22 Dec proposal: FAQ+tags for candle/ceramic sourcing gig, awaiting Long approval",
      "—","—","0 đơn",0,0],
-    ["Hana","Headhunt Concentrix ⭐","Concentrix headhunting ⭐",
+    ["Joy","Headhunt Concentrix ⭐","Concentrix headhunting ⭐",
      "Join 10/20 group hôm nay; đăng 2/4 bài JD: Thái published (1 react, 0 comment), Trung chờ admin duyệt; 0 CV",
      "Joined 10/20 groups today; posted 2/4 JD posts: Thai published (1 react, 0 comments), Chinese awaiting admin; 0 CVs",
      "2 bài JD đã đăng","0 comment","0 CV",0,0]
@@ -1626,7 +1679,7 @@ const REPORT = {
     ["Quinn",[["done","Template catalog + comment Ceramic Club","Catalog template + Ceramic Club comment"],
               ["wait","7 lead website chờ gửi — cần Long bấm duyệt thẻ","7 website leads waiting — needs Long to approve the card"]]],
     ["Rex",[["done","Đề xuất 22/12: FAQ+tags gig sourcing candle/ceramic (0 impressions) — chờ Long duyệt","22 Dec proposal: FAQ+tags for candle/ceramic sourcing gig (0 impressions) — awaiting Long approval"]]],
-    ["Hana",[["done","Bài JD Thái đã published","Thai JD post published"],
+    ["Joy",[["done","Bài JD Thái đã published","Thai JD post published"],
              ["done","Join 10/20 group; đăng 2/4 bài JD, 0 comment, 0 CV","Joined 10/20 groups; posted 2/4 JD posts, 0 comments, 0 CVs"],
              ["wait","Bài JD Trung chờ admin duyệt; mai đăng 4 bài theo lịch","Chinese JD awaiting admin; 4 posts scheduled tomorrow"]]]
   ]
