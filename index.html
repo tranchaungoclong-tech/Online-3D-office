@@ -1637,9 +1637,9 @@ document.addEventListener("keydown", e=>{ if (e.key === "Escape") closePanel(); 
    thì điền rows cho kỳ đó và bỏ cờ empty. Doanh thu chỉ tính tiền đã nhận thật.
    KPI: mỗi cán bộ >= 1.000.000 VNĐ/tháng tiền đã nhận; tháng đầu 22/12/2026-22/01/2027. */
 const REPORT = {
-  updated: "22/12/2026",
+  updated: "23/12/2026",
   periods: [
-    {id:"daily",   vi:"Daily",     en:"Daily",      endVi:"22/12/2026", endEn:"22 Dec 2026", empty:false},
+    {id:"daily",   vi:"Daily",     en:"Daily",      endVi:"23/12/2026", endEn:"23 Dec 2026", empty:false},
     {id:"weekly",  vi:"Weekly",    en:"Weekly",     endVi:"28/12/2026", endEn:"28 Dec 2026", empty:true},
     {id:"monthly", vi:"Monthly",   en:"Monthly",    endVi:"22/01/2027 (kỳ KPI đầu)", endEn:"22 Jan 2027 (first KPI month)", empty:true},
     {id:"quarter", vi:"Quý",       en:"Quarterly",  endVi:"Q1/2027 (31/03/2027)", endEn:"Q1 2027 (31 Mar 2027)", empty:true},
@@ -1673,9 +1673,9 @@ const REPORT = {
      "KPI data for Philip; 22 Dec proposal: FAQ+tags for candle/ceramic sourcing gig, awaiting Long approval",
      "—","—","0 đơn",0,0],
     ["Joy","Headhunt Concentrix ⭐","Concentrix headhunting ⭐",
-     "Join 10/20 group hôm nay; đăng 2/4 bài JD: Thái published (1 react, 0 comment), Trung chờ admin duyệt; 0 CV",
-     "Joined 10/20 groups today; posted 2/4 JD posts: Thai published (1 react, 0 comments), Chinese awaiting admin; 0 CVs",
-     "2 bài JD đã đăng","0 comment","0 CV",0,0]
+     "Đăng 9/10 bài, join 40/50 group, 0 CV: Trung→Việc Làm Tiếng Trung 189k published; Anh Flight→Nhà hàng khách sạn HCM bị gỡ; Thái→Tự Học Tiếng Thái published; Anh Express→CSKH TP.HCM có thể bị gỡ; Nhật N2→VIỆC LÀM TIẾNG NHẬT HCM + 175k published; Anh Travel→English Jobs pending; Thái→Thai speaking jobs published; Thái→HỌC TIẾNG THÁI THAI SPEAKER pending",
+     "Posted 9/10, joined 40/50 groups, 0 CVs: Chinese, English Flight/Express/Travel, Thai x3, Japanese N2 x2",
+     "9 bài JD đã đăng","0 CV","0 CV",0,0]
   ],
   /* daily task: [tên, [[trạng thái done|run|wait, việc VI, việc EN], ...]] */
   daily: [
@@ -1690,9 +1690,9 @@ const REPORT = {
     ["Quinn",[["done","Template catalog + comment Ceramic Club","Catalog template + Ceramic Club comment"],
               ["wait","7 lead website chờ gửi — cần Long bấm duyệt thẻ","7 website leads waiting — needs Long to approve the card"]]],
     ["Rex",[["done","Đề xuất 22/12: FAQ+tags gig sourcing candle/ceramic (0 impressions) — chờ Long duyệt","22 Dec proposal: FAQ+tags for candle/ceramic sourcing gig (0 impressions) — awaiting Long approval"]]],
-    ["Joy",[["done","Bài JD Thái đã published","Thai JD post published"],
-             ["done","Join 10/20 group; đăng 2/4 bài JD, 0 comment, 0 CV","Joined 10/20 groups; posted 2/4 JD posts, 0 comments, 0 CVs"],
-             ["wait","Bài JD Trung chờ admin duyệt; mai đăng 4 bài theo lịch","Chinese JD awaiting admin; 4 posts scheduled tomorrow"]]]
+    ["Joy",[["done","Trung→Việc Làm Tiếng Trung 189k published; Thái→Tự Học Tiếng Thái published; Nhật N2 x2 published; Thái Thai speaking jobs published","Chinese, Thai, Japanese N2 x2 posts published"],
+             ["done","Đăng 9/10 bài, join 40/50 group, 0 CV","Posted 9/10, joined 40/50 groups, 0 CVs"],
+             ["wait","Travel + Thái 18h pending; Flight/Express có thể bị gỡ; bài chờ duyệt đăng bài mới group khác đủ 10/ngày","Travel + Thai pending; Flight/Express possibly removed"]]]
   ]
 };
 let reportPeriod = "daily";
