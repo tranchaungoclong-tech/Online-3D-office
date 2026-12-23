@@ -851,51 +851,17 @@ const NPCS = [
   {name:"", color:"#b0657a", skin:"#f6cfa8", hair:"#5b3418", x:21.5,y:4.2, scale:.92},
   {name:"", color:"#5a8a72", skin:"#e8b184", hair:"#2f2f38", x:3.1,y:12.0, scale:.92},
 ];
-NPCS.forEach(n=>{ const w=makeWalker(n,false); w.state="walk"; w.path=[[n.x,n.y]]; walkers.push(w); });
-
+/* Không tạo NPC đi lại: chỉ 7 agent, mỗi agent ở đúng bàn phòng mình. */
 function roomCenter(id){ const r=ROOMS.find(r=>r.id===id); return [r.x+r.w/2, r.y+r.h/2]; }
-function planTrip(w){
-  const a = w.a;
-  const spots = w.isAgent
-    ? [roomCenter("meet"), roomCenter("pantry"), [4+Math.random()*20, 8.0], roomCenter("play"),
-       [a.desk[0]+2.6, a.desk[1]+2.2], roomCenter(a.room)]
-    : [[2+Math.random()*24, 7.7+Math.random()*.7], roomCenter("pantry"), roomCenter("meet"), [2+Math.random()*24, 8.1]];
-  const dest = spots[Math.floor(Math.random()*spots.length)];
-  /* đi qua hành lang cho tự nhiên */
-  w.path = [[w.x, 8.0], [dest[0], 8.0], [dest[0], dest[1]]];
-  w.state = "walk";
-}
 function updateWalker(w, dt){
-  w.timer -= dt;
-  if (w.state === "sit"){
-    w.phase += dt*7;
-    if (w.timer <= 0){ planTrip(w); }
-  } else if (w.state === "walk"){
-    const target = w.path[0];
-    if (!target){ w.state="pause"; w.timer=1.6+Math.random()*2.4; return; }
-    const dx = target[0]-w.x, dy = target[1]-w.y, dist = Math.hypot(dx,dy);
-    const step = w.speed*dt;
-    w.phase += dt*9;
-    if (dist <= step){ w.x=target[0]; w.y=target[1]; w.path.shift(); }
-    else { w.x += dx/dist*step; w.y += dy/dist*step; w.dir = (dx-dy) >= 0 ? 1 : -1; }
-  } else { /* pause */
-    w.phase += dt*2;
-    if (w.timer <= 0){
-      if (w.isAgent){
-        const home = w.a.desk;
-        w.path = [[w.x,8.0],[home[0],8.0],[home[0],home[1]]];
-        w.state = "return";
-      } else planTrip(w);
-    }
-  }
-  if (w.state === "return"){
-    const target = w.path[0];
-    if (!target){ w.state="sit"; w.timer=5+Math.random()*7; return; }
-    const dx = target[0]-w.x, dy = target[1]-w.y, dist = Math.hypot(dx,dy), step = w.speed*dt;
-    w.phase += dt*9;
-    if (dist <= step){ w.x=target[0]; w.y=target[1]; w.path.shift(); }
-    else { w.x += dx/dist*step; w.y += dy/dist*step; w.dir = (dx-dy) >= 0 ? 1 : -1; }
-  }
+  /* Agent ngồi tại desk làm việc (gõ phím), chỉ nhích rất ngắn quanh bàn,
+     không đi hành lang / sang phòng khác. Philip ở bàn Lead, Kai ở 3D Studio. */
+  w.state = "sit";
+  w.path = [];
+  w.phase += dt*7;
+  const seed = w._seed || 0;
+  w.x = w.a.desk[0] + Math.sin(simT*.45 + seed*1.7)*.045;
+  w.y = w.a.desk[1] + Math.cos(simT*.38 + seed*2.3)*.035;
 }
 function roundRectPath(x,y,w,h,r){
   ctx.beginPath();
