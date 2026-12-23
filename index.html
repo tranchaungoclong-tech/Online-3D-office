@@ -493,7 +493,7 @@ const AGENTS = [
    board:["Đăng JD tiếng Trung vào group HSK","Săn ứng viên N2/B2","Báo cáo comment/CV cuối ngày","Chờ Long duyệt draft"]},
 ];
 const ROOMS = [
-  {id:"iris",  name:"Săn khách Facebook", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
+  {id:"iris",  name:"Trading XAUUSD", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
   {id:"piper", name:"Outreach Buyer",     icon:"✉", color:"#f472b6", x:6.8,  y:0,   w:6.4, h:6.8, floor:"#ecdcbe", rug:"#fbd3e6"},
   {id:"kai",   name:"Studio 3D",          icon:"⬡", color:"#a78bfa", x:13.2, y:0,   w:6.6, h:6.8, floor:"#e3d6c2", rug:"#ddd0fb"},
   {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:8.2, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
@@ -513,13 +513,13 @@ const TV_LINES = [
 ];
 const TASKS = [
   {st:"run",  text:"Philip canh Fiverr mỗi 3 giờ — briefs, inbox, orders", tag:"Ban điều hành"},
-  {st:"run",  text:"Iris lùng bài Facebook công khai tìm buyer sourcing", tag:"Săn khách FB"},
+  {st:"run",  text:"Iris canh chart XAUUSD, vẽ trendline, đánh demo", tag:"Săn khách FB"},
   {st:"run",  text:"Piper đang tìm/thẩm định buyer + soạn email chờ Long duyệt", tag:"Outreach"},
   {st:"run",  text:"Kai làm demo xếp container 3D 20DC / 40DC / 40HC", tag:"Studio 3D"},
   {st:"run",  text:"Quinn tìm nhà máy, xưởng cần website catalog", tag:"Website"},
   {st:"run",  text:"Philip Lead tổng hợp báo cáo cả đội 21:17", tag:"Ban điều hành"},
   {st:"done", text:"4 gig Fiverr đã live: sourcing · container · web · nội thất/pet", tag:"Fiverr"},
-  {st:"run",  text:"Iris đang lùng lead Facebook, soạn nháp chào chờ Long duyệt", tag:"Săn khách FB"},
+  {st:"run",  text:"Iris theo dõi bot XAUUSD demo, ghi nhật ký, đúc kết bài học", tag:"Săn khách FB"},
   {st:"run",  text:"Joy headhunt Concentrix — JD Trung/Nhật/Anh, chờ Long duyệt draft", tag:"Headhunt"},
 ];
 const BARS = [
@@ -532,7 +532,7 @@ const BARS = [
   {name:"Headhunt",      pct:72, color:"#f43f5e"},
 ];
 const TIMELINE = [
-  ["☀","Sáng","Iris lùng Facebook tìm buyer"],
+  ["☀","Sáng","Iris trading XAUUSD demo"],
   ["✉","Cuối sáng","Piper tìm công ty nhập khẩu"],
   ["⬡","Đầu chiều","Kai làm sản phẩm 3D / container"],
   ["▣","Chiều","Quinn tìm khách website"],
@@ -544,28 +544,28 @@ const TIMELINE = [
 
 const AGENT_EN = {
   philip:{role:"Lead · watches Fiverr 24/7, reports on the team at 21:17",board:["Watching Fiverr briefs · inbox","Blocking HTML-file scams","4 gigs live, awaiting first order","Replying within package pricing","Compiling the 21:17 team report"]},
-  iris:{role:"Hunts sourcing clients on public Facebook posts",board:["Scanning public Facebook posts","Finding buyers who need Vietnam sourcing","Drafting outreach for approval"]},
+  iris:{role:"Builds XAUUSD trendline bot, paper trades demo",board:["Watching XAUUSD chart on laptop","Drawing trendlines, demo entries","Journaling results and lessons"]},
   piper:{role:"Finds importer companies, drafts emails for Long's approval",board:["Finding US/EU importer companies","Vetting buyer strength","Drafting emails for Long's approval"]},
   kai:{role:"Sellable 3D products / container-load demos",board:["3D container-load demo","20DC · 40DC · 40HC","Building 3D portfolio samples"]},
   quinn:{role:"Finds website / template clients among factories and workshops",board:["Finding workshops without a website","Drafting catalog/landing pitches","Building a sample template"]},
   rex:{role:"Data + gig improvements, supporting Philip",board:["Checking data for 4 gigs","Proposing gig/upsell improvements","Sending data to Philip Lead"]},
   hana:{role:"Concentrix CS headhunting: Chinese · Japanese · English",board:["Posting Chinese JD in HSK groups","Hunting N2/B2 candidates","Reporting comments/CVs daily","Awaiting Long's draft approval"]}
 };
-const ROOM_EN = {iris:"Facebook Client Hunt",piper:"Buyer Outreach",kai:"3D Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
+const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"3D Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
 const TV_LINES_EN = ["Watching Fiverr briefs · inbox · orders","4 gigs live — ready for the first order","Replying to real clients within package pricing","Blocking HTML-file scams","Reporting to Long at 21:17"];
 const TASKS_EN = [
   ["Philip watches Fiverr every 3 hours — briefs, inbox, orders","Executive"],
-  ["Iris scans public Facebook posts for sourcing buyers","FB Client Hunt"],
+  ["Iris watches XAUUSD trendlines and paper trades","XAUUSD Desk"],
   ["Piper finds/vets buyers and drafts emails for Long's approval","Outreach"],
   ["Kai built the 3D container-load demo for 20DC / 40DC / 40HC","3D Studio"],
   ["Quinn finds factories and workshops that need a catalog website","Website"],
   ["Philip Lead compiles the team report at 21:17","Executive"],
   ["4 Fiverr gigs live: sourcing · container · web · furniture/pet","Fiverr"],
-  ["Iris hunts Facebook leads and drafts outreach for Long's approval","FB Client Hunt"],
+  ["Iris runs the XAUUSD demo bot and journals lessons","XAUUSD Desk"],
   ["Joy runs Concentrix headhunting — Chinese/Japanese/English JDs","Headhunt"]
 ];
-const BARS_EN = ["Executive","FB Client Hunt","Buyer Outreach","3D Studio","Website","Reporting","Headhunt"];
-const TIMELINE_EN = [["☀","Morning","Iris hunts Facebook for buyers"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai builds 3D / container products"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Joy posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
+const BARS_EN = ["Executive","XAUUSD Desk","Buyer Outreach","3D Studio","Website","Reporting","Headhunt"];
+const TIMELINE_EN = [["☀","Morning","Iris trades XAUUSD demo"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai builds 3D / container products"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Joy posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
 function agentRole(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].role : a.role; }
 function agentBoard(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].board : (a.board || [a.role]); }
 function roomName(r){ return LANG === "en" && ROOM_EN[r.id] ? ROOM_EN[r.id] : r.name; }
@@ -1607,7 +1607,7 @@ const REPORT = {
      "Canh Fiverr lượt tối 21:18: briefs 0, inbox unread 0, orders 0; 4 gig 0 impressions/0 clicks; báo cáo cả đội",
      "Evening Fiverr check 21:18: briefs 0, inbox unread 0, orders 0; 4 gigs 0 impressions/0 clicks; team report",
      "0 brief / 0 khách thật","0","0 đơn",0,0],
-    ["Iris","Lùng khách sourcing Facebook","Facebook sourcing client hunt",
+    ["Iris","Bot XAUUSD trendline demo","XAUUSD trendline demo bot",
      "Trình 10 lead hôm nay; 4 comment đã gửi; 6 lead đã duyệt chờ gửi (thẻ duyệt bị từ chối)",
      "10 leads presented today; 4 comments posted; 6 approved leads waiting (approval card denied)",
      "4 comment đã gửi","0","0 đơn",0,0],
