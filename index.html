@@ -572,9 +572,9 @@ const AGENTS = [
    room:"kai", desk:[16.0,3.6], scale:1,
    board:["TikTok Affiliate @topmen.vn","Tự tạo hình · nội dung video","Kiểm duyệt chéo với Quinn","Philip duyệt cuối trước khi up"]},
   {id:"quinn", name:"Quinn", color:"#34d399", skin:"#f6cfa8", hair:"#7c2d12",
-   role:"Facebook Affiliate · page kiểu Linh Mít Vlog",
+   role:"Facebook Video · Facebook Affiliate",
    room:"quinn", desk:[19.8,12.9], scale:1,
-   board:["Facebook Affiliate · lượt xem kiếm tiền","Quản lý chính page kiểu Linh Mít","Tự tạo hình · nội dung video","Kiểm duyệt chéo với Kai","Philip duyệt cuối trước khi up"]},
+   board:["Facebook Video · lượt xem kiếm tiền","Facebook Affiliate · page kiểu Linh Mít","Tự tạo hình · nội dung video","Kiểm duyệt chéo với Kai","Philip duyệt cuối trước khi up"]},
   {id:"rex",   name:"Rex",   color:"#fb923c", skin:"#e8b184", hair:"#2f2f38",
    role:"Canh Fiverr + Upwork",
    room:"rex", desk:[25.0,12.9], scale:1,
@@ -592,7 +592,7 @@ const ROOMS = [
   {id:"meet",  name:"Headhunt · Joy",    icon:"⌖", color:"#f43f5e", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#fecdd3"},
   {id:"play",  name:"Khu giải trí",       icon:"♪", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
   {id:"lead",  name:"Philip Lead", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
-  {id:"quinn", name:"Facebook Affiliate", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
+  {id:"quinn", name:"Quinn · Facebook Video", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
   {id:"rex",   name:"Fiverr · Upwork",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:5.1, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
 ];
 const WORLD = {w:28, h:16};
@@ -608,7 +608,7 @@ const TASKS = [
   {st:"run",  text:"Iris canh chart XAUUSD, vẽ trendline, đánh demo", tag:"Săn khách FB"},
   {st:"run",  text:"Piper đang tìm/thẩm định buyer + soạn email chờ Long duyệt", tag:"Outreach"},
   {st:"run",  text:"Kai dựng video TikTok affiliate người thật dùng sản phẩm", tag:"TikTok"},
-  {st:"run",  text:"Quinn tìm nhà máy, xưởng cần website catalog", tag:"Website"},
+  {st:"run",  text:"Quinn dựng Facebook Video affiliate, chờ Philip duyệt cuối", tag:"Facebook Video"},
   {st:"run",  text:"Philip Lead tổng hợp báo cáo cả đội 21:17", tag:"Ban điều hành"},
   {st:"done", text:"4 gig Fiverr đã live: sourcing · container · web · nội thất/pet", tag:"Fiverr"},
   {st:"run",  text:"Iris theo dõi bot XAUUSD demo, ghi nhật ký, đúc kết bài học", tag:"Săn khách FB"},
@@ -627,7 +627,7 @@ const TIMELINE = [
   ["☀","Sáng","Iris trading XAUUSD demo"],
   ["✉","Cuối sáng","Piper tìm công ty nhập khẩu"],
   ["⬡","Đầu chiều","Kai dựng video TikTok affiliate"],
-  ["▣","Chiều","Quinn tìm khách website"],
+  ["▣","Chiều","Quinn dựng Facebook Video"],
   ["⌖","Trong ngày","Joy đăng JD, săn ứng viên Concentrix"],
   ["⚡","Mỗi 3 giờ","Philip canh Fiverr 24/7"],
   ["▤","21:17","Philip Lead báo cáo cả đội"],
@@ -639,25 +639,25 @@ const AGENT_EN = {
   iris:{role:"Builds XAUUSD trendline bot, paper trades demo",board:["Watching XAUUSD chart on laptop","Drawing trendlines, demo entries","Journaling results and lessons"]},
   piper:{role:"Finds importer companies, drafts emails for Long's approval",board:["Finding US/EU importer companies","Vetting buyer strength","Drafting emails for Long's approval"]},
   kai:{role:"Sellable 3D products / container-load demos",board:["3D container-load demo","20DC · 40DC · 40HC","Building 3D portfolio samples"]},
-  quinn:{role:"Finds website / template clients among factories and workshops",board:["Finding workshops without a website","Drafting catalog/landing pitches","Building a sample template"]},
+  quinn:{role:"Facebook Video · Facebook Affiliate",board:["Facebook Video · views for revenue","Facebook Affiliate · Linh Mit-style page","Creates images and video content","Cross-checks with Kai","Philip gives final approval before posting"]},
   rex:{role:"Data + gig improvements, supporting Philip",board:["Checking data for 4 gigs","Proposing gig/upsell improvements","Sending data to Philip Lead"]},
   hana:{role:"Concentrix CS headhunting: Chinese · Japanese · English",board:["Posting Chinese JD in HSK groups","Hunting N2/B2 candidates","Reporting comments/CVs daily","Awaiting Long's draft approval"]}
 };
-const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"TikTok Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
+const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"TikTok Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Play Area",lead:"Executive · Fiverr",quinn:"Quinn · Facebook Video",rex:"Reporting"};
 const TV_LINES_EN = ["Watching Fiverr briefs · inbox · orders","4 gigs live — ready for the first order","Replying to real clients within package pricing","Blocking HTML-file scams","Reporting to Long at 21:17"];
 const TASKS_EN = [
   ["Philip watches Fiverr every 3 hours — briefs, inbox, orders","Executive"],
   ["Iris watches XAUUSD trendlines and paper trades","XAUUSD Desk"],
   ["Piper finds/vets buyers and drafts emails for Long's approval","Outreach"],
   ["Kai built the 3D container-load demo for 20DC / 40DC / 40HC","TikTok Studio"],
-  ["Quinn finds factories and workshops that need a catalog website","Website"],
+  ["Quinn makes Facebook affiliate videos, Philip approves before posting","Facebook Video"],
   ["Philip Lead compiles the team report at 21:17","Executive"],
   ["4 Fiverr gigs live: sourcing · container · web · furniture/pet","Fiverr"],
   ["Iris runs the XAUUSD demo bot and journals lessons","XAUUSD Desk"],
   ["Joy runs Concentrix headhunting — Chinese/Japanese/English JDs","Headhunt"]
 ];
 const BARS_EN = ["Executive","XAUUSD Desk","Buyer Outreach","TikTok Studio","Website","Reporting","Headhunt"];
-const TIMELINE_EN = [["☀","Morning","Iris trades XAUUSD demo"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai makes TikTok affiliate videos"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Joy posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
+const TIMELINE_EN = [["☀","Morning","Iris trades XAUUSD demo"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai makes TikTok affiliate videos"],["▣","Afternoon","Quinn makes Facebook Videos"],["⌖","During the day","Joy posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
 function agentRole(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].role : a.role; }
 function agentBoard(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].board : (a.board || [a.role]); }
 function roomName(r){ return LANG === "en" && ROOM_EN[r.id] ? ROOM_EN[r.id] : r.name; }
@@ -886,6 +886,59 @@ function joyFacebookTV(){
 }
 
 
+
+/* Tivi phòng Quinn: Facebook Video affiliate (logo f vẽ tay, không tải ngoài) */
+function quinnFacebookVideoTV(){
+  box(18.4,9.55,3.4,.14,1.7,"#14532d","#1e6b4a");
+  if (Math.cos(view.az) < .1) return;
+  const p=proj(18.58,9.72,1.60), q=proj(21.62,9.72,1.60),
+        q2=proj(21.62,9.72,.38), p2=proj(18.58,9.72,.38);
+  const Wd=Math.hypot(q[0]-p[0],q[1]-p[1]);
+  const fs=Math.max(7,Math.min(13,Wd*.052));
+  const ang=Math.atan2(q[1]-p[1],q[0]-p[0]);
+  const pt=(u,v)=>{const tx=p[0]+(q[0]-p[0])*u, ty=p[1]+(q[1]-p[1])*u,
+                         bx=p2[0]+(q2[0]-p2[0])*u, by=p2[1]+(q2[1]-p2[1])*u;
+                    return [tx+(bx-tx)*v, ty+(by-ty)*v];};
+  const quad=(u0,v0,u1,v1,fill)=>poly([pt(u0,v0),pt(u1,v0),pt(u1,v1),pt(u0,v1)],fill);
+  const txt=(t,u,v,size,color,bold,align)=>{
+    const a=pt(u,v); ctx.save(); ctx.translate(a[0],a[1]); ctx.rotate(ang);
+    ctx.font=(bold?"700 ":"")+size+"px system-ui,sans-serif";
+    ctx.fillStyle=color; ctx.textAlign=align||"left"; ctx.textBaseline="middle";
+    ctx.fillText(t,0,0); ctx.restore(); };
+  const circ=(u,v,r,fill)=>{const a=pt(u,v);ctx.save();ctx.beginPath();
+    ctx.fillStyle=fill;ctx.arc(a[0],a[1],r,0,Math.PI*2);ctx.fill();ctx.restore();};
+  ctx.save();
+  poly([p,q,q2,p2],"#f0f2f5");
+  /* header Facebook */
+  quad(0,0,1,.17,"#1877f2");
+  circ(.085,.085,fs*.78,"#ffffff");
+  txt("f",.085,.095,fs*1.25,"#1877f2",true,"center");
+  txt("facebook Video",.16,.088,fs*1.0,"#ffffff",true);
+  txt("···",.94,.085,fs*1.1,"#ffffff",true,"center");
+  /* khung video dọc đang dựng */
+  quad(.045,.225,.60,.965,"#111827");
+  quad(.10,.30,.545,.78,"#1f4d3a");
+  circ(.322,.54,fs*1.15,"rgba(255,255,255,.92)");
+  txt("▶",.322,.545,fs*1.05,"#1877f2",true,"center");
+  quad(.10,.845,.545,.875,"#374151");
+  quad(.10,.845,.10+.445*((simT%4)/4),.875,"#34d399");
+  txt("VIDEO AI",.322,.925,fs*.72,"#a7f3d0",true,"center");
+  /* cột thông tin Quinn */
+  circ(.695,.315,fs*.95,"#34d399");
+  txt("Q",.695,.32,fs*1.05,"#ffffff",true,"center");
+  txt("Quinn",.785,.295,fs*.92,"#050505",true);
+  txt("Facebook Affiliate",.785,.365,fs*.68,"#65676b",false);
+  const dots=".".repeat(1+Math.floor(simT*2)%3);
+  txt("Đang dựng video"+dots,.645,.50,fs*.76,"#050505",true);
+  txt("Hook 3 giây · caption",.645,.585,fs*.70,"#65676b",false);
+  txt("Kai kiểm duyệt chéo",.645,.665,fs*.70,"#65676b",false);
+  txt("Philip duyệt cuối",.645,.745,fs*.70,"#65676b",false);
+  circ(.67,.855,fs*.30,Math.sin(simT*4)>0?"#31a24c":"#8fd0a2");
+  txt("Chờ up",.715,.855,fs*.72,"#31a24c",true);
+  txt("♥ lượt xem",.645,.935,fs*.70,"#f43f5e",true);
+  ctx.restore();
+}
+
 /* Màn hình Iris: chart XAUUSD trendline */
 function irisTradingTV(){
   box(1.2,.55,3.6,.14,1.7,"#0b1220","#16233a");
@@ -938,7 +991,7 @@ function buildFurniture(){
     const r = room(a.room);
     addFurn(a.desk[0]+1, a.desk[1]+1, ()=> deskUnit(a.desk[0]-.55, a.desk[1]-.9, a.color, a.lead));
     addFurn(r.x+.7, r.y+.7, ()=> plant(r.x+.75, r.y+.8, 1.05));
-    if (a.id !== "hana") addFurn(r.x+r.w-.7, r.y+.8, ()=> shelf(r.x+r.w-2.0, r.y+.35, a.color));
+    if (a.id !== "hana" && a.id !== "quinn") addFurn(r.x+r.w-.7, r.y+.8, ()=> shelf(r.x+r.w-2.0, r.y+.35, a.color));
     addFurn(r.x+r.w-.6, r.y+r.h-.6, ()=> plant(r.x+r.w-.65, r.y+r.h-.7, .85));
   });
   /* bàn phụ cho đông vui */
@@ -957,6 +1010,7 @@ function buildFurniture(){
   addFurn(3.2, 9.9, joyFacebookTV);
   addFurn(3.0, 1.0, irisTradingTV);
   addFurn(16.2, 1.0, kaiTikTokTV);
+  addFurn(20.1, 9.9, quinnFacebookVideoTV);
   /* Khu giải trí: bàn bóng bàn + sofa + máy game */
   addFurn(8.4, 12.6, ()=>{ box(6.9,11.6,2.9,1.6,.72,"#1d7a4f","#25a366");
     const a=proj(8.35,11.6,.74),b=proj(8.35,13.2,.74);
