@@ -2,7 +2,15 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Philip Office">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <title>Văn phòng AI — Đội agent của Long</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -281,13 +289,55 @@
   @media(prefers-reduced-motion:reduce){
     .dots i,.live-chip i,.ava::after{animation:none}
   }
+
+/* ===== MOBILE v2026-12-24: drawer + today cards + big office ===== */
+#drawerBtn{display:none}
+#todayCards{display:none}
+#drawerScrim{display:none}
+@media(max-width:860px){
+ body{padding:8px 8px calc(84px + env(safe-area-inset-bottom))}
+ header{gap:8px;flex-wrap:nowrap}
+ .brand{min-width:0;flex:1}.brand h1{font-size:19px}.brand p{font-size:11px}
+ #drawerBtn{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(13,23,48,.9);color:#fff;font-size:22px;flex:none}
+ nav.tabs,.stats,.lang-toggle{display:none!important}
+ main{margin-top:8px}
+ .stage-wrap{height:62svh!important;min-height:430px;border-radius:20px}
+ .hint-chip{display:none}
+ .controls button{width:42px;height:42px}
+ #todayCards{display:block;margin:10px 0}
+ .tc-head{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px}
+ .tc-head h2{font-size:17px}.tc-head span{font-size:11.5px;color:var(--muted)}
+ .tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .tc{background:linear-gradient(160deg,rgba(20,32,64,.95),rgba(10,18,38,.95));border:1px solid var(--line);border-radius:16px;padding:12px}
+ .tc b{font-size:15px}.tc .big{font-size:22px;font-weight:900;line-height:1.15;margin:2px 0}
+ .tc p{font-size:12px;color:var(--muted);line-height:1.45}
+ .tc .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+ .tc.wide{grid-column:1/-1}
+ .board,.report{border-radius:18px}
+ .board-grid{grid-template-columns:1fr!important}
+ #drawerScrim{display:block;position:fixed;inset:0;background:rgba(2,6,18,.62);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+ #drawerScrim.open{opacity:1;pointer-events:auto}
+ #drawer{position:fixed;top:0;left:0;height:100dvh;width:min(84vw,340px);background:#081026;border-right:1px solid var(--line);z-index:91;transform:translateX(-105%);transition:transform .28s ease;padding:calc(14px + env(safe-area-inset-top)) 14px 20px;overflow:auto}
+ #drawer.open{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.5)}
+ #drawer .d-brand{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+ #drawer .d-brand img{width:48px;height:48px;border-radius:13px}
+ #drawer h3{font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:16px 0 8px}
+ #drawer a,#drawer button.dlink{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:rgba(20,32,64,.7);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px 14px;margin-bottom:8px;font-size:15px;font-weight:700;text-decoration:none}
+ #drawer .badge{background:var(--violet);color:#160b33;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900}
+ #bottomNav{display:flex!important}
+}
+#drawer{display:none}
+@media(max-width:860px){#drawer{display:block}}
+#bottomNav{display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:80;background:rgba(8,16,38,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:6px;gap:4px}
+#bottomNav button{flex:1;border:0;background:transparent;color:#c7d5f2;font-weight:800;font-size:12px;padding:10px 2px;border-radius:15px}
+#bottomNav button:active{background:rgba(34,211,238,.18);color:#fff}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <div class="logo">▦</div>
+  <button id="drawerBtn" aria-label="Mở menu">☰</button><div class="brand">
+    <div class="logo"><img src="icon-192.png" alt="Philip Office" style="width:100%;height:100%;border-radius:12px;object-fit:cover"></div>
     <div>
       <h1 data-i18n="brandTitle">Văn phòng AI</h1>
       <p data-i18n="brandSub">Mỗi trạm sáng theo việc thật.</p>
@@ -306,6 +356,29 @@
   <button type="button" class="lang-toggle" id="langToggle" title="Chuyển ngôn ngữ / Switch language" aria-label="Chuyển ngôn ngữ / Switch language"><span data-lang-opt="vi" class="active">VIE</span><span data-lang-opt="en">EN</span></button>
 </header>
 
+<div id="drawerScrim"></div>
+<aside id="drawer" aria-label="Menu">
+ <div class="d-brand"><img src="icon-192.png" alt=""><div><b style="font-size:18px">Philip Office</b><div style="color:var(--muted);font-size:12px">Đội agent của Long · 24/12/2026</div></div></div>
+ <h3>Ưu tiên hôm nay</h3>
+ <button class="dlink" data-go="wait">▤ Cần duyệt hôm nay <span class="badge" id="drawerWait">3</span></button>
+ <button class="dlink" data-go="run">⚡ Việc đang chạy <span class="badge">7 agent</span></button>
+ <button class="dlink" data-scroll="todayCards">★ Kết quả từng agent</button>
+ <h3>Văn phòng</h3>
+ <button class="dlink" data-scroll="stageWrap">▦ Văn phòng 3D</button>
+ <button class="dlink" data-scroll="board">☰ Bảng việc cả đội</button>
+ <button class="dlink" data-scroll="reportSection">▤ Báo cáo từng cán bộ</button>
+ <h3>Liên kết nhanh</h3>
+ <a href="https://tranchaungoclong-tech.github.io/xauusd-desk/" target="_blank" rel="noopener">◎ Iris XAUUSD desk <span>↗</span></a>
+ <a href="https://www.fiverr.com/ngoclong" target="_blank" rel="noopener">♛ Fiverr Philip Tran <span>↗</span></a>
+ <p style="color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px">Doanh thu đội: <b style="color:#fff">0 VNĐ</b> · KPI 1.000.000 VNĐ/agent/tháng (22/12–22/01).</p>
+</aside>
+<nav id="bottomNav">
+ <button data-scroll="stageWrap">▦<br>Văn phòng</button>
+ <button data-scroll="todayCards">★<br>Kết quả</button>
+ <button data-go="wait">▤<br>Cần duyệt</button>
+ <button data-go="run">⚡<br>Đang chạy</button>
+ <button id="bottomMenu">☰<br>Menu</button>
+</nav>
 <main>
   <section class="stage-wrap" id="stageWrap">
     <canvas id="scene"></canvas>
@@ -324,7 +397,17 @@
     <div class="toast" id="toast"></div>
   </section>
 
-  <div class="filters" id="filters"></div>
+  <section id="todayCards">
+ <div class="tc-head"><h2>Kết quả hôm nay · 24/12</h2><span>Doanh thu đội 0 VNĐ · KPI 1tr/agent</span></div>
+ <div class="tc-grid">
+  <div class="tc"><b><i class="dot" style="background:#f43f5e"></i>Joy · Headhunt</b><div class="big">4/15 bài</div><p>Join 10/50 group · 0 CV<br>Ưu tiên Nhật · Thái · Anh</p></div>
+  <div class="tc"><b><i class="dot" style="background:#22d3ee"></i>Iris · XAUUSD</b><div class="big">WAIT demo</div><p>Học Ăn Chắc file 760/3.022 tới Mar 2024 · chưa mở lệnh</p></div>
+  <div class="tc"><b><i class="dot" style="background:#fbbf24"></i>Philip · Fiverr</b><div class="big">164 impressions</div><p>0 click · 0 đơn · 4 gig live<br>Canh briefs/inbox mỗi 3 giờ</p></div>
+  <div class="tc"><b><i class="dot" style="background:#a78bfa"></i>Cần duyệt</b><div class="big" id="tcWait">3 việc</div><p>Bấm tab Cần duyệt để xem và duyệt hôm nay</p></div>
+  <div class="tc wide"><b>⚡ Đang chạy</b><p>Joy đăng bài mỗi giờ tới 18:59 · Iris học Telegram từng file · Philip canh Fiverr · Piper buyer &gt;100 store · Quinn/Kai TikTok + website · Rex cải tiến gig. Bấm “Đang chạy” để xem chi tiết.</p></div>
+ </div>
+</section>
+<div class="filters" id="filters"></div>
 
   <!-- BẢNG TASK DUY NHẤT: toàn bộ đội + việc + hiệu suất + tiến độ trong 1 page -->
   <section class="board" id="board">
@@ -1769,6 +1852,21 @@ document.getElementById("langToggle").addEventListener("click", ()=>{
   toast(LANG === "en" ? "Language: English" : "Ngôn ngữ: Tiếng Việt");
 });
 applyLanguage();
+</script>
+
+<script>
+(function(){
+ var drawer=document.getElementById('drawer'),scrim=document.getElementById('drawerScrim');
+ function openD(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+ document.getElementById('drawerBtn').onclick=function(){openD(true)};
+ document.getElementById('bottomMenu').onclick=function(){openD(true)};
+ scrim.onclick=function(){openD(false)};
+ document.querySelectorAll('[data-scroll]').forEach(function(b){b.onclick=function(){openD(false);var el=document.getElementById(b.dataset.scroll);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
+ document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){openD(false);var t=document.querySelector('.stat[data-panel="'+b.dataset.go+'"]');if(t)t.click()}});
+ var w=document.getElementById('waitCount');
+ function sync(){if(w){document.getElementById('drawerWait').textContent=w.textContent;document.getElementById('tcWait').textContent=w.textContent+' việc'}}
+ sync();setInterval(sync,1500);
+})();
 </script>
 </body>
 </html>
