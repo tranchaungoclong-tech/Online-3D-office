@@ -558,7 +558,7 @@ const AGENTS = [
   {id:"philip", name:"Philip", lead:true,  color:"#fbbf24", skin:"#f2c79b", hair:"#3b2a1a",
    role:"Lead · canh Fiverr 24/7, báo cáo cả đội 21:17",
    room:"lead", desk:[13.1,12.9], scale:1.22,
-   board:["Canh briefs · inbox Fiverr","Chặn lừa đảo file HTML","4 gig live, chờ đơn đầu","Trả lời khách trong package","Tổng hợp báo cáo cả đội 21:17"]},
+   board:["Duyệt cuối video Kai · Quinn","Chặn lừa đảo file HTML","4 gig live, chờ đơn đầu","Trả lời khách trong package","Tổng hợp báo cáo cả đội 21:17"]},
   {id:"iris",  name:"Iris",  color:"#22d3ee", skin:"#f6cfa8", hair:"#5b3418",
    role:"Master Trading XAUUSD · trendline demo",
    room:"iris", desk:[3.1,3.6], scale:1,
@@ -1232,8 +1232,6 @@ function drawRoomLabels(){
   });
   /* chip trạng thái nổi kiểu ảnh mẫu */
   const chips = [
-    {x:24.4, y:6.6, z:2.3, text:"▤ Bạn duyệt · 2", color:"#a78bfa"},
-    {x:19.6, y:15.9, z:1.5, text:"✓ Xong hôm nay · 4 gig live", color:"#34d399"},
   ];
   chips.forEach(ch=>{
     const p = proj(ch.x, ch.y, ch.z);
@@ -1881,8 +1879,8 @@ applyLanguage();
 /* ===== Web Push: chuông thông báo duyệt việc (cơ chế Alpha QA Board) =====
    Điền 2 hằng số dưới sau khi deploy office-push (xem office-push/README.md).
    Chưa điền thì nút chuông báo cần deploy worker, không đăng ký gì. */
-const OFFICE_PUSH_URL = '';       // vd: 'https://office-push.<tai-khoan>.workers.dev'
-const OFFICE_VAPID_PUBLIC = '';   // VAPID_PUBLIC_KEY từ: node office-push/scripts/gen-vapid.mjs
+const OFFICE_PUSH_URL = 'https://office-push.tranchaungoclong.workers.dev';       // vd: 'https://office-push.<tai-khoan>.workers.dev'
+const OFFICE_VAPID_PUBLIC = 'BDzj8MR7HpROa1OVqKsMxWlV2Zn2ChxdXBOzeego8ABIP86wrQGwxMNXD2bhHqgZza-XUBJ4VgFmXF51p1Np95s';   // VAPID_PUBLIC_KEY từ: node office-push/scripts/gen-vapid.mjs
 (function(){
   var btn = document.getElementById('pushBtn');
   if (!btn) return;
