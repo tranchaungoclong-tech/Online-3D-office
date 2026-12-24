@@ -2,15 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#050914">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Philip Office">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Văn phòng AI — Đội agent của Long</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -289,63 +281,13 @@
   @media(prefers-reduced-motion:reduce){
     .dots i,.live-chip i,.ava::after{animation:none}
   }
-
-/* ===== MOBILE v2026-12-24: drawer + today cards + big office ===== */
-#drawerBtn{display:none}
-#todayCards{display:none}
-#drawerScrim{display:none}
-@media(max-width:860px){
- body{padding:8px 8px calc(84px + env(safe-area-inset-bottom))}
- header{gap:8px;flex-wrap:nowrap}
- .brand{min-width:0;flex:1}.brand h1{font-size:19px}.brand p{font-size:11px}
- #drawerBtn{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(13,23,48,.9);color:#fff;font-size:22px;flex:none}
- nav.tabs,.stats,.lang-toggle{display:none!important}
- main{margin-top:8px}
- .stage-wrap{height:62svh!important;min-height:430px;border-radius:20px}
- .hint-chip{display:none}
- .controls button{width:42px;height:42px}
- #todayCards{display:block;margin:10px 0}
- .tc-head{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px}
- .tc-head h2{font-size:17px}.tc-head span{font-size:11.5px;color:var(--muted)}
- .tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .tc{background:linear-gradient(160deg,rgba(20,32,64,.95),rgba(10,18,38,.95));border:1px solid var(--line);border-radius:16px;padding:12px}
- .tc b{font-size:15px}.tc .big{font-size:22px;font-weight:900;line-height:1.15;margin:2px 0}
- .tc p{font-size:12px;color:var(--muted);line-height:1.45}
- .tc .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
- .tc.wide{grid-column:1/-1}
- .board,.report{border-radius:18px}
- .board-grid{grid-template-columns:1fr!important}
- #drawerScrim{display:block;position:fixed;inset:0;background:rgba(2,6,18,.62);opacity:0;pointer-events:none;transition:.25s;z-index:90}
- #drawerScrim.open{opacity:1;pointer-events:auto}
- #drawer{position:fixed;top:0;left:0;height:100dvh;width:min(84vw,340px);background:#081026;border-right:1px solid var(--line);z-index:91;transform:translateX(-105%);transition:transform .28s ease;padding:calc(14px + env(safe-area-inset-top)) 14px 20px;overflow:auto}
- #drawer.open{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.5)}
- #drawer .d-brand{display:flex;gap:10px;align-items:center;margin-bottom:14px}
- #drawer .d-brand img{width:48px;height:48px;border-radius:13px}
- #drawer h3{font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:16px 0 8px}
- #drawer a,#drawer button.dlink{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:rgba(20,32,64,.7);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px 14px;margin-bottom:8px;font-size:15px;font-weight:700;text-decoration:none}
- #drawer .badge{background:var(--violet);color:#160b33;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900}
- #bottomNav{display:flex!important}
-}
-#drawer{display:none}
-@media(max-width:860px){#drawer{display:block}}
-#bottomNav{display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:80;background:rgba(8,16,38,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:6px;gap:4px}
-#bottomNav button{flex:1;border:0;background:transparent;color:#c7d5f2;font-weight:800;font-size:12px;padding:10px 2px;border-radius:15px}
-#bottomNav button:active{background:rgba(34,211,238,.18);color:#fff}
-
-/* ===== Web Push bell (office-push) ===== */
-#pushBtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(13,23,48,.9);color:var(--text);font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:999px;white-space:nowrap;transition:.2s}
-#pushBtn:hover{border-color:rgba(34,211,238,.65)}
-#pushBtn.on{border-color:rgba(52,211,153,.7);color:#a7f3d0;box-shadow:0 0 14px rgba(52,211,153,.25)}
-#pushBtn.warn{border-color:rgba(251,191,36,.65);color:#fde68a}
-#pushBtn:disabled{opacity:.55;cursor:wait}
-@media(max-width:860px){#pushBtn{padding:10px 12px;font-size:13px}}
 </style>
 </head>
 <body>
 
 <header>
-  <button id="drawerBtn" aria-label="Mở menu">☰</button><div class="brand">
-    <div class="logo"><img src="icon-192.png" alt="Philip Office" style="width:100%;height:100%;border-radius:12px;object-fit:cover"></div>
+  <div class="brand">
+    <div class="logo">▦</div>
     <div>
       <h1 data-i18n="brandTitle">Văn phòng AI</h1>
       <p data-i18n="brandSub">Mỗi trạm sáng theo việc thật.</p>
@@ -361,33 +303,9 @@
     <button type="button" class="stat wait" data-panel="wait" data-i18n-title="waitTitle" title="Xem việc chờ Long duyệt"><div class="ic">▤</div><div><small data-i18n="needsApproval">Cần duyệt</small><b id="waitCount">3</b></div><span class="chev">›</span></button>
     <button type="button" class="stat done" data-panel="done" data-i18n-title="doneTitle" title="Xem việc đã hoàn thành hôm nay"><div class="ic">✓</div><div><small data-i18n="completedToday">Hoàn thành hôm nay</small><b><span id="doneCount">15</span><em id="donePct">83%</em></b></div><span class="chev">›</span></button>
   </div>
-  <button type="button" id="pushBtn" title="Bật thông báo đẩy về iPhone khi có việc cần duyệt">🔔 Bật thông báo</button>
   <button type="button" class="lang-toggle" id="langToggle" title="Chuyển ngôn ngữ / Switch language" aria-label="Chuyển ngôn ngữ / Switch language"><span data-lang-opt="vi" class="active">VIE</span><span data-lang-opt="en">EN</span></button>
 </header>
 
-<div id="drawerScrim"></div>
-<aside id="drawer" aria-label="Menu">
- <div class="d-brand"><img src="icon-192.png" alt=""><div><b style="font-size:18px">Philip Office</b><div style="color:var(--muted);font-size:12px">Đội agent của Long · 24/12/2026</div></div></div>
- <h3>Ưu tiên hôm nay</h3>
- <button class="dlink" data-go="wait">▤ Cần duyệt hôm nay <span class="badge" id="drawerWait">3</span></button>
- <button class="dlink" data-go="run">⚡ Việc đang chạy <span class="badge">7 agent</span></button>
- <button class="dlink" data-scroll="todayCards">★ Kết quả từng agent</button>
- <h3>Văn phòng</h3>
- <button class="dlink" data-scroll="stageWrap">▦ Văn phòng 3D</button>
- <button class="dlink" data-scroll="board">☰ Bảng việc cả đội</button>
- <button class="dlink" data-scroll="reportSection">▤ Báo cáo từng cán bộ</button>
- <h3>Liên kết nhanh</h3>
- <a href="https://tranchaungoclong-tech.github.io/xauusd-desk/" target="_blank" rel="noopener">◎ Iris XAUUSD desk <span>↗</span></a>
- <a href="https://www.fiverr.com/ngoclong" target="_blank" rel="noopener">♛ Fiverr Philip Tran <span>↗</span></a>
- <p style="color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px">Doanh thu đội: <b style="color:#fff">0 VNĐ</b> · KPI 1.000.000 VNĐ/agent/tháng (22/12–22/01).</p>
-</aside>
-<nav id="bottomNav">
- <button data-scroll="stageWrap">▦<br>Văn phòng</button>
- <button data-scroll="todayCards">★<br>Kết quả</button>
- <button data-go="wait">▤<br>Cần duyệt</button>
- <button data-go="run">⚡<br>Đang chạy</button>
- <button id="bottomMenu">☰<br>Menu</button>
-</nav>
 <main>
   <section class="stage-wrap" id="stageWrap">
     <canvas id="scene"></canvas>
@@ -406,17 +324,7 @@
     <div class="toast" id="toast"></div>
   </section>
 
-  <section id="todayCards">
- <div class="tc-head"><h2>Kết quả hôm nay · 24/12</h2><span>Doanh thu đội 0 VNĐ · KPI 1tr/agent</span></div>
- <div class="tc-grid">
-  <div class="tc"><b><i class="dot" style="background:#f43f5e"></i>Joy · Headhunt</b><div class="big">4/15 bài</div><p>Join 10/50 group · 0 CV<br>Ưu tiên Nhật · Thái · Anh</p></div>
-  <div class="tc"><b><i class="dot" style="background:#22d3ee"></i>Iris · XAUUSD</b><div class="big">WAIT demo</div><p>Học Ăn Chắc file 760/3.022 tới Mar 2024 · chưa mở lệnh</p></div>
-  <div class="tc"><b><i class="dot" style="background:#fbbf24"></i>Philip · Fiverr</b><div class="big">164 impressions</div><p>0 click · 0 đơn · 4 gig live<br>Canh briefs/inbox mỗi 3 giờ</p></div>
-  <div class="tc"><b><i class="dot" style="background:#a78bfa"></i>Cần duyệt</b><div class="big" id="tcWait">3 việc</div><p>Bấm tab Cần duyệt để xem và duyệt hôm nay</p></div>
-  <div class="tc wide"><b>⚡ Đang chạy</b><p>Joy đăng bài mỗi giờ tới 18:59 · Iris học Telegram từng file · Philip canh Fiverr · Piper buyer &gt;100 store · Quinn/Kai TikTok + website · Rex cải tiến gig. Bấm “Đang chạy” để xem chi tiết.</p></div>
- </div>
-</section>
-<div class="filters" id="filters"></div>
+  <div class="filters" id="filters"></div>
 
   <!-- BẢNG TASK DUY NHẤT: toàn bộ đội + việc + hiệu suất + tiến độ trong 1 page -->
   <section class="board" id="board">
@@ -558,42 +466,42 @@ const AGENTS = [
   {id:"philip", name:"Philip", lead:true,  color:"#fbbf24", skin:"#f2c79b", hair:"#3b2a1a",
    role:"Lead · canh Fiverr 24/7, báo cáo cả đội 21:17",
    room:"lead", desk:[13.1,12.9], scale:1.22,
-   board:["Duyệt cuối video Kai · Quinn","Chặn lừa đảo file HTML","4 gig live, chờ đơn đầu","Trả lời khách trong package","Tổng hợp báo cáo cả đội 21:17"]},
+   board:["Canh briefs · inbox Fiverr","Chặn lừa đảo file HTML","4 gig live, chờ đơn đầu","Trả lời khách trong package","Tổng hợp báo cáo cả đội 21:17"]},
   {id:"iris",  name:"Iris",  color:"#22d3ee", skin:"#f6cfa8", hair:"#5b3418",
-   role:"Master Trading XAUUSD · trendline demo",
+   role:"Lùng khách sourcing trên Facebook công khai",
    room:"iris", desk:[3.1,3.6], scale:1,
-   board:["Master Trading XAUUSD","Học trendline Ăn Chắc 2022–nay","Kẻ trendline · entry/TP/SL demo","WAIT điểm vào 5m/15m"]},
+   board:["Lùng bài Facebook công khai","Tìm buyer cần sourcing VN","Soạn nháp chào, chờ duyệt"]},
   {id:"piper", name:"Piper", color:"#f472b6", skin:"#eebd93", hair:"#221a2e",
    role:"Tìm công ty nhập khẩu, soạn email chờ Long duyệt",
    room:"piper", desk:[9.6,3.6], scale:1,
    board:["Tìm công ty nhập khẩu Mỹ/EU","Thẩm định buyer mạnh/yếu","Soạn email, chờ Long duyệt"]},
   {id:"kai",   name:"Kai",   color:"#a78bfa", skin:"#d9a06b", hair:"#14100c",
-   role:"TikTok Affiliate · video tạo lượt mua",
+   role:"Sản phẩm 3D / demo xếp container bán được",
    room:"kai", desk:[16.0,3.6], scale:1,
-   board:["TikTok Affiliate @topmen.vn","Tự tạo hình · nội dung video","Kiểm duyệt chéo với Quinn","Philip duyệt cuối trước khi up"]},
+   board:["Demo xếp container 3D","20DC · 40DC · 40HC","Làm mẫu portfolio 3D"]},
   {id:"quinn", name:"Quinn", color:"#34d399", skin:"#f6cfa8", hair:"#7c2d12",
-   role:"Facebook Video · Facebook Affiliate",
+   role:"Tìm khách website / template cho nhà máy, xưởng",
    room:"quinn", desk:[19.8,12.9], scale:1,
-   board:["Facebook Video · lượt xem kiếm tiền","Facebook Affiliate · page kiểu Linh Mít","Tự tạo hình · nội dung video","Kiểm duyệt chéo với Kai","Philip duyệt cuối trước khi up"]},
+   board:["Tìm xưởng chưa có website","Soạn pitch catalog/landing","Làm template mẫu chào khách"]},
   {id:"rex",   name:"Rex",   color:"#fb923c", skin:"#e8b184", hair:"#2f2f38",
-   role:"Canh Fiverr + Upwork",
+   role:"Số liệu + cải tiến gig, hỗ trợ Philip",
    room:"rex", desk:[25.0,12.9], scale:1,
-   board:["Canh Fiverr: briefs · inbox · orders","Canh Upwork: job mới · tin nhắn","Cải tiến gig · số liệu cho Philip"]},
+   board:["Kiểm tra số liệu 4 gig","Đề xuất cải tiến gig/upsell","Gửi số liệu cho Philip Lead"]},
   {id:"hana",  name:"Joy",  color:"#f43f5e", skin:"#f6cfa8", hair:"#1f2937",
    role:"Headhunt CSKH Concentrix: Trung · Nhật · Anh",
    room:"meet", desk:[3.1,14.6], scale:1,
    board:["Đăng JD tiếng Trung vào group HSK","Săn ứng viên N2/B2","Báo cáo comment/CV cuối ngày","Chờ Long duyệt draft"]},
 ];
 const ROOMS = [
-  {id:"iris",  name:"Master Trading XAUUSD", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
+  {id:"iris",  name:"Trading XAUUSD", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
   {id:"piper", name:"Outreach Buyer",     icon:"✉", color:"#f472b6", x:6.8,  y:0,   w:6.4, h:6.8, floor:"#ecdcbe", rug:"#fbd3e6"},
   {id:"kai",   name:"TikTok Affiliate",          icon:"⬡", color:"#a78bfa", x:13.2, y:0,   w:6.6, h:6.8, floor:"#e3d6c2", rug:"#ddd0fb"},
   {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:8.2, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
   {id:"meet",  name:"Headhunt · Joy",    icon:"⌖", color:"#f43f5e", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#fecdd3"},
   {id:"play",  name:"Khu giải trí",       icon:"♪", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
-  {id:"lead",  name:"Philip Lead", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
-  {id:"quinn", name:"Quinn · Facebook Video", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
-  {id:"rex",   name:"Fiverr · Upwork",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:5.1, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
+  {id:"lead",  name:"Ban điều hành · Fiverr", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
+  {id:"quinn", name:"Website & Template", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
+  {id:"rex",   name:"Báo cáo",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:5.1, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
 ];
 const WORLD = {w:28, h:16};
 const TV_LINES = [
@@ -608,7 +516,7 @@ const TASKS = [
   {st:"run",  text:"Iris canh chart XAUUSD, vẽ trendline, đánh demo", tag:"Săn khách FB"},
   {st:"run",  text:"Piper đang tìm/thẩm định buyer + soạn email chờ Long duyệt", tag:"Outreach"},
   {st:"run",  text:"Kai dựng video TikTok affiliate người thật dùng sản phẩm", tag:"TikTok"},
-  {st:"run",  text:"Quinn dựng Facebook Video affiliate, chờ Philip duyệt cuối", tag:"Facebook Video"},
+  {st:"run",  text:"Quinn tìm nhà máy, xưởng cần website catalog", tag:"Website"},
   {st:"run",  text:"Philip Lead tổng hợp báo cáo cả đội 21:17", tag:"Ban điều hành"},
   {st:"done", text:"4 gig Fiverr đã live: sourcing · container · web · nội thất/pet", tag:"Fiverr"},
   {st:"run",  text:"Iris theo dõi bot XAUUSD demo, ghi nhật ký, đúc kết bài học", tag:"Săn khách FB"},
@@ -627,7 +535,7 @@ const TIMELINE = [
   ["☀","Sáng","Iris trading XAUUSD demo"],
   ["✉","Cuối sáng","Piper tìm công ty nhập khẩu"],
   ["⬡","Đầu chiều","Kai dựng video TikTok affiliate"],
-  ["▣","Chiều","Quinn dựng Facebook Video"],
+  ["▣","Chiều","Quinn tìm khách website"],
   ["⌖","Trong ngày","Joy đăng JD, săn ứng viên Concentrix"],
   ["⚡","Mỗi 3 giờ","Philip canh Fiverr 24/7"],
   ["▤","21:17","Philip Lead báo cáo cả đội"],
@@ -639,25 +547,25 @@ const AGENT_EN = {
   iris:{role:"Builds XAUUSD trendline bot, paper trades demo",board:["Watching XAUUSD chart on laptop","Drawing trendlines, demo entries","Journaling results and lessons"]},
   piper:{role:"Finds importer companies, drafts emails for Long's approval",board:["Finding US/EU importer companies","Vetting buyer strength","Drafting emails for Long's approval"]},
   kai:{role:"Sellable 3D products / container-load demos",board:["3D container-load demo","20DC · 40DC · 40HC","Building 3D portfolio samples"]},
-  quinn:{role:"Facebook Video · Facebook Affiliate",board:["Facebook Video · views for revenue","Facebook Affiliate · Linh Mit-style page","Creates images and video content","Cross-checks with Kai","Philip gives final approval before posting"]},
+  quinn:{role:"Finds website / template clients among factories and workshops",board:["Finding workshops without a website","Drafting catalog/landing pitches","Building a sample template"]},
   rex:{role:"Data + gig improvements, supporting Philip",board:["Checking data for 4 gigs","Proposing gig/upsell improvements","Sending data to Philip Lead"]},
   hana:{role:"Concentrix CS headhunting: Chinese · Japanese · English",board:["Posting Chinese JD in HSK groups","Hunting N2/B2 candidates","Reporting comments/CVs daily","Awaiting Long's draft approval"]}
 };
-const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"TikTok Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Play Area",lead:"Executive · Fiverr",quinn:"Quinn · Facebook Video",rex:"Reporting"};
+const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"TikTok Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
 const TV_LINES_EN = ["Watching Fiverr briefs · inbox · orders","4 gigs live — ready for the first order","Replying to real clients within package pricing","Blocking HTML-file scams","Reporting to Long at 21:17"];
 const TASKS_EN = [
   ["Philip watches Fiverr every 3 hours — briefs, inbox, orders","Executive"],
   ["Iris watches XAUUSD trendlines and paper trades","XAUUSD Desk"],
   ["Piper finds/vets buyers and drafts emails for Long's approval","Outreach"],
   ["Kai built the 3D container-load demo for 20DC / 40DC / 40HC","TikTok Studio"],
-  ["Quinn makes Facebook affiliate videos, Philip approves before posting","Facebook Video"],
+  ["Quinn finds factories and workshops that need a catalog website","Website"],
   ["Philip Lead compiles the team report at 21:17","Executive"],
   ["4 Fiverr gigs live: sourcing · container · web · furniture/pet","Fiverr"],
   ["Iris runs the XAUUSD demo bot and journals lessons","XAUUSD Desk"],
   ["Joy runs Concentrix headhunting — Chinese/Japanese/English JDs","Headhunt"]
 ];
 const BARS_EN = ["Executive","XAUUSD Desk","Buyer Outreach","TikTok Studio","Website","Reporting","Headhunt"];
-const TIMELINE_EN = [["☀","Morning","Iris trades XAUUSD demo"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai makes TikTok affiliate videos"],["▣","Afternoon","Quinn makes Facebook Videos"],["⌖","During the day","Joy posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
+const TIMELINE_EN = [["☀","Morning","Iris trades XAUUSD demo"],["✉","Late morning","Piper finds importer companies"],["⬡","Early afternoon","Kai makes TikTok affiliate videos"],["▣","Afternoon","Quinn finds website clients"],["⌖","During the day","Joy posts JDs and hunts Concentrix candidates"],["⚡","Every 3 hours","Philip watches Fiverr 24/7"],["▤","21:17","Philip Lead reports on the team"]];
 function agentRole(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].role : a.role; }
 function agentBoard(a){ return LANG === "en" && AGENT_EN[a.id] ? AGENT_EN[a.id].board : (a.board || [a.role]); }
 function roomName(r){ return LANG === "en" && ROOM_EN[r.id] ? ROOM_EN[r.id] : r.name; }
@@ -886,59 +794,6 @@ function joyFacebookTV(){
 }
 
 
-
-/* Tivi phòng Quinn: Facebook Video affiliate (logo f vẽ tay, không tải ngoài) */
-function quinnFacebookVideoTV(){
-  box(18.4,9.55,3.4,.14,1.7,"#14532d","#1e6b4a");
-  if (Math.cos(view.az) < .1) return;
-  const p=proj(18.58,9.72,1.60), q=proj(21.62,9.72,1.60),
-        q2=proj(21.62,9.72,.38), p2=proj(18.58,9.72,.38);
-  const Wd=Math.hypot(q[0]-p[0],q[1]-p[1]);
-  const fs=Math.max(7,Math.min(13,Wd*.052));
-  const ang=Math.atan2(q[1]-p[1],q[0]-p[0]);
-  const pt=(u,v)=>{const tx=p[0]+(q[0]-p[0])*u, ty=p[1]+(q[1]-p[1])*u,
-                         bx=p2[0]+(q2[0]-p2[0])*u, by=p2[1]+(q2[1]-p2[1])*u;
-                    return [tx+(bx-tx)*v, ty+(by-ty)*v];};
-  const quad=(u0,v0,u1,v1,fill)=>poly([pt(u0,v0),pt(u1,v0),pt(u1,v1),pt(u0,v1)],fill);
-  const txt=(t,u,v,size,color,bold,align)=>{
-    const a=pt(u,v); ctx.save(); ctx.translate(a[0],a[1]); ctx.rotate(ang);
-    ctx.font=(bold?"700 ":"")+size+"px system-ui,sans-serif";
-    ctx.fillStyle=color; ctx.textAlign=align||"left"; ctx.textBaseline="middle";
-    ctx.fillText(t,0,0); ctx.restore(); };
-  const circ=(u,v,r,fill)=>{const a=pt(u,v);ctx.save();ctx.beginPath();
-    ctx.fillStyle=fill;ctx.arc(a[0],a[1],r,0,Math.PI*2);ctx.fill();ctx.restore();};
-  ctx.save();
-  poly([p,q,q2,p2],"#f0f2f5");
-  /* header Facebook */
-  quad(0,0,1,.17,"#1877f2");
-  circ(.085,.085,fs*.78,"#ffffff");
-  txt("f",.085,.095,fs*1.25,"#1877f2",true,"center");
-  txt("facebook Video",.16,.088,fs*1.0,"#ffffff",true);
-  txt("···",.94,.085,fs*1.1,"#ffffff",true,"center");
-  /* khung video dọc đang dựng */
-  quad(.045,.225,.60,.965,"#111827");
-  quad(.10,.30,.545,.78,"#1f4d3a");
-  circ(.322,.54,fs*1.15,"rgba(255,255,255,.92)");
-  txt("▶",.322,.545,fs*1.05,"#1877f2",true,"center");
-  quad(.10,.845,.545,.875,"#374151");
-  quad(.10,.845,.10+.445*((simT%4)/4),.875,"#34d399");
-  txt("VIDEO AI",.322,.925,fs*.72,"#a7f3d0",true,"center");
-  /* cột thông tin Quinn */
-  circ(.695,.315,fs*.95,"#34d399");
-  txt("Q",.695,.32,fs*1.05,"#ffffff",true,"center");
-  txt("Quinn",.785,.295,fs*.92,"#050505",true);
-  txt("Facebook Affiliate",.785,.365,fs*.68,"#65676b",false);
-  const dots=".".repeat(1+Math.floor(simT*2)%3);
-  txt("Đang dựng video"+dots,.645,.50,fs*.76,"#050505",true);
-  txt("Hook 3 giây · caption",.645,.585,fs*.70,"#65676b",false);
-  txt("Kai kiểm duyệt chéo",.645,.665,fs*.70,"#65676b",false);
-  txt("Philip duyệt cuối",.645,.745,fs*.70,"#65676b",false);
-  circ(.67,.855,fs*.30,Math.sin(simT*4)>0?"#31a24c":"#8fd0a2");
-  txt("Chờ up",.715,.855,fs*.72,"#31a24c",true);
-  txt("♥ lượt xem",.645,.935,fs*.70,"#f43f5e",true);
-  ctx.restore();
-}
-
 /* Màn hình Iris: chart XAUUSD trendline */
 function irisTradingTV(){
   box(1.2,.55,3.6,.14,1.7,"#0b1220","#16233a");
@@ -991,7 +846,7 @@ function buildFurniture(){
     const r = room(a.room);
     addFurn(a.desk[0]+1, a.desk[1]+1, ()=> deskUnit(a.desk[0]-.55, a.desk[1]-.9, a.color, a.lead));
     addFurn(r.x+.7, r.y+.7, ()=> plant(r.x+.75, r.y+.8, 1.05));
-    if (a.id !== "hana" && a.id !== "quinn") addFurn(r.x+r.w-.7, r.y+.8, ()=> shelf(r.x+r.w-2.0, r.y+.35, a.color));
+    if (a.id !== "hana") addFurn(r.x+r.w-.7, r.y+.8, ()=> shelf(r.x+r.w-2.0, r.y+.35, a.color));
     addFurn(r.x+r.w-.6, r.y+r.h-.6, ()=> plant(r.x+r.w-.65, r.y+r.h-.7, .85));
   });
   /* bàn phụ cho đông vui */
@@ -1010,7 +865,6 @@ function buildFurniture(){
   addFurn(3.2, 9.9, joyFacebookTV);
   addFurn(3.0, 1.0, irisTradingTV);
   addFurn(16.2, 1.0, kaiTikTokTV);
-  addFurn(20.1, 9.9, quinnFacebookVideoTV);
   /* Khu giải trí: bàn bóng bàn + sofa + máy game */
   addFurn(8.4, 12.6, ()=>{ box(6.9,11.6,2.9,1.6,.72,"#1d7a4f","#25a366");
     const a=proj(8.35,11.6,.74),b=proj(8.35,13.2,.74);
@@ -1286,6 +1140,9 @@ function drawRoomLabels(){
   });
   /* chip trạng thái nổi kiểu ảnh mẫu */
   const chips = [
+    {x:14, y:9.0, z:2.5, text:"♛ Trưởng phòng · Philip Lead", color:"#fbbf24"},
+    {x:24.4, y:6.6, z:2.3, text:"▤ Bạn duyệt · 2", color:"#a78bfa"},
+    {x:19.6, y:15.9, z:1.5, text:"✓ Xong hôm nay · 4 gig live", color:"#34d399"},
   ];
   chips.forEach(ch=>{
     const p = proj(ch.x, ch.y, ch.z);
@@ -1780,62 +1637,61 @@ document.addEventListener("keydown", e=>{ if (e.key === "Escape") closePanel(); 
    thì điền rows cho kỳ đó và bỏ cờ empty. Doanh thu chỉ tính tiền đã nhận thật.
    KPI: mỗi cán bộ >= 1.000.000 VNĐ/tháng tiền đã nhận; tháng đầu 22/12/2026-22/01/2027. */
 const REPORT = {
-  updated: "23/12/2026",
+  updated: "24/12/2026",
   periods: [
-    {id:"daily",   vi:"Daily",     en:"Daily",      endVi:"23/12/2026", endEn:"23 Dec 2026", empty:false},
+    {id:"daily",   vi:"Daily",     en:"Daily",      endVi:"24/12/2026", endEn:"24 Dec 2026", empty:false},
     {id:"weekly",  vi:"Weekly",    en:"Weekly",     endVi:"28/12/2026", endEn:"28 Dec 2026", empty:true},
     {id:"monthly", vi:"Monthly",   en:"Monthly",    endVi:"22/01/2027 (kỳ KPI đầu)", endEn:"22 Jan 2027 (first KPI month)", empty:true},
     {id:"quarter", vi:"Quý",       en:"Quarterly",  endVi:"Q1/2027 (31/03/2027)", endEn:"Q1 2027 (31 Mar 2027)", empty:true},
     {id:"half",    vi:"Giữa năm",  en:"Half-year",  endVi:"30/06/2027", endEn:"30 Jun 2027", empty:true},
     {id:"year",    vi:"Năm",       en:"Yearly",     endVi:"31/12/2027", endEn:"31 Dec 2027", empty:true}
   ],
-  /* rows: [tên, vai VI, vai EN, task hôm nay VI, task EN, lead/bài đã gửi, phản hồi, đơn/CV, doanh thu VNĐ, KPI %] */
   rows: [
     ["Philip","Lead · canh Fiverr 24/7","Lead · Fiverr watch 24/7",
-     "Canh Fiverr 08:51/14:51/21:18: briefs 0, unread 0, orders 0; block scam jescurtis865 (HTML không mở); 4 gig 164 impressions/0 clicks (sourcing 35, container 70, website 12, furniture/pet 47)",
-     "Fiverr checks 08:51/14:51/21:18: briefs 0, unread 0, orders 0; blocked scam jescurtis865 (HTML not opened); 4 gigs 164 impressions/0 clicks",
+     "Check Fiverr 21:18: briefs 0, unread 0, orders 0, không khách thật/lừa đảo mới; 4 gig 164 impressions/0 clicks (container 70, furniture/pet 47, sourcing 35, website 12) không đổi so 23/12",
+     "Fiverr check 21:18: briefs 0, unread 0, orders 0, no new genuine/scam; 4 gigs 164 impressions/0 clicks, unchanged from 23 Dec",
      "0 brief / 0 khách thật","0","0 đơn",0,0],
-    ["Iris","Sourcing Facebook/web + bot XAUUSD","Facebook/web sourcing + XAUUSD bot",
-     "4 lead sourcing mới: Cá Con đã comment gửi, 3 lead còn lại Long từ chối (sỉ nhỏ lẻ); 4 comment cũ 0 phản hồi; học trendline Telegram cho desk XAUUSD",
-     "4 new sourcing leads: Ca Con comment posted, other 3 declined by Long; 4 old comments 0 replies; Telegram trendline learning for XAUUSD desk",
-     "1 comment đã gửi","0","0 đơn",0,0],
+    ["Iris","Master Trading XAUUSD","Master Trading XAUUSD",
+     "WAIT, chưa mở demo: giá phá cản 3640–3650 lên 3658 nên hủy kế hoạch SELL cũ; desk v17–v19 live (vùng đỏ SL/xanh TP, giá live); học Ăn Chắc Mặc Bền tới file 1720/3022, 1328 chart tải lũy kế file 113–1720",
+     "WAIT, no demo opened: price broke 3640-3650 to 3658, old SELL plan cancelled; desk v17-v19 live (red SL/green TP zones, live price); An Chac study to file 1720/3022",
+     "0 lệnh demo","—","0 đơn demo",0,0],
     ["Piper","Buyer chuỗi >100 store","Retail chains >100 stores",
-     "5 buyer mới chờ Long duyệt: Michaels, Tractor Supply, Pets at Home, IKEA, Kmart AU; 6 email đã duyệt + form At Home vẫn chưa gửi",
-     "5 new buyers awaiting Long approval: Michaels, Tractor Supply, Pets at Home, IKEA, Kmart AU; 6 approved emails + At Home form still unsent",
+     "5 buyer mới chờ Long duyệt: Petco, Primark, Target, Dollar Tree, Petbarn (chưa gửi/nộp); KPI hoạt động 17/20 buyer; 6 email cũ + form At Home + 5 buyer 23/12 vẫn chưa gửi",
+     "5 new buyers awaiting Long approval: Petco, Primark, Target, Dollar Tree, Petbarn (not sent); activity KPI 17/20; 6 old emails + At Home form + 5 buyers from 23 Dec still unsent",
      "0 email đã gửi hôm nay","0","0 đơn",0,0],
-    ["Kai","Sản phẩm 3D/render + TikTok","3D products/renders + TikTok",
-     "2 sản phẩm: mẫu render gốm 3 góc (499k/1sp) + brief/packing-list upsell; video Polo Everest v3 chờ Long duyệt đăng",
-     "2 products: 3-angle ceramic render sample + brief/packing-list upsell; Polo Everest v3 video awaiting Long approval",
-     "2 mẫu làm xong","—","0 đơn",0,0],
-    ["Quinn","Website / template","Website / template",
-     "3 lead website: comment Clover Pottery + Đồ Gỗ Đẹp Trọng Minh đã gửi, Kim Hương loại vì đã có web; Ceramic Club vẫn 0 phản hồi",
-     "3 website leads: comments to Clover Pottery + Trong Minh posted, Kim Huong dropped (already has website); Ceramic Club still 0 replies",
-     "2 comment đã gửi","0","0 đơn",0,0],
-    ["Rex","Số liệu + cải tiến gig","Data + gig improvement",
-     "FAQ+tags gig sourcing đã live (tổng 7 FAQ, 5 tags); đề xuất 23/12: sửa title/thumbnail gig container (70 impressions cao nhất, 0 click) — chờ Long duyệt",
-     "Sourcing gig FAQ+tags live (7 FAQs, 5 tags); 23 Dec proposal: fix container gig title/thumbnail (70 impressions, 0 clicks) — awaiting Long approval",
-     "1 cải tiến đã live","—","0 đơn",0,0],
-    ["Joy","Headhunt Concentrix ⭐ + đăng tuyển hộ","Concentrix headhunting ⭐ + paid job posting",
-     "Headhunt: join 40/50 group, đăng 9/10 bài JD, 0 CV; thêm 5 comment chào đăng tuyển hộ 799k cho doanh nghiệp nhỏ, chờ phản hồi",
-     "Headhunting: joined 40/50 groups, posted 9/10 JD posts, 0 CVs; plus 5 paid job-posting outreach comments (799k), awaiting replies",
-     "9 bài JD + 5 comment","0 CV / 0 phản hồi","0 CV",0,0]
+    ["Kai","TikTok Affiliate + render 3D","TikTok Affiliate + 3D renders",
+     "1 mẫu render nến 3 góc + nghiên cứu giá gig render; không làm video TikTok mới vì chưa xác minh sản phẩm Showcase/hoa hồng ≥10% trong app",
+     "1 three-angle candle render sample + render-gig price research; no new TikTok video until Showcase product/commission >=10% verified in app",
+     "1 mẫu làm xong","—","0 đơn",0,0],
+    ["Quinn","Facebook Affiliate","Facebook Affiliate",
+     "3 lead website (LemLab, Hiên Concept, Là Gốm) Long bỏ 16:23, không gửi; comment cũ 0 phản hồi; nhận vai Facebook Affiliate, page kiểu Linh Mít chưa tạo chờ Long chốt tên",
+     "3 website leads (LemLab, Hien Concept, La Gom) dropped by Long 16:23, not sent; old comments 0 replies; Facebook Affiliate role set, Linh Mit-style page not created yet",
+     "0 comment đã gửi hôm nay","0","0 đơn",0,0],
+    ["Rex","Canh Fiverr + Upwork, săn khách container/render","Fiverr + Upwork watch, container/render client hunt",
+     "5 lead container/render trực tiếp chờ Long duyệt (chưa nhắn); thumbnail chữ to gig container vẫn ảnh thứ 3, chưa lên ảnh chính; đề xuất 24/12: thumbnail chữ to + FAQ/tags cho gig furniture/pet (47 impressions, 0 click)",
+     "5 direct container/render leads awaiting Long approval (not contacted); container large-text thumbnail still 3rd image, not primary; 24 Dec proposal: large-text thumbnail + FAQ/tags for furniture/pet gig (47 impressions, 0 clicks)",
+     "5 lead chờ duyệt","0","0 đơn",0,0],
+    ["Joy","Headhunt Concentrix + đăng tuyển hộ","Concentrix headhunting + paid job posting",
+     "Đăng 20/20 bài JD, join 30/30 group, chào đăng tuyển hộ 799k 5/5 khách mới; 1 ứng viên Travel hỏi ca đêm đã trả lời, 0 CV; không cảnh báo Facebook",
+     "Posted 20/20 JD posts, joined 30/30 groups, 5/5 paid-posting outreach (799k); 1 Travel candidate asked about night shift, answered, 0 CVs; no Facebook warning",
+     "20 bài JD + 5 comment","1 comment ứng viên","0 CV",0,0]
   ],
-  /* daily task: [tên, [[trạng thái done|run|wait, việc VI, việc EN], ...]] */
   daily: [
-    ["Philip",[["done","Check Fiverr 21:18: briefs 0, unread 0, orders 0, 164 impressions/0 clicks; block scam jescurtis865","Fiverr check 21:18: briefs 0, unread 0, orders 0, 164 impressions/0 clicks; blocked scam jescurtis865"],
-               ["done","Báo cáo cả đội + KPI 23/12","Team + KPI report 23 Dec"]]],
-    ["Iris",[["done","Comment Cá Con đã gửi; 3 lead sỉ nhỏ Long từ chối","Ca Con comment posted; 3 small-wholesale leads declined by Long"],
-             ["wait","4 comment cũ chờ phản hồi (0)","4 old comments awaiting replies (0 so far)"]]],
-    ["Piper",[["done","5 buyer >100 store mới + nháp trình Long","5 new >100-store buyers + drafts for Long"],
-              ["wait","Long duyệt 5 buyer mới; bấm Send 6 email cũ + form At Home","Long to approve 5 new buyers; send 6 old emails + At Home form"]]],
-    ["Kai",[["done","Render gốm 3 góc + brief/packing-list upsell","3-angle ceramic render + brief/packing-list upsell"],
-            ["wait","Long duyệt mẫu render + video Polo Everest v3 để đăng","Long to approve render sample + Polo Everest v3 video"]]],
-    ["Quinn",[["done","2 comment website đã gửi (Clover Pottery, Trọng Minh); Kim Hương loại vì đã có web","2 website comments posted; Kim Huong dropped (has website)"],
-              ["wait","Chờ phản hồi 3 comment đã gửi (gồm Ceramic Club)","Awaiting replies to 3 posted comments"]]],
-    ["Rex",[["done","FAQ+tags gig sourcing live: 7 FAQ, 5 tags; đo impressions trước/sau","Sourcing gig FAQ+tags live: 7 FAQs, 5 tags"],
-            ["wait","Đề xuất 23/12 sửa title/thumbnail gig container — chờ Long duyệt","23 Dec container gig title/thumbnail proposal — awaiting Long approval"]]],
-    ["Joy",[["done","Join 40/50 group, đăng 9/10 bài JD, 0 CV; 5 comment đăng tuyển hộ 799k","Joined 40/50 groups, 9/10 JD posts, 0 CVs; 5 paid-posting comments"],
-            ["wait","Long quyết câu hỏi group Sinh Viên 430k + 3 group Q12/Q11/HCM","Long to decide group questions: Sinh Vien 430k + 3 Q12/Q11/HCM groups"]]]
+    ["Philip",[["done","Check Fiverr 21:18: briefs 0, unread 0, orders 0, 164 impressions/0 clicks","Fiverr check 21:18: briefs 0, unread 0, orders 0, 164 impressions/0 clicks"],
+               ["done","Báo cáo cả đội + KPI 24/12","Team + KPI report 24 Dec"]]],
+    ["Iris",[["done","Desk XAUUSD v17–v19 live: vùng đỏ SL/xanh TP, giá live; hủy SELL cũ khi giá phá 3650","XAUUSD desk v17-v19 live: red SL/green TP zones, live price; old SELL cancelled on break above 3650"],
+             ["run","Học Ăn Chắc Mặc Bền tới file 1720/3022, chép nguyên văn caption từ file 1601","Studying An Chac to file 1720/3022, verbatim captions from file 1601"],
+             ["wait","WAIT điểm vào demo mới, chưa mở lệnh","WAIT for new demo entry, no order opened"]]],
+    ["Piper",[["done","5 buyer >100 store mới + nháp trình Long (KPI hoạt động 17/20)","5 new >100-store buyers + drafts for Long (activity KPI 17/20)"],
+              ["wait","Long duyệt 5 buyer 24/12 + 5 buyer 23/12; bấm Send 6 email cũ + form At Home","Long to approve 24+23 Dec buyers; send 6 old emails + At Home form"]]],
+    ["Kai",[["done","Render nến 3 góc + nghiên cứu giá gig render $20/$45/$75","Three-angle candle render + render gig pricing research"],
+            ["wait","Long xác nhận món Showcase hoa hồng ≥10% trong app mới làm video TikTok","Long to confirm Showcase product with >=10% commission before TikTok video"]]],
+    ["Quinn",[["done","3 lead website trình Long, Long bỏ cả 3 lúc 16:23; check phản hồi cũ = 0","3 website leads presented, all dropped by Long 16:23; old replies = 0"],
+              ["wait","Chờ Long chốt tên page Facebook Affiliate kiểu Linh Mít","Awaiting Long to name the Facebook Affiliate page"]]],
+    ["Rex",[["done","5 lead container/render chờ duyệt; đề xuất thumbnail+FAQ/tags gig furniture/pet","5 container/render leads awaiting approval; furniture/pet thumbnail+FAQ/tags proposal"],
+            ["wait","Long duyệt 5 lead + đề xuất gig; kéo thumbnail container lên ảnh chính","Long to approve 5 leads + gig proposal; move container thumbnail to primary"]]],
+    ["Joy",[["done","Đăng 20/20 bài, join 30/30 group, chào 799k 5/5, 0 CV, không cảnh báo","20/20 posts, 30/30 group joins, 5/5 paid-posting outreach, 0 CVs, no warning"],
+            ["wait","Theo dõi comment/pending + phản hồi 10 khách 799k (23+24/12)","Monitor comments/pending + replies from 10 paid-posting prospects"]]]
   ]
 };
 let reportPeriod = "daily";
@@ -1912,130 +1768,6 @@ document.getElementById("langToggle").addEventListener("click", ()=>{
   toast(LANG === "en" ? "Language: English" : "Ngôn ngữ: Tiếng Việt");
 });
 applyLanguage();
-</script>
-
-<script>
-(function(){
- var drawer=document.getElementById('drawer'),scrim=document.getElementById('drawerScrim');
- function openD(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
- document.getElementById('drawerBtn').onclick=function(){openD(true)};
- document.getElementById('bottomMenu').onclick=function(){openD(true)};
- scrim.onclick=function(){openD(false)};
- document.querySelectorAll('[data-scroll]').forEach(function(b){b.onclick=function(){openD(false);var el=document.getElementById(b.dataset.scroll);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
- document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){openD(false);var t=document.querySelector('.stat[data-panel="'+b.dataset.go+'"]');if(t)t.click()}});
- var w=document.getElementById('waitCount');
- function sync(){if(w){document.getElementById('drawerWait').textContent=w.textContent;document.getElementById('tcWait').textContent=w.textContent+' việc'}}
- sync();setInterval(sync,1500);
-})();
-</script>
-
-<script>
-/* ===== Web Push: chuông thông báo duyệt việc (cơ chế Alpha QA Board) =====
-   Điền 2 hằng số dưới sau khi deploy office-push (xem office-push/README.md).
-   Chưa điền thì nút chuông báo cần deploy worker, không đăng ký gì. */
-const OFFICE_PUSH_URL = 'https://office-push.tranchaungoclong.workers.dev';       // vd: 'https://office-push.<tai-khoan>.workers.dev'
-const OFFICE_VAPID_PUBLIC = 'BDzj8MR7HpROa1OVqKsMxWlV2Zn2ChxdXBOzeego8ABIP86wrQGwxMNXD2bhHqgZza-XUBJ4VgFmXF51p1Np95s';   // VAPID_PUBLIC_KEY từ: node office-push/scripts/gen-vapid.mjs
-(function(){
-  var btn = document.getElementById('pushBtn');
-  if (!btn) return;
-  var configured = Boolean(OFFICE_PUSH_URL && OFFICE_VAPID_PUBLIC);
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-
-  function setBtn(text, cls, title){
-    btn.textContent = text;
-    btn.className = cls || '';
-    if (title) btn.title = title;
-  }
-  function b64urlToBytes(s){
-    var b64 = s.replace(/-/g,'+').replace(/_/g,'/');
-    var pad = b64.length % 4 ? '='.repeat(4 - b64.length % 4) : '';
-    var bin = atob(b64 + pad), out = new Uint8Array(bin.length);
-    for (var i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  function post(path, payload){
-    return fetch(OFFICE_PUSH_URL.replace(/\/+$/,'') + path, {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify(payload)
-    }).then(function(r){
-      if (!r.ok) throw new Error('worker trả ' + r.status);
-      return r.json().catch(function(){ return {}; });
-    });
-  }
-
-  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
-    setBtn(isIOS && !standalone ? '🔔 Thêm vào màn hình chính để bật chuông' : '🔔 Trình duyệt không hỗ trợ push', 'warn',
-      isIOS ? 'iOS: mở bằng Safari, Chia sẻ → Thêm vào màn hình chính, rồi mở Philip Office từ icon đó và bấm chuông (iOS 16.4+).'
-            : 'Trình duyệt này không hỗ trợ Web Push.');
-    btn.onclick = function(){ alert(btn.title); };
-    return;
-  }
-
-  var regPromise = navigator.serviceWorker.register('sw.js').catch(function(){ return null; });
-
-  function refresh(){
-    if (!configured) {
-      setBtn('🔔 Chuông: cần deploy worker', 'warn',
-        'Chưa cấu hình OFFICE_PUSH_URL / OFFICE_VAPID_PUBLIC. Deploy office-push theo README rồi điền 2 hằng số đầu script chuông.');
-      return;
-    }
-    if (Notification.permission === 'denied') {
-      setBtn('🔕 Thông báo đang bị chặn', 'warn',
-        'Vào Cài đặt iPhone → Thông báo → Philip Office để cho phép lại.');
-      return;
-    }
-    regPromise.then(function(reg){
-      if (!reg) { setBtn('🔔 Bật thông báo', ''); return; }
-      reg.pushManager.getSubscription().then(function(sub){
-        if (sub && Notification.permission === 'granted')
-          setBtn('🔔 Đã bật thông báo', 'on', 'Máy này sẽ nhận thông báo khi có việc cần duyệt. Bấm để tắt.');
-        else
-          setBtn('🔔 Bật thông báo', '', 'Bật thông báo đẩy về máy này khi có việc cần duyệt.');
-      }).catch(function(){ setBtn('🔔 Bật thông báo', ''); });
-    });
-  }
-
-  btn.onclick = function(){
-    if (!configured) { alert('Chuông chưa cấu hình: cần deploy Cloudflare Worker office-push rồi điền OFFICE_PUSH_URL và OFFICE_VAPID_PUBLIC vào index-mobile.html (xem office-push/README.md).'); return; }
-    if (isIOS && !standalone) { alert('Trên iPhone phải mở Philip Office từ icon ngoài màn hình chính mới bật được thông báo. Safari → Chia sẻ → Thêm vào màn hình chính, rồi mở lại từ icon đó.'); return; }
-    btn.disabled = true;
-    regPromise.then(function(reg){
-      if (!reg) throw new Error('không đăng ký được service worker');
-      return reg.pushManager.getSubscription().then(function(existing){
-        if (existing && Notification.permission === 'granted') {
-          // Đã bật -> bấm nữa là tắt
-          var endpoint = existing.endpoint;
-          return existing.unsubscribe().then(function(){
-            return post('/unsubscribe', {endpoint: endpoint}).catch(function(){});
-          }).then(function(){ setBtn('🔔 Bật thông báo', ''); });
-        }
-        return Notification.requestPermission().then(function(perm){
-          if (perm !== 'granted') throw new Error('chưa được cấp quyền thông báo');
-          return reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: b64urlToBytes(OFFICE_VAPID_PUBLIC)
-          });
-        }).then(function(sub){
-          return post('/subscribe', {subscription: sub.toJSON()});
-        }).then(function(){
-          setBtn('🔔 Đã bật thông báo', 'on', 'Máy này sẽ nhận thông báo khi có việc cần duyệt. Bấm để tắt.');
-        });
-      });
-    }).catch(function(err){
-      alert('Chưa bật được thông báo: ' + (err && err.message ? err.message : err));
-      refresh();
-    }).then(function(){ btn.disabled = false; });
-  };
-
-  // Service worker báo subscription bị xoay -> gửi bản mới lên worker
-  navigator.serviceWorker.addEventListener('message', function(ev){
-    if (configured && ev.data && ev.data.type === 'office-push-resubscribe' && ev.data.subscription)
-      post('/subscribe', {subscription: ev.data.subscription}).catch(function(){});
-  });
-
-  refresh();
-})();
 </script>
 </body>
 </html>
