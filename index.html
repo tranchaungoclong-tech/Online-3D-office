@@ -568,17 +568,17 @@ const AGENTS = [
    room:"piper", desk:[9.6,3.6], scale:1,
    board:["Tìm công ty nhập khẩu Mỹ/EU","Thẩm định buyer mạnh/yếu","Soạn email, chờ Long duyệt"]},
   {id:"kai",   name:"Kai",   color:"#a78bfa", skin:"#d9a06b", hair:"#14100c",
-   role:"Sản phẩm 3D / demo xếp container bán được",
+   role:"TikTok Affiliate · video tạo lượt mua",
    room:"kai", desk:[16.0,3.6], scale:1,
-   board:["Demo xếp container 3D","20DC · 40DC · 40HC","Làm mẫu portfolio 3D"]},
+   board:["TikTok Affiliate @topmen.vn","Tự tạo hình · nội dung video","Kiểm duyệt chéo với Quinn","Philip duyệt cuối trước khi up"]},
   {id:"quinn", name:"Quinn", color:"#34d399", skin:"#f6cfa8", hair:"#7c2d12",
-   role:"Tìm khách website / template cho nhà máy, xưởng",
+   role:"Facebook Affiliate · page kiểu Linh Mít Vlog",
    room:"quinn", desk:[19.8,12.9], scale:1,
-   board:["Tìm xưởng chưa có website","Soạn pitch catalog/landing","Làm template mẫu chào khách"]},
+   board:["Facebook Affiliate · lượt xem kiếm tiền","Quản lý chính page kiểu Linh Mít","Tự tạo hình · nội dung video","Kiểm duyệt chéo với Kai","Philip duyệt cuối trước khi up"]},
   {id:"rex",   name:"Rex",   color:"#fb923c", skin:"#e8b184", hair:"#2f2f38",
-   role:"Số liệu + cải tiến gig, hỗ trợ Philip",
+   role:"Canh Fiverr + Upwork",
    room:"rex", desk:[25.0,12.9], scale:1,
-   board:["Kiểm tra số liệu 4 gig","Đề xuất cải tiến gig/upsell","Gửi số liệu cho Philip Lead"]},
+   board:["Canh Fiverr: briefs · inbox · orders","Canh Upwork: job mới · tin nhắn","Cải tiến gig · số liệu cho Philip"]},
   {id:"hana",  name:"Joy",  color:"#f43f5e", skin:"#f6cfa8", hair:"#1f2937",
    role:"Headhunt CSKH Concentrix: Trung · Nhật · Anh",
    room:"meet", desk:[3.1,14.6], scale:1,
@@ -591,9 +591,9 @@ const ROOMS = [
   {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:8.2, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
   {id:"meet",  name:"Headhunt · Joy",    icon:"⌖", color:"#f43f5e", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#fecdd3"},
   {id:"play",  name:"Khu giải trí",       icon:"♪", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
-  {id:"lead",  name:"Ban điều hành · Fiverr", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
-  {id:"quinn", name:"Website & Template", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
-  {id:"rex",   name:"Báo cáo",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:5.1, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
+  {id:"lead",  name:"Philip Lead", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
+  {id:"quinn", name:"Facebook Affiliate", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
+  {id:"rex",   name:"Fiverr · Upwork",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:5.1, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
 ];
 const WORLD = {w:28, h:16};
 const TV_LINES = [
@@ -1232,7 +1232,6 @@ function drawRoomLabels(){
   });
   /* chip trạng thái nổi kiểu ảnh mẫu */
   const chips = [
-    {x:14, y:9.0, z:2.5, text:"♛ Trưởng phòng · Philip Lead", color:"#fbbf24"},
     {x:24.4, y:6.6, z:2.3, text:"▤ Bạn duyệt · 2", color:"#a78bfa"},
     {x:19.6, y:15.9, z:1.5, text:"✓ Xong hôm nay · 4 gig live", color:"#34d399"},
   ];
