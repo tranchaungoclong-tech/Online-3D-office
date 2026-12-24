@@ -1879,8 +1879,8 @@ applyLanguage();
 /* ===== Web Push: chuông thông báo duyệt việc (cơ chế Alpha QA Board) =====
    Điền 2 hằng số dưới sau khi deploy office-push (xem office-push/README.md).
    Chưa điền thì nút chuông báo cần deploy worker, không đăng ký gì. */
-const OFFICE_PUSH_URL = '';       // vd: 'https://office-push.<tai-khoan>.workers.dev'
-const OFFICE_VAPID_PUBLIC = '';   // VAPID_PUBLIC_KEY từ: node office-push/scripts/gen-vapid.mjs
+const OFFICE_PUSH_URL = 'https://office-push.tranchaungoclong.workers.dev';       // vd: 'https://office-push.<tai-khoan>.workers.dev'
+const OFFICE_VAPID_PUBLIC = 'BDzj8MR7HpROa1OVqKsMxWlV2Zn2ChxdXBOzeego8ABIP86wrQGwxMNXD2bhHqgZza-XUBJ4VgFmXF51p1Np95s';   // VAPID_PUBLIC_KEY từ: node office-push/scripts/gen-vapid.mjs
 (function(){
   var btn = document.getElementById('pushBtn');
   if (!btn) return;
