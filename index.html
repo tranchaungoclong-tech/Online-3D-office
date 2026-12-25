@@ -1549,8 +1549,8 @@ function renderApprovals(){
     n + " items await Long's approval — nothing is sent out before he approves.");
   document.getElementById("modalBody").innerHTML =
     '<div class="appr-note">' + L(
-      'Trang GitHub là trang tĩnh, không tự gửi quyết định về Muse được. Bấm <b>Duyệt / Yêu cầu sửa / Từ chối</b> sẽ copy câu lệnh sẵn — dán vào chat Muse để đội thực hiện. Mục đã bấm quyết định sẽ biến mất ngay khỏi bảng này.',
-      'This GitHub page is static and cannot send decisions back to Muse by itself. Clicking <b>Approve / Request revision / Reject</b> copies a ready-made command — paste it into the Muse chat for the team to act on. Decided items disappear from this board immediately.') + '</div>' +
+      'Bấm <b>Duyệt / Yêu cầu sửa / Từ chối</b> sẽ mở GitHub Issue điền sẵn mã việc. Bấm <b>Submit new issue</b> là Muse tự biết và thực thi, không cần nhắn chat.',
+      'Clicking <b>Approve / Request revision / Reject</b> opens a prefilled GitHub Issue. Press <b>Submit new issue</b> and Muse will act on it automatically.') + '</div>' +
     "<h3>"+L("Cần Long duyệt","Needs Long's approval")+"</h3>" +
     (pending.length ? pending.map(apprItemHtml).join("")
       : '<div class="mitem"><div class="mic">✓</div><div class="mtx"><b>'+L("Không còn việc chờ duyệt","Nothing awaiting approval")+'</b>' +
@@ -1598,9 +1598,9 @@ document.getElementById("modalBody").addEventListener("click", e=>{
             :                      "TỪ CHỐI ["+item.id+"]";
   renderApprovals();
   updateWaitCount();
-  copyText(cmd).then(
-    ()=> apprToast(L("Đã copy, dán vào chat Muse để đội thực hiện","Copied — paste it into the Muse chat for the team to act on")),
-    ()=> apprToast(L("Copy không được, gõ vào chat Muse: ","Copy failed; type this in the Muse chat: ") + cmd));
+  const issueUrl = "https://github.com/tranchaungoclong-tech/Online-3D-office/issues/new?title=" + encodeURIComponent(cmd) + "&body=" + encodeURIComponent("Quyết định của Long từ Philip Office.\n\n" + cmd + "\n\nAgent: " + item.agent + "\nViệc: " + item.title);
+  window.open(issueUrl, "_blank");
+  apprToast(L("Bấm Submit new issue trên GitHub là Muse tự thực thi","Press Submit new issue on GitHub and Muse will act automatically"));
 });
 function openPanel(key){
   if (key === "wait") return openApprovals();
