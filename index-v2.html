@@ -281,7 +281,16 @@
   @media(prefers-reduced-motion:reduce){
     .dots i,.live-chip i,.ava::after{animation:none}
   }
+/* ===== Web Push bell (office-push) ===== */
+#pushBtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(13,23,48,.9);color:var(--text);font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:999px;white-space:nowrap;transition:.2s}
+#pushBtn:hover{border-color:rgba(34,211,238,.65)}
+#pushBtn.on{border-color:rgba(52,211,153,.7);color:#a7f3d0;box-shadow:0 0 14px rgba(52,211,153,.25)}
+#pushBtn.warn{border-color:rgba(251,191,36,.65);color:#fde68a}
+#pushBtn:disabled{opacity:.55;cursor:wait}
+@media(max-width:860px){#pushBtn{padding:10px 12px;font-size:13px}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -303,6 +312,7 @@
     <button type="button" class="stat wait" data-panel="wait" data-i18n-title="waitTitle" title="Xem việc chờ Long duyệt"><div class="ic">▤</div><div><small data-i18n="needsApproval">Cần duyệt</small><b id="waitCount">3</b></div><span class="chev">›</span></button>
     <button type="button" class="stat done" data-panel="done" data-i18n-title="doneTitle" title="Xem việc đã hoàn thành hôm nay"><div class="ic">✓</div><div><small data-i18n="completedToday">Hoàn thành hôm nay</small><b><span id="doneCount">15</span><em id="donePct">83%</em></b></div><span class="chev">›</span></button>
   </div>
+  <button type="button" id="pushBtn" title="Bật thông báo đẩy về iPhone khi có việc cần duyệt">🔔 Bật thông báo</button>
   <button type="button" class="lang-toggle" id="langToggle" title="Chuyển ngôn ngữ / Switch language" aria-label="Chuyển ngôn ngữ / Switch language"><span data-lang-opt="vi" class="active">VIE</span><span data-lang-opt="en">EN</span></button>
 </header>
 
@@ -454,12 +464,7 @@ const DONE_TODAY_COUNT = 15; /* 4 gig + 4 comment Iris + 2 bài Joy + 3 group jo
    bảng và không hiện lại khi tải lại trang. Trang tĩnh không tự gửi về Muse,
    nút bấm copy câu lệnh để Long dán vào chat Muse. Lưu ý: trong draft tránh
    chuỗi đóng thẻ script. */
-const APPROVALS = [
-  {id:"iris-longhoang-20261222", agent:"Iris", title:"Long Hoàng — tìm nhà cung cấp sỉ đồ chơi/phụ kiện chó mèo số lượng lớn (bài 30/11/2026)",
-   status:"pending",
-   summary:"Nhu cầu (theo tóm tắt tìm kiếm): mới mở kinh doanh pet, tìm nhà cung cấp sỉ đồ chơi/phụ kiện chó mèo số lượng lớn, mời để lại SĐT; 34 comment — nhiều đối thủ đã chào. Độ mới: bài 30/11/2026. ⚠️ Chưa trích được caption gốc — Long mở link kiểm tra nguyên văn bài trước khi gửi nháp.",
-   draft:"Chào bạn, mình là Philip Tran, hỗ trợ sourcing pet products tại Việt Nam. Nếu bạn cần nguồn sỉ đồ chơi/phụ kiện chó mèo số lượng lớn, mình có thể tìm và so sánh nhà cung cấp/xưởng phù hợp theo danh mục của bạn. Bạn gửi mình list sản phẩm + số lượng dự kiến, mình báo lại phương án nguồn cụ thể nhé.\nZalo: 089.668.8884", link:"https://www.facebook.com/groups/956268458127852/permalink/2703029756785038/", created:"22/12/2026 14:12"},
-];
+const APPROVALS = [];
 
 /* ================= Dữ liệu đội ================= */
 const AGENTS = [
@@ -1554,8 +1559,8 @@ function renderApprovals(){
     n + " items await Long's approval — nothing is sent out before he approves.");
   document.getElementById("modalBody").innerHTML =
     '<div class="appr-note">' + L(
-      'Trang GitHub là trang tĩnh, không tự gửi quyết định về Muse được. Bấm <b>Duyệt / Yêu cầu sửa / Từ chối</b> sẽ copy câu lệnh sẵn — dán vào chat Muse để đội thực hiện. Mục đã bấm quyết định sẽ biến mất ngay khỏi bảng này.',
-      'This GitHub page is static and cannot send decisions back to Muse by itself. Clicking <b>Approve / Request revision / Reject</b> copies a ready-made command — paste it into the Muse chat for the team to act on. Decided items disappear from this board immediately.') + '</div>' +
+      'Bấm <b>Duyệt / Yêu cầu sửa / Từ chối</b> sẽ mở GitHub Issue điền sẵn mã việc. Bấm <b>Submit new issue</b> là Muse tự biết và thực thi, không cần nhắn chat.',
+      'Clicking <b>Approve / Request revision / Reject</b> opens a prefilled GitHub Issue. Press <b>Submit new issue</b> and Muse will act on it automatically.') + '</div>' +
     "<h3>"+L("Cần Long duyệt","Needs Long's approval")+"</h3>" +
     (pending.length ? pending.map(apprItemHtml).join("")
       : '<div class="mitem"><div class="mic">✓</div><div class="mtx"><b>'+L("Không còn việc chờ duyệt","Nothing awaiting approval")+'</b>' +
@@ -1603,9 +1608,9 @@ document.getElementById("modalBody").addEventListener("click", e=>{
             :                      "TỪ CHỐI ["+item.id+"]";
   renderApprovals();
   updateWaitCount();
-  copyText(cmd).then(
-    ()=> apprToast(L("Đã copy, dán vào chat Muse để đội thực hiện","Copied — paste it into the Muse chat for the team to act on")),
-    ()=> apprToast(L("Copy không được, gõ vào chat Muse: ","Copy failed; type this in the Muse chat: ") + cmd));
+  const issueUrl = "https://github.com/tranchaungoclong-tech/Online-3D-office/issues/new?title=" + encodeURIComponent(cmd) + "&body=" + encodeURIComponent("Quyết định của Long từ Philip Office.\n\n" + cmd + "\n\nAgent: " + item.agent + "\nViệc: " + item.title);
+  window.open(issueUrl, "_blank");
+  apprToast(L("Bấm Submit new issue trên GitHub là Muse tự thực thi","Press Submit new issue on GitHub and Muse will act automatically"));
 });
 function openPanel(key){
   if (key === "wait") return openApprovals();
@@ -1637,9 +1642,9 @@ document.addEventListener("keydown", e=>{ if (e.key === "Escape") closePanel(); 
    thì điền rows cho kỳ đó và bỏ cờ empty. Doanh thu chỉ tính tiền đã nhận thật.
    KPI: mỗi cán bộ >= 1.000.000 VNĐ/tháng tiền đã nhận; tháng đầu 22/12/2026-22/01/2027. */
 const REPORT = {
-  updated: "24/12/2026",
+  updated: "25/12/2026",
   periods: [
-    {id:"daily",   vi:"Daily",     en:"Daily",      endVi:"24/12/2026", endEn:"24 Dec 2026", empty:false},
+    {id:"daily",   vi:"Daily",     en:"Daily",      endVi:"25/12/2026", endEn:"25 Dec 2026", empty:false},
     {id:"weekly",  vi:"Weekly",    en:"Weekly",     endVi:"28/12/2026", endEn:"28 Dec 2026", empty:true},
     {id:"monthly", vi:"Monthly",   en:"Monthly",    endVi:"22/01/2027 (kỳ KPI đầu)", endEn:"22 Jan 2027 (first KPI month)", empty:true},
     {id:"quarter", vi:"Quý",       en:"Quarterly",  endVi:"Q1/2027 (31/03/2027)", endEn:"Q1 2027 (31 Mar 2027)", empty:true},
@@ -1648,50 +1653,50 @@ const REPORT = {
   ],
   rows: [
     ["Philip","Lead · canh Fiverr 24/7","Lead · Fiverr watch 24/7",
-     "Check Fiverr 21:18: briefs 0, unread 0, orders 0, không khách thật/lừa đảo mới; 4 gig 164 impressions/0 clicks (container 70, furniture/pet 47, sourcing 35, website 12) không đổi so 23/12",
-     "Fiverr check 21:18: briefs 0, unread 0, orders 0, no new genuine/scam; 4 gigs 164 impressions/0 clicks, unchanged from 23 Dec",
+     "Check Fiverr 14:52: briefs 0, unread 0, orders 0, không khách thật/lừa đảo mới; 4 gig 166 impressions/0 clicks (container 70, furniture/pet 48, sourcing 36, website 12), earned tháng 12 $0",
+     "Fiverr check 14:52: briefs 0, unread 0, orders 0, no new genuine/scam; 4 gigs 166 impressions/0 clicks, December earnings $0",
      "0 brief / 0 khách thật","0","0 đơn",0,0],
     ["Iris","Master Trading XAUUSD","Master Trading XAUUSD",
-     "WAIT, chưa mở demo: giá phá cản 3640–3650 lên 3658 nên hủy kế hoạch SELL cũ; desk v17–v19 live (vùng đỏ SL/xanh TP, giá live); học Ăn Chắc Mặc Bền tới file 1720/3022, 1328 chart tải lũy kế file 113–1720",
-     "WAIT, no demo opened: price broke 3640-3650 to 3658, old SELL plan cancelled; desk v17-v19 live (red SL/green TP zones, live price); An Chac study to file 1720/3022",
+     "Exness demo 1.000 USD, đòn bẩy 1:100 đã tạo; thị trường đóng lễ Giáng sinh nên chưa mở được lệnh demo, số dư nguyên 1.000 USD; lọc hình Trần Tú Trình tới 1.065 chart tải về (mới nhất 27/07/2023, đã rà tới 03/10/2023)",
+     "Exness demo USD 1,000 at 1:100 created; Christmas market closure meant no demo order could open, balance unchanged; Tran Tu Trinh collection at 1,065 downloaded charts",
      "0 lệnh demo","—","0 đơn demo",0,0],
     ["Piper","Buyer chuỗi >100 store","Retail chains >100 stores",
-     "5 buyer mới chờ Long duyệt: Petco, Primark, Target, Dollar Tree, Petbarn (chưa gửi/nộp); KPI hoạt động 17/20 buyer; 6 email cũ + form At Home + 5 buyer 23/12 vẫn chưa gửi",
-     "5 new buyers awaiting Long approval: Petco, Primark, Target, Dollar Tree, Petbarn (not sent); activity KPI 17/20; 6 old emails + At Home form + 5 buyers from 23 Dec still unsent",
+     "Long duyệt 5 buyer 24/12; form Petco/Primark/Target/Dollar Tree đều kẹt tài khoản/thông tin nên Long bỏ form, chỉ giữ email .eml (Petbarn .eml đã tạo, tổng 8 .eml chờ Long Send); 5 buyer email mới chờ duyệt, KPI hoạt động 22/20",
+     "Long approved the 5 buyers from 24 Dec; supplier forms were blocked so Long dropped forms, email .eml only (8 .eml awaiting Long to send); 5 new email-only buyers awaiting approval, activity KPI 22/20",
      "0 email đã gửi hôm nay","0","0 đơn",0,0],
     ["Kai","TikTok Affiliate + render 3D","TikTok Affiliate + 3D renders",
-     "1 mẫu render nến 3 góc + nghiên cứu giá gig render; không làm video TikTok mới vì chưa xác minh sản phẩm Showcase/hoa hồng ≥10% trong app",
-     "1 three-angle candle render sample + render-gig price research; no new TikTok video until Showcase product/commission >=10% verified in app",
-     "1 mẫu làm xong","—","0 đơn",0,0],
-    ["Quinn","Facebook Affiliate","Facebook Affiliate",
-     "3 lead website (LemLab, Hiên Concept, Là Gốm) Long bỏ 16:23, không gửi; comment cũ 0 phản hồi; nhận vai Facebook Affiliate, page kiểu Linh Mít chưa tạo chờ Long chốt tên",
-     "3 website leads (LemLab, Hien Concept, La Gom) dropped by Long 16:23, not sent; old comments 0 replies; Facebook Affiliate role set, Linh Mit-style page not created yet",
-     "0 comment đã gửi hôm nay","0","0 đơn",0,0],
+     "Mẫu render pet bed 3 góc + bảng costing upsell; đã comment chào render 3 xưởng nến (The Chill Aroma, Rọm Handmade, F2F Candles) kèm mẫu; TikTok Long tạm ngưng 13:50 nên không làm/đăng video mới",
+     "Three-angle pet-bed render sample + costing upsell sheet; commented 3 candle workshops with the sample; TikTok paused by Long at 13:50, no new video",
+     "1 mẫu + 3 comment chào","0","0 đơn",0,0],
+    ["Quinn","Facebook Affiliate/Video + website","Facebook Affiliate/Video + websites",
+     "Page Quinn Nhà Mình đã tạo, Long duyệt nhân vật song sinh + mẫu video 1; 3 lead website mới (VicVic Handi, Bình Minh Gốm Việt, Tiệm Gốm Ung Dung) chờ Long duyệt, chưa gửi; comment cũ 0 phản hồi",
+     "Quinn Nha Minh page created, twin characters and sample video 1 approved by Long; 3 new website leads awaiting approval, not sent; old comments 0 replies",
+     "3 lead chờ duyệt","0","0 đơn",0,0],
     ["Rex","Canh Fiverr + Upwork, săn khách container/render","Fiverr + Upwork watch, container/render client hunt",
-     "5 lead container/render trực tiếp chờ Long duyệt (chưa nhắn); thumbnail chữ to gig container vẫn ảnh thứ 3, chưa lên ảnh chính; đề xuất 24/12: thumbnail chữ to + FAQ/tags cho gig furniture/pet (47 impressions, 0 click)",
-     "5 direct container/render leads awaiting Long approval (not contacted); container large-text thumbnail still 3rd image, not primary; 24 Dec proposal: large-text thumbnail + FAQ/tags for furniture/pet gig (47 impressions, 0 clicks)",
-     "5 lead chờ duyệt","0","0 đơn",0,0],
+     "5 lead container/render Long duyệt sáng nay đã comment đủ 5/5 kèm mẫu, chưa phản hồi; đề xuất 25/12: sửa thumbnail chữ to + title/tags/FAQ gig website/app (12 impressions thấp nhất, 0 click) chờ Long duyệt",
+     "5 approved container/render leads all commented with samples, no replies yet; 25 Dec proposal: large-text thumbnail + title/tags/FAQ for website/app gig (lowest at 12 impressions, 0 clicks), awaiting Long",
+     "5 comment đã gửi","0","0 đơn",0,0],
     ["Joy","Headhunt Concentrix + đăng tuyển hộ","Concentrix headhunting + paid job posting",
-     "Đăng 20/20 bài JD, join 30/30 group, chào đăng tuyển hộ 799k 5/5 khách mới; 1 ứng viên Travel hỏi ca đêm đã trả lời, 0 CV; không cảnh báo Facebook",
-     "Posted 20/20 JD posts, joined 30/30 groups, 5/5 paid-posting outreach (799k); 1 Travel candidate asked about night shift, answered, 0 CVs; no Facebook warning",
+     "Đăng 20/20 bài JD (18 published, 1 pending, 1 chưa xác nhận), join 30/30 group, chào đăng tuyển hộ 799k 5/5 khách mới; 1 ứng viên Quang Lương đã trả lời, 0 CV; không cảnh báo Facebook",
+     "Posted 20/20 JD posts, joined 30/30 groups, 5/5 paid-posting outreach (799k); 1 candidate answered, 0 CVs; no Facebook warning",
      "20 bài JD + 5 comment","1 comment ứng viên","0 CV",0,0]
   ],
   daily: [
-    ["Philip",[["done","Check Fiverr 21:18: briefs 0, unread 0, orders 0, 164 impressions/0 clicks","Fiverr check 21:18: briefs 0, unread 0, orders 0, 164 impressions/0 clicks"],
-               ["done","Báo cáo cả đội + KPI 24/12","Team + KPI report 24 Dec"]]],
-    ["Iris",[["done","Desk XAUUSD v17–v19 live: vùng đỏ SL/xanh TP, giá live; hủy SELL cũ khi giá phá 3650","XAUUSD desk v17-v19 live: red SL/green TP zones, live price; old SELL cancelled on break above 3650"],
-             ["run","Học Ăn Chắc Mặc Bền tới file 1720/3022, chép nguyên văn caption từ file 1601","Studying An Chac to file 1720/3022, verbatim captions from file 1601"],
-             ["wait","WAIT điểm vào demo mới, chưa mở lệnh","WAIT for new demo entry, no order opened"]]],
-    ["Piper",[["done","5 buyer >100 store mới + nháp trình Long (KPI hoạt động 17/20)","5 new >100-store buyers + drafts for Long (activity KPI 17/20)"],
-              ["wait","Long duyệt 5 buyer 24/12 + 5 buyer 23/12; bấm Send 6 email cũ + form At Home","Long to approve 24+23 Dec buyers; send 6 old emails + At Home form"]]],
-    ["Kai",[["done","Render nến 3 góc + nghiên cứu giá gig render $20/$45/$75","Three-angle candle render + render gig pricing research"],
-            ["wait","Long xác nhận món Showcase hoa hồng ≥10% trong app mới làm video TikTok","Long to confirm Showcase product with >=10% commission before TikTok video"]]],
-    ["Quinn",[["done","3 lead website trình Long, Long bỏ cả 3 lúc 16:23; check phản hồi cũ = 0","3 website leads presented, all dropped by Long 16:23; old replies = 0"],
-              ["wait","Chờ Long chốt tên page Facebook Affiliate kiểu Linh Mít","Awaiting Long to name the Facebook Affiliate page"]]],
-    ["Rex",[["done","5 lead container/render chờ duyệt; đề xuất thumbnail+FAQ/tags gig furniture/pet","5 container/render leads awaiting approval; furniture/pet thumbnail+FAQ/tags proposal"],
-            ["wait","Long duyệt 5 lead + đề xuất gig; kéo thumbnail container lên ảnh chính","Long to approve 5 leads + gig proposal; move container thumbnail to primary"]]],
+    ["Philip",[["done","Check Fiverr 14:52: briefs 0, unread 0, orders 0, 166 impressions/0 clicks","Fiverr check 14:52: briefs 0, unread 0, orders 0, 166 impressions/0 clicks"],
+               ["done","Báo cáo cả đội + KPI 25/12","Team + KPI report 25 Dec"]]],
+    ["Iris",[["done","Exness demo 1.000 USD 1:100 đã tạo, thị trường đóng lễ nên chưa vào lệnh","Exness demo USD 1,000 at 1:100 created; holiday closure, no order yet"],
+             ["run","Lọc hình Trần Tú Trình: 1.065 chart tải về, tiếp tục tới hết 2024","Tran Tu Trinh collection: 1,065 charts downloaded, continuing to end-2024"],
+             ["wait","Chờ thị trường mở lại 26/12, chỉ vào demo khi giá còn trong vùng + có phản ứng 5m/15m","Wait for 26 Dec reopen; demo entry only in-zone with 5m/15m reaction"]]],
+    ["Piper",[["done","5 buyer email mới trình Long (KPI hoạt động 22/20); bỏ form theo lệnh Long, giữ .eml","5 new email-only buyers for Long (activity KPI 22/20); forms dropped, .eml only"],
+              ["wait","Long duyệt 5 buyer mới; bấm Send 8 .eml đã duyệt","Long to approve 5 new buyers; send 8 approved .eml files"]]],
+    ["Kai",[["done","Render pet bed 3 góc + costing sheet; comment chào 3 xưởng nến kèm mẫu","Three-angle pet-bed render + costing sheet; 3 candle workshops contacted"],
+            ["wait","TikTok tạm ngưng theo lệnh Long; mẫu pet + nến chờ Long duyệt","TikTok paused by Long; pet and candle samples awaiting approval"]]],
+    ["Quinn",[["done","Page Quinn Nhà Mình đã tạo; nhân vật song sinh + mẫu video 1 được duyệt; 3 lead website mới chờ duyệt","Page created; twin characters + sample video approved; 3 new website leads awaiting approval"],
+              ["wait","Long duyệt 3 lead website; Philip duyệt video trước khi đăng","Long to approve 3 website leads; Philip to approve video before posting"]]],
+    ["Rex",[["done","Comment đủ 5/5 lead container/render kèm mẫu; đề xuất gig website/app 25/12","All 5 container/render leads commented; 25 Dec website/app gig proposal"],
+            ["wait","Chờ phản hồi 5 lead; Long duyệt đề xuất gig website/app + furniture/pet 24/12","Awaiting 5 lead replies; Long to approve gig proposals"]]],
     ["Joy",[["done","Đăng 20/20 bài, join 30/30 group, chào 799k 5/5, 0 CV, không cảnh báo","20/20 posts, 30/30 group joins, 5/5 paid-posting outreach, 0 CVs, no warning"],
-            ["wait","Theo dõi comment/pending + phản hồi 10 khách 799k (23+24/12)","Monitor comments/pending + replies from 10 paid-posting prospects"]]]
+            ["wait","Theo dõi comment/pending + phản hồi khách 799k","Monitor comments/pending + paid-posting replies"]]]
   ]
 };
 let reportPeriod = "daily";
@@ -1768,6 +1773,114 @@ document.getElementById("langToggle").addEventListener("click", ()=>{
   toast(LANG === "en" ? "Language: English" : "Ngôn ngữ: Tiếng Việt");
 });
 applyLanguage();
+</script>
+<script>
+/* ===== Web Push: chuông thông báo duyệt việc (cơ chế Alpha QA Board) =====
+   Điền 2 hằng số dưới sau khi deploy office-push (xem office-push/README.md).
+   Chưa điền thì nút chuông báo cần deploy worker, không đăng ký gì. */
+const OFFICE_PUSH_URL = 'https://office-push.tranchaungoclong.workers.dev';       // vd: 'https://office-push.<tai-khoan>.workers.dev'
+const OFFICE_VAPID_PUBLIC = 'BDzj8MR7HpROa1OVqKsMxWlV2Zn2ChxdXBOzeego8ABIP86wrQGwxMNXD2bhHqgZza-XUBJ4VgFmXF51p1Np95s';   // VAPID_PUBLIC_KEY từ: node office-push/scripts/gen-vapid.mjs
+(function(){
+  var btn = document.getElementById('pushBtn');
+  if (!btn) return;
+  var configured = Boolean(OFFICE_PUSH_URL && OFFICE_VAPID_PUBLIC);
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+  function setBtn(text, cls, title){
+    btn.textContent = text;
+    btn.className = cls || '';
+    if (title) btn.title = title;
+  }
+  function b64urlToBytes(s){
+    var b64 = s.replace(/-/g,'+').replace(/_/g,'/');
+    var pad = b64.length % 4 ? '='.repeat(4 - b64.length % 4) : '';
+    var bin = atob(b64 + pad), out = new Uint8Array(bin.length);
+    for (var i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function post(path, payload){
+    return fetch(OFFICE_PUSH_URL.replace(/\/+$/,'') + path, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if (!r.ok) throw new Error('worker trả ' + r.status);
+      return r.json().catch(function(){ return {}; });
+    });
+  }
+
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    setBtn(isIOS && !standalone ? '🔔 Thêm vào màn hình chính để bật chuông' : '🔔 Trình duyệt không hỗ trợ push', 'warn',
+      isIOS ? 'iOS: mở bằng Safari, Chia sẻ → Thêm vào màn hình chính, rồi mở Philip Office từ icon đó và bấm chuông (iOS 16.4+).'
+            : 'Trình duyệt này không hỗ trợ Web Push.');
+    btn.onclick = function(){ alert(btn.title); };
+    return;
+  }
+
+  var regPromise = navigator.serviceWorker.register('sw.js').catch(function(){ return null; });
+
+  function refresh(){
+    if (!configured) {
+      setBtn('🔔 Chuông: cần deploy worker', 'warn',
+        'Chưa cấu hình OFFICE_PUSH_URL / OFFICE_VAPID_PUBLIC. Deploy office-push theo README rồi điền 2 hằng số đầu script chuông.');
+      return;
+    }
+    if (Notification.permission === 'denied') {
+      setBtn('🔕 Thông báo đang bị chặn', 'warn',
+        'Vào Cài đặt iPhone → Thông báo → Philip Office để cho phép lại.');
+      return;
+    }
+    regPromise.then(function(reg){
+      if (!reg) { setBtn('🔔 Bật thông báo', ''); return; }
+      reg.pushManager.getSubscription().then(function(sub){
+        if (sub && Notification.permission === 'granted')
+          setBtn('🔔 Đã bật thông báo', 'on', 'Máy này sẽ nhận thông báo khi có việc cần duyệt. Bấm để tắt.');
+        else
+          setBtn('🔔 Bật thông báo', '', 'Bật thông báo đẩy về máy này khi có việc cần duyệt.');
+      }).catch(function(){ setBtn('🔔 Bật thông báo', ''); });
+    });
+  }
+
+  btn.onclick = function(){
+    if (!configured) { alert('Chuông chưa cấu hình: cần deploy Cloudflare Worker office-push rồi điền OFFICE_PUSH_URL và OFFICE_VAPID_PUBLIC vào index-mobile.html (xem office-push/README.md).'); return; }
+    if (isIOS && !standalone) { alert('Trên iPhone phải mở Philip Office từ icon ngoài màn hình chính mới bật được thông báo. Safari → Chia sẻ → Thêm vào màn hình chính, rồi mở lại từ icon đó.'); return; }
+    btn.disabled = true;
+    regPromise.then(function(reg){
+      if (!reg) throw new Error('không đăng ký được service worker');
+      return reg.pushManager.getSubscription().then(function(existing){
+        if (existing && Notification.permission === 'granted') {
+          // Đã bật -> bấm nữa là tắt
+          var endpoint = existing.endpoint;
+          return existing.unsubscribe().then(function(){
+            return post('/unsubscribe', {endpoint: endpoint}).catch(function(){});
+          }).then(function(){ setBtn('🔔 Bật thông báo', ''); });
+        }
+        return Notification.requestPermission().then(function(perm){
+          if (perm !== 'granted') throw new Error('chưa được cấp quyền thông báo');
+          return reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: b64urlToBytes(OFFICE_VAPID_PUBLIC)
+          });
+        }).then(function(sub){
+          return post('/subscribe', {subscription: sub.toJSON()});
+        }).then(function(){
+          setBtn('🔔 Đã bật thông báo', 'on', 'Máy này sẽ nhận thông báo khi có việc cần duyệt. Bấm để tắt.');
+        });
+      });
+    }).catch(function(err){
+      alert('Chưa bật được thông báo: ' + (err && err.message ? err.message : err));
+      refresh();
+    }).then(function(){ btn.disabled = false; });
+  };
+
+  // Service worker báo subscription bị xoay -> gửi bản mới lên worker
+  navigator.serviceWorker.addEventListener('message', function(ev){
+    if (configured && ev.data && ev.data.type === 'office-push-resubscribe' && ev.data.subscription)
+      post('/subscribe', {subscription: ev.data.subscription}).catch(function(){});
+  });
+
+  refresh();
+})();
 </script>
 </body>
 </html>
