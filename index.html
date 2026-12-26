@@ -490,7 +490,7 @@ const AGENTS = [
    board:["Tìm xưởng chưa có website","Soạn pitch catalog/landing","Làm template mẫu chào khách"]},
   {id:"rex",   name:"Rex",   color:"#fb923c", skin:"#e8b184", hair:"#2f2f38",
    role:"Số liệu + cải tiến gig, hỗ trợ Philip",
-   room:"rex", desk:[25.0,12.9], scale:1,
+   room:"rex", desk:[23.9,12.9], scale:1,
    board:["Kiểm tra số liệu 4 gig","Đề xuất cải tiến gig/upsell","Gửi số liệu cho Philip Lead"]},
   {id:"hana",  name:"Joy",  color:"#f43f5e", skin:"#f6cfa8", hair:"#1f2937",
    role:"Headhunt CSKH Concentrix: Trung · Nhật · Anh",
@@ -501,14 +501,14 @@ const ROOMS = [
   {id:"iris",  name:"Trading XAUUSD", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
   {id:"piper", name:"Outreach Buyer",     icon:"✉", color:"#f472b6", x:6.8,  y:0,   w:6.4, h:6.8, floor:"#ecdcbe", rug:"#fbd3e6"},
   {id:"kai",   name:"TikTok Affiliate",          icon:"⬡", color:"#a78bfa", x:13.2, y:0,   w:6.6, h:6.8, floor:"#e3d6c2", rug:"#ddd0fb"},
-  {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:8.2, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
+  {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:4.0, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
   {id:"meet",  name:"Headhunt · Joy",    icon:"⌖", color:"#f43f5e", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#fecdd3"},
   {id:"play",  name:"Phòng họp · Giải trí", icon:"▦", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
   {id:"lead",  name:"Ban điều hành · Fiverr", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
   {id:"quinn", name:"Website & Template", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
-  {id:"rex",   name:"Báo cáo",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:5.1, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
+  {id:"rex",   name:"Báo cáo",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:2.7, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
 ];
-const WORLD = {w:34, h:16}; ROOMS.push({id:"quinnfb",name:"Quinn · Facebook Video",icon:"▶",color:"#1877f2",x:28,y:0,w:6,h:6.8,floor:"#e8eefc",rug:"#bfdbfe"},{id:"wc",name:"Phòng vệ sinh",icon:"WC",color:"#38bdf8",x:28,y:9.2,w:6,h:6.8,floor:"#e0f2fe",rug:"#bae6fd"});
+const WORLD = {w:28, h:16}; ROOMS.push({id:"quinnfb",name:"Quinn · Facebook Video",icon:"▶",color:"#1877f2",x:23.8,y:0,w:4.2,h:6.8,floor:"#e8eefc",rug:"#bfdbfe"},{id:"wc",name:"Phòng vệ sinh",icon:"WC",color:"#38bdf8",x:25.6,y:9.2,w:2.4,h:6.8,floor:"#e0f2fe",rug:"#bae6fd"});
 const TV_LINES = [
   "Canh briefs · inbox · orders Fiverr",
   "4 gig đang live — sẵn sàng nhận đơn",
@@ -1211,7 +1211,7 @@ function drawRoomLabels(){
     ctx.restore();
   });
 }
-function drawExpansion(){ box(28.6,.7,4.8,.35,2.2,"#1877f2","#93c5fd");box(29.2,1.15,3.6,.18,1.55,"#0b2a5b","#3b82f6");box(30.3,3.4,1.4,.8,.78,"#e8dcc8");box(30.75,3.55,.5,.45,1.25,"#111827","#f87171");box(29.1,4.6,.28,.28,1.7,"#f8fafc","#fef08a");box(32.7,4.6,.28,.28,1.7,"#f8fafc","#fef08a");box(28.7,5.6,1.1,.7,.55,"#f59e0b"); box(28.7,9.9,1.7,.8,.85,"#f8fafc","#e0f2fe");box(31,9.9,.85,.75,.55,"#ffffff","#bae6fd");box(31,9.75,.85,.22,.95,"#f1f5f9");box(32.5,9.9,.85,.75,.55,"#ffffff","#bae6fd");box(32.5,9.75,.85,.22,.95,"#f1f5f9");box(28.8,12.2,4.2,.25,1.9,"#7dd3fc","#e0f2fe");box(29,13.6,1.4,1.2,.18,"#38bdf8","#bae6fd"); box(20.55,.62,.75,.6,1.5,"#111827","#78350f");box(20.7,.72,.45,.4,1.05,"#374151","#f59e0b");box(25,.6,1.5,.55,1.65,"#7c2d12","#fbbf24");box(25.15,.68,.32,.4,1.25,"#ef4444","#fca5a5");box(25.55,.68,.32,.4,1.25,"#22c55e","#86efac");box(25.95,.68,.32,.4,1.25,"#3b82f6","#93c5fd"); } function drawScene(){
+function drawExpansion(){ box(28.6,.7,4.8,.35,2.2,"#1877f2","#93c5fd");box(29.2,1.15,3.6,.18,1.55,"#0b2a5b","#3b82f6");box(30.3,3.4,1.4,.8,.78,"#e8dcc8");box(30.75,3.55,.5,.45,1.25,"#111827","#f87171");box(29.1,4.6,.28,.28,1.7,"#f8fafc","#fef08a");box(32.7,4.6,.28,.28,1.7,"#f8fafc","#fef08a");box(28.7,5.6,1.1,.7,.55,"#f59e0b"); box(28.7,9.9,1.7,.8,.85,"#f8fafc","#e0f2fe");box(31,9.9,.85,.75,.55,"#ffffff","#bae6fd");box(31,9.75,.85,.22,.95,"#f1f5f9");box(32.5,9.9,.85,.75,.55,"#ffffff","#bae6fd");box(32.5,9.75,.85,.22,.95,"#f1f5f9");box(28.8,12.2,4.2,.25,1.9,"#7dd3fc","#e0f2fe");box(29,13.6,1.4,1.2,.18,"#38bdf8","#bae6fd"); box(20.55,.62,.75,.6,1.5,"#111827","#78350f");box(20.7,.72,.45,.4,1.05,"#374151","#f59e0b");box(25,.6,1.5,.55,1.65,"#7c2d12","#fbbf24");box(25.15,.68,.32,.4,1.25,"#ef4444","#fca5a5");box(25.55,.68,.32,.4,1.25,"#22c55e","#86efac");box(25.95,.68,.32,.4,1.25,"#3b82f6","#93c5fd"); } function drawInside(){box(24.1,.55,3.6,.3,2.1,"#1877f2","#93c5fd");box(24.55,1.0,2.7,.16,1.5,"#0b2a5b","#3b82f6");box(25.15,3.15,1.4,.8,.78,"#e8dcc8");box(25.6,3.3,.5,.45,1.25,"#111827","#f87171");box(24.35,4.65,.28,.28,1.7,"#f8fafc","#fef08a");box(27.25,4.65,.28,.28,1.7,"#f8fafc","#fef08a");box(24.25,5.75,1.15,.65,.55,"#f59e0b");box(25.85,9.65,1.85,.75,.85,"#f8fafc","#e0f2fe");box(26.25,11.05,.85,.8,.55,"#ffffff","#bae6fd");box(26.25,10.9,.85,.2,.95,"#f1f5f9");box(25.85,12.85,1.9,.18,1.85,"#7dd3fc","#e0f2fe");box(26.0,13.75,1.55,1.55,.18,"#38bdf8","#bae6fd");box(20.25,.6,.72,.58,1.5,"#111827","#78350f");box(20.4,.7,.42,.38,1.05,"#374151","#f59e0b");box(22.15,.58,1.35,.52,1.65,"#7c2d12","#fbbf24");box(22.28,.66,.28,.36,1.25,"#ef4444","#fca5a5");box(22.63,.66,.28,.36,1.25,"#22c55e","#86efac");box(22.98,.66,.28,.36,1.25,"#3b82f6","#93c5fd");}function drawScene(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   drawBackground();
   drawPlatform();
@@ -1223,7 +1223,7 @@ function drawExpansion(){ box(28.6,.7,4.8,.35,2.2,"#1877f2","#93c5fd");box(29.2,
   /* nội thất + nhân vật theo độ sâu */
   const items = FURNITURE.map(f=>({d:depthOf(f.x,f.y), fn:f.fn}));
   walkers.forEach(w=> items.push({d:depthOf(w.x,w.y)+.3, fn:()=>{ w._pos = drawPerson(w); }}));
-  items.sort((a,b)=>a.d-b.d).forEach(it=>it.fn());drawExpansion();
+  items.sort((a,b)=>a.d-b.d).forEach(it=>it.fn());drawInside();
   /* board/nameplate: con ở xa vẽ trước, con gần vẽ sau (nằm trên) */
   walkers.filter(w=>w.isAgent && w._pos)
     .sort((a,b)=>depthOf(a.x,a.y)-depthOf(b.x,b.y))
