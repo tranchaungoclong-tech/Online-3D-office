@@ -487,10 +487,10 @@ const AGENTS = [
   {id:"quinn", name:"Quinn", color:"#34d399", skin:"#f6cfa8", hair:"#7c2d12",
    role:"Tìm khách website / template cho nhà máy, xưởng",
    room:"quinn", desk:[19.8,12.9], scale:1,
-   board:["Tìm xưởng chưa có website","Soạn pitch catalog/landing","Làm template mẫu chào khách"]},
+   board:["Video Facebook Quinn Nhà Mình","Content song sinh 15s","Avatar nhà Quinn"]},
   {id:"rex",   name:"Rex",   color:"#fb923c", skin:"#e8b184", hair:"#2f2f38",
    role:"Số liệu + cải tiến gig, hỗ trợ Philip",
-   room:"rex", desk:[23.9,12.9], scale:1,
+   room:"rex", desk:[25.0,12.9], scale:1,
    board:["Kiểm tra số liệu 4 gig","Đề xuất cải tiến gig/upsell","Gửi số liệu cho Philip Lead"]},
   {id:"hana",  name:"Joy",  color:"#f43f5e", skin:"#f6cfa8", hair:"#1f2937",
    role:"Headhunt CSKH Concentrix: Trung · Nhật · Anh",
@@ -501,14 +501,14 @@ const ROOMS = [
   {id:"iris",  name:"Trading XAUUSD", icon:"◎", color:"#22d3ee", x:0,    y:0,   w:6.8, h:6.8, floor:"#e8d9bd", rug:"#bfe9f5"},
   {id:"piper", name:"Outreach Buyer",     icon:"✉", color:"#f472b6", x:6.8,  y:0,   w:6.4, h:6.8, floor:"#ecdcbe", rug:"#fbd3e6"},
   {id:"kai",   name:"TikTok Affiliate",          icon:"⬡", color:"#a78bfa", x:13.2, y:0,   w:6.6, h:6.8, floor:"#e3d6c2", rug:"#ddd0fb"},
-  {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:4.0, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
+  {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:8.2, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
   {id:"meet",  name:"Headhunt · Joy",    icon:"⌖", color:"#f43f5e", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#fecdd3"},
   {id:"play",  name:"Phòng họp · Giải trí", icon:"▦", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
   {id:"lead",  name:"Ban điều hành · Fiverr", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
   {id:"quinn", name:"Website & Template", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
-  {id:"rex",   name:"Báo cáo",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:2.7, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
+  {id:"rex",   name:"Báo cáo",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:5.1, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
 ];
-const WORLD = {w:28, h:16}; ROOMS.push({id:"quinnfb",name:"Quinn · Facebook Video",icon:"▶",color:"#1877f2",x:23.8,y:0,w:4.2,h:6.8,floor:"#e8eefc",rug:"#bfdbfe"},{id:"wc",name:"Phòng vệ sinh",icon:"WC",color:"#38bdf8",x:25.6,y:9.2,w:2.4,h:6.8,floor:"#e0f2fe",rug:"#bae6fd"});
+const WORLD = {w:28, h:16};
 const TV_LINES = [
   "Canh briefs · inbox · orders Fiverr",
   "4 gig đang live — sẵn sàng nhận đơn",
@@ -556,7 +556,7 @@ const AGENT_EN = {
   rex:{role:"Data + gig improvements, supporting Philip",board:["Checking data for 4 gigs","Proposing gig/upsell improvements","Sending data to Philip Lead"]},
   hana:{role:"Concentrix CS headhunting: Chinese · Japanese · English",board:["Posting Chinese JD in HSK groups","Hunting N2/B2 candidates","Reporting comments/CVs daily","Awaiting Long's draft approval"]}
 };
-const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"TikTok Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Meeting Room",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
+const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"TikTok Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Meeting Room",lead:"Executive · Fiverr",quinn:"Facebook Video · Quinn Nhà Mình",rex:"Reporting"};
 const TV_LINES_EN = ["Watching Fiverr briefs · inbox · orders","4 gigs live — ready for the first order","Replying to real clients within package pricing","Blocking HTML-file scams","Reporting to Long at 21:17"];
 const TASKS_EN = [
   ["Philip watches Fiverr every 3 hours — briefs, inbox, orders","Executive"],
@@ -1211,7 +1211,7 @@ function drawRoomLabels(){
     ctx.restore();
   });
 }
-function drawExpansion(){ box(28.6,.7,4.8,.35,2.2,"#1877f2","#93c5fd");box(29.2,1.15,3.6,.18,1.55,"#0b2a5b","#3b82f6");box(30.3,3.4,1.4,.8,.78,"#e8dcc8");box(30.75,3.55,.5,.45,1.25,"#111827","#f87171");box(29.1,4.6,.28,.28,1.7,"#f8fafc","#fef08a");box(32.7,4.6,.28,.28,1.7,"#f8fafc","#fef08a");box(28.7,5.6,1.1,.7,.55,"#f59e0b"); box(28.7,9.9,1.7,.8,.85,"#f8fafc","#e0f2fe");box(31,9.9,.85,.75,.55,"#ffffff","#bae6fd");box(31,9.75,.85,.22,.95,"#f1f5f9");box(32.5,9.9,.85,.75,.55,"#ffffff","#bae6fd");box(32.5,9.75,.85,.22,.95,"#f1f5f9");box(28.8,12.2,4.2,.25,1.9,"#7dd3fc","#e0f2fe");box(29,13.6,1.4,1.2,.18,"#38bdf8","#bae6fd"); box(20.55,.62,.75,.6,1.5,"#111827","#78350f");box(20.7,.72,.45,.4,1.05,"#374151","#f59e0b");box(25,.6,1.5,.55,1.65,"#7c2d12","#fbbf24");box(25.15,.68,.32,.4,1.25,"#ef4444","#fca5a5");box(25.55,.68,.32,.4,1.25,"#22c55e","#86efac");box(25.95,.68,.32,.4,1.25,"#3b82f6","#93c5fd"); } function drawInside(){box(24.1,.55,3.6,.3,2.1,"#1877f2","#93c5fd");box(24.55,1.0,2.7,.16,1.5,"#0b2a5b","#3b82f6");box(25.15,3.15,1.4,.8,.78,"#e8dcc8");box(25.6,3.3,.5,.45,1.25,"#111827","#f87171");box(24.35,4.65,.28,.28,1.7,"#f8fafc","#fef08a");box(27.25,4.65,.28,.28,1.7,"#f8fafc","#fef08a");box(24.25,5.75,1.15,.65,.55,"#f59e0b");box(25.85,9.65,1.85,.75,.85,"#f8fafc","#e0f2fe");box(26.25,11.05,.85,.8,.55,"#ffffff","#bae6fd");box(26.25,10.9,.85,.2,.95,"#f1f5f9");box(25.85,12.85,1.9,.18,1.85,"#7dd3fc","#e0f2fe");box(26.0,13.75,1.55,1.55,.18,"#38bdf8","#bae6fd");box(20.25,.6,.72,.58,1.5,"#111827","#78350f");box(20.4,.7,.42,.38,1.05,"#374151","#f59e0b");box(22.15,.58,1.35,.52,1.65,"#7c2d12","#fbbf24");box(22.28,.66,.28,.36,1.25,"#ef4444","#fca5a5");box(22.63,.66,.28,.36,1.25,"#22c55e","#86efac");box(22.98,.66,.28,.36,1.25,"#3b82f6","#93c5fd");}function drawScene(){
+function drawScene(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   drawBackground();
   drawPlatform();
@@ -1223,7 +1223,7 @@ function drawExpansion(){ box(28.6,.7,4.8,.35,2.2,"#1877f2","#93c5fd");box(29.2,
   /* nội thất + nhân vật theo độ sâu */
   const items = FURNITURE.map(f=>({d:depthOf(f.x,f.y), fn:f.fn}));
   walkers.forEach(w=> items.push({d:depthOf(w.x,w.y)+.3, fn:()=>{ w._pos = drawPerson(w); }}));
-  items.sort((a,b)=>a.d-b.d).forEach(it=>it.fn());drawInside();
+  items.sort((a,b)=>a.d-b.d).forEach(it=>it.fn());
   /* board/nameplate: con ở xa vẽ trước, con gần vẽ sau (nằm trên) */
   walkers.filter(w=>w.isAgent && w._pos)
     .sort((a,b)=>depthOf(a.x,a.y)-depthOf(b.x,b.y))
@@ -1586,12 +1586,12 @@ function apprItemHtml(a){
       '<button type="button" class="btn-revise" data-appr="revise" data-id="'+escHtml(a.id)+'">'+L("Yêu cầu sửa","Request revision")+'</button>' +
       '<button type="button" class="btn-reject" data-appr="rejected" data-id="'+escHtml(a.id)+'">'+L("Từ chối","Reject")+'</button>' : "") +
       '</div>';
-    draftBox = '<pre class="appr-draft'+(open ? " show" : "")+'">'+escHtml(a.draft||a.detail || L("Chưa có nội dung nháp.","No draft content yet."))+'</pre>';
+    draftBox = '<pre class="appr-draft'+(open ? " show" : "")+'">'+escHtml(a.draft || L("Chưa có nội dung nháp.","No draft content yet."))+'</pre>';
   }
   return '<div class="mitem"><div class="mic">'+escHtml((a.agent || "?")[0])+'</div>' +
     '<div class="mtx"><b>'+escHtml(a.title)+'</b>' +
     '<div class="appr-meta">'+escHtml(a.agent)+(a.created ? " · "+escHtml(a.created) : "")+'</div>' +
-    '<p>'+escHtml(a.summary||a.detail||"")+(a.image?'<img src="'+escHtml(a.image)+'" alt="'+escHtml(a.title)+'" style="width:100%;border-radius:10px;margin:6px 0">':"")+'</p>' + link + actions + draftBox + '</div>' + badge + '</div>';
+    '<p>'+escHtml(a.summary)+'</p>' + link + actions + draftBox + '</div>' + badge + '</div>';
 }
 function renderApprovals(){
   /* Mục Long đã bấm Duyệt / Yêu cầu sửa / Từ chối (lưu ở localStorage)
@@ -1689,9 +1689,9 @@ document.addEventListener("keydown", e=>{ if (e.key === "Escape") closePanel(); 
    thì điền rows cho kỳ đó và bỏ cờ empty. Doanh thu chỉ tính tiền đã nhận thật.
    KPI: mỗi cán bộ >= 1.000.000 VNĐ/tháng tiền đã nhận; tháng đầu 22/12/2026-22/01/2027. */
 const REPORT = {
-  updated: "25/12/2026",
+  updated: "26/12/2026",
   periods: [
-    {id:"daily",   vi:"Daily",     en:"Daily",      endVi:"25/12/2026", endEn:"25 Dec 2026", empty:false},
+    {id:"daily",   vi:"Daily",     en:"Daily",      endVi:"26/12/2026", endEn:"26 Dec 2026", empty:false},
     {id:"weekly",  vi:"Weekly",    en:"Weekly",     endVi:"28/12/2026", endEn:"28 Dec 2026", empty:true},
     {id:"monthly", vi:"Monthly",   en:"Monthly",    endVi:"22/01/2027 (kỳ KPI đầu)", endEn:"22 Jan 2027 (first KPI month)", empty:true},
     {id:"quarter", vi:"Quý",       en:"Quarterly",  endVi:"Q1/2027 (31/03/2027)", endEn:"Q1 2027 (31 Mar 2027)", empty:true},
@@ -1700,49 +1700,48 @@ const REPORT = {
   ],
   rows: [
     ["Philip","Lead · canh Fiverr 24/7","Lead · Fiverr watch 24/7",
-     "Check Fiverr 14:52: briefs 0, unread 0, orders 0, không khách thật/lừa đảo mới; 4 gig 166 impressions/0 clicks (container 70, furniture/pet 48, sourcing 36, website 12), earned tháng 12 $0",
-     "Fiverr check 14:52: briefs 0, unread 0, orders 0, no new genuine/scam; 4 gigs 166 impressions/0 clicks, December earnings $0",
+     "Check Fiverr 21:18: briefs 0, unread 0, orders 0, không tin mới từ 14:52; 4 gig 174 impressions/0 clicks (container 72, furniture/pet 52, sourcing 37, website 13), earned tháng 12 $0",
+     "Fiverr check 21:18: briefs 0, unread 0, orders 0, no new messages since 14:52; 4 gigs 174 impressions/0 clicks (container 72, furniture/pet 52, sourcing 37, website 13), December earnings $0",
      "0 brief / 0 khách thật","0","0 đơn",0,0],
     ["Iris","Master Trading XAUUSD","Master Trading XAUUSD",
-     "Exness demo 1.000 USD, đòn bẩy 1:100 đã tạo; thị trường đóng lễ Giáng sinh nên chưa mở được lệnh demo, số dư nguyên 1.000 USD; lọc hình Trần Tú Trình tới 1.065 chart tải về (mới nhất 27/07/2023, đã rà tới 03/10/2023)",
-     "Exness demo USD 1,000 at 1:100 created; Christmas market closure meant no demo order could open, balance unchanged; Tran Tu Trinh collection at 1,065 downloaded charts",
+     "Thứ 7 thị trường đóng, spot đóng băng ~3.636,99 dưới cản 3.640–3.650: WAIT, 0 lệnh demo Exness; kèo chờ phiên mở lại SELL demo 15m khi hồi 3.640–3.650 + engulfing từ chối, TP 3.610/3.595–3.600, SL 3.658",
+     "Saturday market closed, spot frozen ~3,636.99 below 3,640–3,650 resistance: WAIT, 0 Exness demo orders; plan for reopen: 15m demo SELL on a 3,640–3,650 retest with bearish engulfing rejection, TP 3,610/3,595–3,600, SL 3,658",
      "0 lệnh demo","—","0 đơn demo",0,0],
     ["Piper","Buyer chuỗi >100 store","Retail chains >100 stores",
-     "Long duyệt 5 buyer 24/12; form Petco/Primark/Target/Dollar Tree đều kẹt tài khoản/thông tin nên Long bỏ form, chỉ giữ email .eml (Petbarn .eml đã tạo, tổng 8 .eml chờ Long Send); 5 buyer email mới chờ duyệt, KPI hoạt động 22/20",
-     "Long approved the 5 buyers from 24 Dec; supplier forms were blocked so Long dropped forms, email .eml only (8 .eml awaiting Long to send); 5 new email-only buyers awaiting approval, activity KPI 22/20",
-     "0 email đã gửi hôm nay","0","0 đơn",0,0],
+     "5 buyer email mới trình Long duyệt: Kohl's 1.149 store, Burlington 1.330, Macy's 665, Fressnapf/Maxi Zoo 2.964, Pepco 4.015; KPI hoạt động 27/20; 13 .eml đã duyệt vẫn chờ Long bấm Send, chưa gửi buyer nào",
+     "5 new email-only buyers for Long: Kohl's 1,149 stores, Burlington 1,330, Macy's 665, Fressnapf/Maxi Zoo 2,964, Pepco 4,015; activity KPI 27/20; 13 approved .eml still awaiting Long to send, none sent yet",
+     "5 buyer chờ duyệt","0","0 đơn",0,0],
     ["Kai","TikTok Affiliate + render 3D","TikTok Affiliate + 3D renders",
-     "Mẫu render pet bed 3 góc + bảng costing upsell; đã comment chào render 3 xưởng nến (The Chill Aroma, Rọm Handmade, F2F Candles) kèm mẫu; TikTok Long tạm ngưng 13:50 nên không làm/đăng video mới",
-     "Three-angle pet-bed render sample + costing upsell sheet; commented 3 candle workshops with the sample; TikTok paused by Long at 13:50, no new video",
-     "1 mẫu + 3 comment chào","0","0 đơn",0,0],
+     "Mẫu render nội thất ghế mây 3 góc Long đã duyệt qua GitHub Issue #3, gửi kèm chào khách được; portfolio 4 ngách (gốm + nội thất gửi được, nến/pet còn chờ); TikTok vẫn tạm ngưng theo lệnh Long",
+     "Three-angle rattan-chair furniture render approved by Long via GitHub Issue #3, cleared to send with outreach; 4-niche portfolio (ceramic + furniture cleared, candle/pet pending); TikTok still paused by Long",
+     "1 mẫu đã duyệt","0","0 đơn",0,0],
     ["Quinn","Facebook Affiliate/Video + website","Facebook Affiliate/Video + websites",
-     "Page Quinn Nhà Mình đã tạo, Long duyệt nhân vật song sinh + mẫu video 1; 3 lead website mới (VicVic Handi, Bình Minh Gốm Việt, Tiệm Gốm Ung Dung) chờ Long duyệt, chưa gửi; comment cũ 0 phản hồi",
-     "Quinn Nha Minh page created, twin characters and sample video 1 approved by Long; 3 new website leads awaiting approval, not sent; old comments 0 replies",
+     "3 lead website lô V mới chờ Long duyệt: Nấm Pottery (Huế), De'Mabo (Đà Lạt), Dinos Candle (Đà Lạt), chưa gửi; lô U 25/12 cũng còn chờ duyệt; comment cũ 0 phản hồi",
+     "3 new website leads (batch V) awaiting Long: Nam Pottery (Hue), De'Mabo (Da Lat), Dinos Candle (Da Lat), not sent; batch U from 25 Dec also awaiting approval; old comments 0 replies",
      "3 lead chờ duyệt","0","0 đơn",0,0],
     ["Rex","Canh Fiverr + Upwork, săn khách container/render","Fiverr + Upwork watch, container/render client hunt",
-     "5 lead container/render Long duyệt sáng nay đã comment đủ 5/5 kèm mẫu, chưa phản hồi; đề xuất 25/12: sửa thumbnail chữ to + title/tags/FAQ gig website/app (12 impressions thấp nhất, 0 click) chờ Long duyệt",
-     "5 approved container/render leads all commented with samples, no replies yet; 25 Dec proposal: large-text thumbnail + title/tags/FAQ for website/app gig (lowest at 12 impressions, 0 clicks), awaiting Long",
-     "5 comment đã gửi","0","0 đơn",0,0],
+     "5 lead container/render comment 25/12 chưa phản hồi; đề xuất 26/12: thumbnail chữ to làm ảnh chính gig sourcing (37 impressions, 0 click, FAQ/tags đã live từ 23/12 nhưng chưa ra click) chờ Long duyệt",
+     "5 container/render leads commented 25 Dec, no replies yet; 26 Dec proposal: large-text primary thumbnail for the sourcing gig (37 impressions, 0 clicks; FAQ/tags live since 23 Dec but still no clicks), awaiting Long",
+     "0 comment mới","0","0 đơn",0,0],
     ["Joy","Headhunt Concentrix + đăng tuyển hộ","Concentrix headhunting + paid job posting",
-     "Đăng 20/20 bài JD (18 published, 1 pending, 1 chưa xác nhận), join 30/30 group, chào đăng tuyển hộ 799k 5/5 khách mới; 1 ứng viên Quang Lương đã trả lời, 0 CV; không cảnh báo Facebook",
-     "Posted 20/20 JD posts, joined 30/30 groups, 5/5 paid-posting outreach (799k); 1 candidate answered, 0 CVs; no Facebook warning",
-     "20 bài JD + 5 comment","1 comment ứng viên","0 CV",0,0]
+     "Đăng 25/25 bài JD (Long tăng từ 20 lên 25/ngày), join 30/30 group, chào đăng tuyển hộ 799k 5/5 khách mới; 0 comment ứng viên mới, 0 CV, 0 khách chốt; không cảnh báo Facebook ở nhịp 25 bài/ngày",
+     "Posted 25/25 JD posts (Long raised from 20 to 25/day), joined 30/30 groups, 5/5 paid-posting outreach (799k); 0 new candidate comments, 0 CVs, 0 closed clients; no Facebook warning at 25 posts/day",
+     "25 bài JD + 5 comment","0","0 CV",0,0]
   ],
   daily: [
-    ["Philip",[["done","Check Fiverr 14:52: briefs 0, unread 0, orders 0, 166 impressions/0 clicks","Fiverr check 14:52: briefs 0, unread 0, orders 0, 166 impressions/0 clicks"],
-               ["done","Báo cáo cả đội + KPI 25/12","Team + KPI report 25 Dec"]]],
-    ["Iris",[["done","Exness demo 1.000 USD 1:100 đã tạo, thị trường đóng lễ nên chưa vào lệnh","Exness demo USD 1,000 at 1:100 created; holiday closure, no order yet"],
-             ["run","Lọc hình Trần Tú Trình: 1.065 chart tải về, tiếp tục tới hết 2024","Tran Tu Trinh collection: 1,065 charts downloaded, continuing to end-2024"],
-             ["wait","Chờ thị trường mở lại 26/12, chỉ vào demo khi giá còn trong vùng + có phản ứng 5m/15m","Wait for 26 Dec reopen; demo entry only in-zone with 5m/15m reaction"]]],
-    ["Piper",[["done","5 buyer email mới trình Long (KPI hoạt động 22/20); bỏ form theo lệnh Long, giữ .eml","5 new email-only buyers for Long (activity KPI 22/20); forms dropped, .eml only"],
-              ["wait","Long duyệt 5 buyer mới; bấm Send 8 .eml đã duyệt","Long to approve 5 new buyers; send 8 approved .eml files"]]],
-    ["Kai",[["done","Render pet bed 3 góc + costing sheet; comment chào 3 xưởng nến kèm mẫu","Three-angle pet-bed render + costing sheet; 3 candle workshops contacted"],
-            ["wait","TikTok tạm ngưng theo lệnh Long; mẫu pet + nến chờ Long duyệt","TikTok paused by Long; pet and candle samples awaiting approval"]]],
-    ["Quinn",[["done","Page Quinn Nhà Mình đã tạo; nhân vật song sinh + mẫu video 1 được duyệt; 3 lead website mới chờ duyệt","Page created; twin characters + sample video approved; 3 new website leads awaiting approval"],
-              ["wait","Long duyệt 3 lead website; Philip duyệt video trước khi đăng","Long to approve 3 website leads; Philip to approve video before posting"]]],
-    ["Rex",[["done","Comment đủ 5/5 lead container/render kèm mẫu; đề xuất gig website/app 25/12","All 5 container/render leads commented; 25 Dec website/app gig proposal"],
-            ["wait","Chờ phản hồi 5 lead; Long duyệt đề xuất gig website/app + furniture/pet 24/12","Awaiting 5 lead replies; Long to approve gig proposals"]]],
-    ["Joy",[["done","Đăng 20/20 bài, join 30/30 group, chào 799k 5/5, 0 CV, không cảnh báo","20/20 posts, 30/30 group joins, 5/5 paid-posting outreach, 0 CVs, no warning"],
+    ["Philip",[["done","Check Fiverr 21:18: briefs 0, unread 0, orders 0, 174 impressions/0 clicks","Fiverr check 21:18: briefs 0, unread 0, orders 0, 174 impressions/0 clicks"],
+               ["done","Báo cáo cả đội + KPI 26/12","Team + KPI report 26 Dec"]]],
+    ["Iris",[["done","Thị trường đóng cuối tuần: WAIT, 0 lệnh demo; kèo chờ SELL 3.640–3.650 + engulfing từ chối","Weekend closure: WAIT, 0 demo orders; plan SELL 3,640–3,650 with engulfing rejection"],
+             ["wait","Chờ phiên mở lại; sửa vùng TP xanh + trendline 1h trên desk","Wait for reopen; fix green TP zone + 1h trendline on desk"]]],
+    ["Piper",[["done","5 buyer email mới trình Long (Kohl's/Burlington/Macy's/Fressnapf/Pepco), KPI hoạt động 27/20","5 new email-only buyers for Long, activity KPI 27/20"],
+              ["wait","Long duyệt 5 buyer mới; bấm Send 13 .eml đã duyệt","Long to approve 5 new buyers; send 13 approved .eml files"]]],
+    ["Kai",[["done","Render nội thất ghế mây 3 góc được Long duyệt (GitHub Issue #3) + portfolio 4 ngách","Furniture render approved by Long (GitHub Issue #3) + 4-niche portfolio"],
+            ["wait","TikTok tạm ngưng theo lệnh Long; mẫu nến/pet chờ Long duyệt","TikTok paused by Long; candle/pet samples awaiting approval"]]],
+    ["Quinn",[["done","3 lead website lô V chờ duyệt (Nấm Pottery/De'Mabo/Dinos Candle), chưa gửi","3 website leads batch V awaiting approval, not sent"],
+              ["wait","Long duyệt lô U 25/12 + lô V 26/12 từng lô; video Quinn Nhà Mình làm lại đúng nhân vật duyệt cuối","Long to approve batches U and V one by one; Quinn Nha Minh video redo to final characters"]]],
+    ["Rex",[["done","Theo dõi 5 lead container/render (chưa phản hồi); đề xuất 26/12 thumbnail gig sourcing","Monitoring 5 container/render leads (no replies); 26 Dec sourcing-gig thumbnail proposal"],
+            ["wait","Long duyệt đề xuất gig website/app 25/12 + sourcing 26/12","Long to approve website/app (25 Dec) + sourcing (26 Dec) gig proposals"]]],
+    ["Joy",[["done","Đăng 25/25 bài, join 30/30 group, chào 799k 5/5, 0 CV, không cảnh báo","25/25 posts, 30/30 group joins, 5/5 paid-posting outreach, 0 CVs, no warning"],
             ["wait","Theo dõi comment/pending + phản hồi khách 799k","Monitor comments/pending + paid-posting replies"]]]
   ]
 };
