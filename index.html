@@ -503,7 +503,7 @@ const ROOMS = [
   {id:"kai",   name:"TikTok Affiliate",          icon:"⬡", color:"#a78bfa", x:13.2, y:0,   w:6.6, h:6.8, floor:"#e3d6c2", rug:"#ddd0fb"},
   {id:"pantry",name:"Pantry",             icon:"☕", color:"#2dd4bf", x:19.8, y:0,   w:8.2, h:6.8, floor:"#e9dfc9", rug:"#c4f0e6"},
   {id:"meet",  name:"Headhunt · Joy",    icon:"⌖", color:"#f43f5e", x:0,    y:9.2, w:6.2, h:6.8, floor:"#e8d9bd", rug:"#fecdd3"},
-  {id:"play",  name:"Khu giải trí",       icon:"♪", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
+  {id:"play",  name:"Phòng họp · Giải trí", icon:"▦", color:"#e879f9", x:6.2,  y:9.2, w:4.3, h:6.8, floor:"#d9c8e8", rug:"#8b5cf6"},
   {id:"lead",  name:"Ban điều hành · Fiverr", icon:"♛", color:"#fbbf24", x:10.5, y:9.2, w:7.0, h:6.8, floor:"#f0dfba", rug:"#fde68a"},
   {id:"quinn", name:"Website & Template", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
   {id:"rex",   name:"Báo cáo",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:5.1, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
@@ -556,7 +556,7 @@ const AGENT_EN = {
   rex:{role:"Data + gig improvements, supporting Philip",board:["Checking data for 4 gigs","Proposing gig/upsell improvements","Sending data to Philip Lead"]},
   hana:{role:"Concentrix CS headhunting: Chinese · Japanese · English",board:["Posting Chinese JD in HSK groups","Hunting N2/B2 candidates","Reporting comments/CVs daily","Awaiting Long's draft approval"]}
 };
-const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"TikTok Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Play Area",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
+const ROOM_EN = {iris:"XAUUSD Trading Desk",piper:"Buyer Outreach",kai:"TikTok Studio",pantry:"Pantry",meet:"Headhunt · Joy",play:"Meeting Room",lead:"Executive · Fiverr",quinn:"Website & Template",rex:"Reporting"};
 const TV_LINES_EN = ["Watching Fiverr briefs · inbox · orders","4 gigs live — ready for the first order","Replying to real clients within package pricing","Blocking HTML-file scams","Reporting to Long at 21:17"];
 const TASKS_EN = [
   ["Philip watches Fiverr every 3 hours — briefs, inbox, orders","Executive"],
@@ -696,6 +696,9 @@ function deskUnit(x, y, color, flip){
     }
     ctx.restore();
   });
+  box(x+.62, y+.72, .9, .28, .66, "#1f2937", "#475569");             /* bàn phím */
+  for(let kx=0;kx<6;kx++) box(x+.68+kx*.13, y+.78, .09, .16, .69, "#cbd5e1", "#f8fafc");
+  box(x+1.62, y+.72, .16, .24, .68, "#111827", "#374151");           /* chuột */
   box(x+.72, y+1.12, .66, .55, .42, "#334155", "#475569");           /* ghế */
   box(x+.72, y+1.55, .66, .1, .95, "#334155", "#52637a");            /* lưng ghế */
   if (flip) box(x+1.78, y+.55, .24, .24, .78, color);                  /* đèn/chậu nhỏ */
@@ -870,11 +873,16 @@ function buildFurniture(){
   addFurn(3.2, 9.9, joyFacebookTV);
   addFurn(3.0, 1.0, irisTradingTV);
   addFurn(16.2, 1.0, kaiTikTokTV);
-  /* Khu giải trí: bàn bóng bàn + sofa + máy game */
-  addFurn(8.4, 12.6, ()=>{ box(6.9,11.6,2.9,1.6,.72,"#1d7a4f","#25a366");
-    const a=proj(8.35,11.6,.74),b=proj(8.35,13.2,.74);
-    ctx.strokeStyle="#eafff3";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke(); });
-  addFurn(7.6, 15, ()=> sofa(6.7,14.9,2.7,"#8b5cf6"));
+  /* Phòng họp: bàn dài, 8 ghế, màn hình họp; sofa góc giải stress */
+  addFurn(8.35, 12.45, ()=>{ box(6.75,11.55,3.2,1.75,.68,"#7a5c3e","#d9b57f");
+    box(7.0,11.8,2.7,1.25,.72,"#5b4632","#e8cfa0"); });
+  [[6.65,11.25],[7.65,11.25],[8.65,11.25],[9.45,11.25],[6.65,13.55],[7.65,13.55],[8.65,13.55],[9.45,13.55]]
+    .forEach(c=>addFurn(c[0],c[1],()=>{box(c[0],c[1],.58,.5,.42,"#334155","#64748b");box(c[0],c[1]+.42,.58,.09,.9,"#334155","#52637a");}));
+  addFurn(8.35, 9.75, ()=>{ box(6.85,9.55,3.0,.14,1.65,"#172554","#1e3a8a");
+    const a=proj(7.02,9.72,1.52),b=proj(9.68,9.72,1.52),c=proj(9.68,9.72,.55),d=proj(7.02,9.72,.55);
+    poly([a,b,c,d],"#eff6ff"); const e=proj(7.25,9.74,1.28),f=proj(9.45,9.74,1.28);
+    ctx.strokeStyle="#2563eb";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(f[0],f[1]);ctx.stroke(); });
+  addFurn(7.6, 15.35, ()=> sofa(6.7,15.05,2.7,"#8b5cf6"));
   addFurn(10.1, 10.2, ()=>{ box(9.55,9.6,.75,.6,1.55,"#312e81","#4338ca");
     const p=proj(9.62,10.22,1.48),q=proj(10.23,10.22,1.48),q2=proj(10.23,10.22,.95),p2=proj(9.62,10.22,.95);
     poly([p,q,q2,p2],"#67e8f9"); });
@@ -901,17 +909,33 @@ const NPCS = [
   {name:"", color:"#b0657a", skin:"#f6cfa8", hair:"#5b3418", x:21.5,y:4.2, scale:.92},
   {name:"", color:"#5a8a72", skin:"#e8b184", hair:"#2f2f38", x:3.1,y:12.0, scale:.92},
 ];
-/* Không tạo NPC đi lại: chỉ 7 agent, mỗi agent ở đúng bàn phòng mình. */
+/* 7 agent: gõ phím tại bàn, luân phiên Pantry cafe, họp cả đội định kỳ. */
 function roomCenter(id){ const r=ROOMS.find(r=>r.id===id); return [r.x+r.w/2, r.y+r.h/2]; }
+const MEETING_SEATS=[[7.0,11.05],[8.0,11.05],[9.0,11.05],[9.75,12.45],[9.0,13.95],[8.0,13.95],[7.0,13.95]];
+const COFFEE_SPOTS=[[21.2,3.0],[22.1,3.9],[24.8,4.5],[25.7,5.4],[21.0,5.2],[26.2,2.4],[23.4,2.2]];
+function walkerTarget(w){
+  const cycle=simT%72, seed=w._seed||0;
+  if(cycle>=46 && cycle<62) return {key:"meeting",x:MEETING_SEATS[seed][0],y:MEETING_SEATS[seed][1],mode:"meet"};
+  const coffeeStart=14+seed*3.2;
+  if(cycle>=coffeeStart && cycle<coffeeStart+7) return {key:"coffee",x:COFFEE_SPOTS[seed][0],y:COFFEE_SPOTS[seed][1],mode:"coffee"};
+  return {key:"desk",x:w.a.desk[0],y:w.a.desk[1],mode:"sit"};
+}
 function updateWalker(w, dt){
-  /* Agent ngồi tại desk làm việc (gõ phím), chỉ nhích rất ngắn quanh bàn,
-     không đi hành lang / sang phòng khác. Philip ở bàn Lead, Kai ở TikTok Studio. */
-  w.state = "sit";
-  w.path = [];
-  w.phase += dt*7;
-  const seed = w._seed || 0;
-  w.x = w.a.desk[0] + Math.sin(simT*.45 + seed*1.7)*.045;
-  w.y = w.a.desk[1] + Math.cos(simT*.38 + seed*2.3)*.035;
+  const t=walkerTarget(w);
+  if(w._destKey!==t.key){
+    w._destKey=t.key; w._mode=t.mode;
+    w.path=[[w.x,8.0],[t.x,8.0],[t.x,t.y]];
+  }
+  w.phase += dt*(w.path.length?9:8);
+  if(w.path.length){
+    const [tx,ty]=w.path[0], dx=tx-w.x, dy=ty-w.y, dist=Math.hypot(dx,dy), step=dt*2.35;
+    w.state="walk"; w.dir=dx<0?-1:1;
+    if(dist<=step){w.x=tx;w.y=ty;w.path.shift();}
+    else {w.x+=dx/dist*step;w.y+=dy/dist*step;}
+  } else {
+    w.state=w._mode||"sit";
+    if(w.state==="sit"){w.x=t.x+Math.sin(simT*.45+(w._seed||0)*1.7)*.035;w.y=t.y+Math.cos(simT*.38+(w._seed||0)*2.3)*.025;}
+  }
 }
 function roundRectPath(x,y,w,h,r){
   ctx.beginPath();
@@ -921,7 +945,7 @@ function roundRectPath(x,y,w,h,r){
 function drawPerson(w){
   const a = w.a, p = proj(w.x, w.y, 0);
   const u = U*view.zoom*(a.scale||1);
-  const sitting = w.state === "sit";
+  const sitting = w.state === "sit" || w.state === "meet";
   const walking = w.state === "walk" || w.state === "return";
   const bob = walking ? Math.abs(Math.sin(w.phase))*.09*u : (sitting ? Math.sin(w.phase)*.02*u : Math.sin(w.phase)*.03*u);
   const hipY = p[1] - (sitting ? .52 : .78)*u - bob;
@@ -939,18 +963,27 @@ function drawPerson(w){
     ctx.beginPath(); ctx.moveTo(p[0]-.1*u,hipY); ctx.lineTo(p[0]-.13*u,p[1]); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(p[0]+.1*u,hipY); ctx.lineTo(p[0]+.13*u,p[1]); ctx.stroke();
   }
+  if(!sitting){ctx.fillStyle="#111827";ctx.beginPath();ctx.ellipse(p[0]-.14*u,p[1]+.02*u,.16*u,.07*u,0,0,Math.PI*2);ctx.ellipse(p[0]+.14*u,p[1]+.02*u,.16*u,.07*u,0,0,Math.PI*2);ctx.fill();}
   /* thân áo màu agent */
   const torsoH = .62*u, torsoW = .52*u;
   ctx.fillStyle = a.color;
   roundRectPath(p[0]-torsoW/2, hipY-torsoH, torsoW, torsoH+.12*u, .18*u); ctx.fill();
   ctx.fillStyle = "rgba(255,255,255,.22)";
   roundRectPath(p[0]-torsoW/2, hipY-torsoH, torsoW*.42, torsoH+.12*u, .18*u); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.9)";ctx.beginPath();ctx.moveTo(p[0]-.13*u,hipY-torsoH+.02*u);ctx.lineTo(p[0],hipY-torsoH+.22*u);ctx.lineTo(p[0]+.13*u,hipY-torsoH+.02*u);ctx.closePath();ctx.fill();
+  ctx.fillStyle="rgba(15,23,42,.55)";[-.28,-.12,.04].forEach(dy=>{ctx.beginPath();ctx.arc(p[0],hipY+dy*u,.025*u,0,Math.PI*2);ctx.fill();});
   /* tay */
   ctx.strokeStyle = shade(a.color.startsWith("#")?a.color:"#888888", .88); ctx.lineWidth = .14*u;
   if (sitting){
-    const tap = Math.sin(w.phase*1.7)*.05*u, tap2 = Math.cos(w.phase*1.7)*.05*u;
-    ctx.beginPath(); ctx.moveTo(p[0]-.24*u,hipY-.42*u); ctx.lineTo(p[0]-.3*u,hipY-.1*u+tap); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(p[0]+.24*u,hipY-.42*u); ctx.lineTo(p[0]+.3*u,hipY-.1*u+tap2); ctx.stroke();
+    const tap = Math.sin(w.phase*2.4)*.075*u, tap2 = Math.cos(w.phase*2.4)*.075*u;
+    const hx1=p[0]-.34*u, hy1=hipY-.08*u+tap, hx2=p[0]+.34*u, hy2=hipY-.08*u+tap2;
+    ctx.beginPath(); ctx.moveTo(p[0]-.24*u,hipY-.42*u); ctx.lineTo(p[0]-.38*u,hipY-.22*u); ctx.lineTo(hx1,hy1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p[0]+.24*u,hipY-.42*u); ctx.lineTo(p[0]+.38*u,hipY-.22*u); ctx.lineTo(hx2,hy2); ctx.stroke();
+    ctx.strokeStyle=a.skin;ctx.lineWidth=.045*u;
+    for(let f=0;f<4;f++){const off=(f-1.5)*.055*u,ft=Math.sin(w.phase*3.1+f*1.4)*.035*u;
+      ctx.beginPath();ctx.moveTo(hx1+off,hy1);ctx.lineTo(hx1+off*1.25,hy1+.13*u+ft);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(hx2+off,hy2);ctx.lineTo(hx2+off*1.25,hy2+.13*u-ft);ctx.stroke();}
+    ctx.fillStyle=a.skin;ctx.beginPath();ctx.arc(hx1,hy1,.085*u,0,Math.PI*2);ctx.arc(hx2,hy2,.085*u,0,Math.PI*2);ctx.fill();
   } else if (walking){
     const sw = Math.sin(w.phase)*.26*u;
     ctx.beginPath(); ctx.moveTo(p[0]-.26*u,hipY-.45*u); ctx.lineTo(p[0]-.3*u-sw,hipY-.02*u); ctx.stroke();
@@ -958,6 +991,14 @@ function drawPerson(w){
   } else {
     ctx.beginPath(); ctx.moveTo(p[0]-.26*u,hipY-.45*u); ctx.lineTo(p[0]-.32*u,hipY-.02*u); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(p[0]+.26*u,hipY-.45*u); ctx.lineTo(p[0]+.32*u,hipY-.02*u); ctx.stroke();
+  }
+  if(w.state==="coffee"){
+    const cx=p[0]+.38*u, cy=hipY-.34*u+Math.sin(w.phase*.8)*.03*u;
+    ctx.strokeStyle=shade(a.color,.88);ctx.lineWidth=.14*u;ctx.beginPath();ctx.moveTo(p[0]+.26*u,hipY-.45*u);ctx.lineTo(cx,cy);ctx.stroke();
+    ctx.fillStyle="#ffffff";roundRectPath(cx-.09*u,cy-.12*u,.18*u,.22*u,.035*u);ctx.fill();
+    ctx.strokeStyle="#92400e";ctx.lineWidth=.035*u;ctx.beginPath();ctx.arc(cx+.12*u,cy-.01*u,.07*u,-1.2,1.2);ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=.03*u;
+    ctx.beginPath();ctx.moveTo(cx-.04*u,cy-.18*u);ctx.quadraticCurveTo(cx-.1*u,cy-.3*u,cx-.03*u,cy-.4*u);ctx.stroke();
   }
   /* đầu */
   const headY = hipY - torsoH - .3*u;
@@ -968,6 +1009,10 @@ function drawPerson(w){
   ctx.beginPath(); ctx.fillStyle = "#26304a";
   ctx.arc(p[0]-.1*u, headY+.03*u, .035*u, 0, Math.PI*2);
   ctx.arc(p[0]+.1*u, headY+.03*u, .035*u, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle="rgba(120,53,15,.75)";ctx.lineWidth=.035*u;ctx.beginPath();
+  ctx.arc(p[0],headY+.09*u,.11*u,.15*Math.PI,.85*Math.PI);ctx.stroke();
+  ctx.fillStyle="rgba(244,114,182,.35)";ctx.beginPath();
+  ctx.arc(p[0]-.18*u,headY+.1*u,.06*u,0,Math.PI*2);ctx.arc(p[0]+.18*u,headY+.1*u,.06*u,0,Math.PI*2);ctx.fill();
   ctx.restore();
   return {x:p[0], y:headY-.42*u, u};
 }
@@ -1144,7 +1189,9 @@ function drawRoomLabels(){
     ctx.restore();
   });
   /* chip trạng thái nổi kiểu ảnh mẫu */
+  const cycle=simT%72;
   const chips = [
+    {x:8.35, y:8.7, z:2.55, text:(cycle>=46&&cycle<62)?"▦ Đang họp cả đội":"▦ Phòng họp · họp định kỳ", color:"#e879f9"},
     {x:14, y:9.0, z:2.5, text:"♛ Trưởng phòng · Philip Lead", color:"#fbbf24"},
     {x:24.4, y:6.6, z:2.3, text:"▤ Bạn duyệt · 2", color:"#a78bfa"},
     {x:19.6, y:15.9, z:1.5, text:"✓ Xong hôm nay · 4 gig live", color:"#34d399"},
