@@ -508,7 +508,7 @@ const ROOMS = [
   {id:"quinn", name:"Website & Template", icon:"▣", color:"#34d399", x:17.5, y:9.2, w:5.4, h:6.8, floor:"#e6dabf", rug:"#bbf0d8"},
   {id:"rex",   name:"Báo cáo",            icon:"▤", color:"#fb923c", x:22.9, y:9.2, w:5.1, h:6.8, floor:"#ead9bd", rug:"#fed7aa"},
 ];
-const WORLD = {w:28, h:16};
+const WORLD = {w:34, h:16}; ROOMS.push({id:"quinnfb",name:"Quinn · Facebook Video",icon:"▶",color:"#1877f2",x:28,y:0,w:6,h:6.8,floor:"#e8eefc",rug:"#bfdbfe"},{id:"wc",name:"Phòng vệ sinh",icon:"WC",color:"#38bdf8",x:28,y:9.2,w:6,h:6.8,floor:"#e0f2fe",rug:"#bae6fd"});
 const TV_LINES = [
   "Canh briefs · inbox · orders Fiverr",
   "4 gig đang live — sẵn sàng nhận đơn",
@@ -1211,7 +1211,7 @@ function drawRoomLabels(){
     ctx.restore();
   });
 }
-function drawScene(){
+function drawExpansion(){ box(28.6,.7,4.8,.35,2.2,"#1877f2","#93c5fd");box(29.2,1.15,3.6,.18,1.55,"#0b2a5b","#3b82f6");box(30.3,3.4,1.4,.8,.78,"#e8dcc8");box(30.75,3.55,.5,.45,1.25,"#111827","#f87171");box(29.1,4.6,.28,.28,1.7,"#f8fafc","#fef08a");box(32.7,4.6,.28,.28,1.7,"#f8fafc","#fef08a");box(28.7,5.6,1.1,.7,.55,"#f59e0b"); box(28.7,9.9,1.7,.8,.85,"#f8fafc","#e0f2fe");box(31,9.9,.85,.75,.55,"#ffffff","#bae6fd");box(31,9.75,.85,.22,.95,"#f1f5f9");box(32.5,9.9,.85,.75,.55,"#ffffff","#bae6fd");box(32.5,9.75,.85,.22,.95,"#f1f5f9");box(28.8,12.2,4.2,.25,1.9,"#7dd3fc","#e0f2fe");box(29,13.6,1.4,1.2,.18,"#38bdf8","#bae6fd"); box(20.55,.62,.75,.6,1.5,"#111827","#78350f");box(20.7,.72,.45,.4,1.05,"#374151","#f59e0b");box(25,.6,1.5,.55,1.65,"#7c2d12","#fbbf24");box(25.15,.68,.32,.4,1.25,"#ef4444","#fca5a5");box(25.55,.68,.32,.4,1.25,"#22c55e","#86efac");box(25.95,.68,.32,.4,1.25,"#3b82f6","#93c5fd"); } function drawScene(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   drawBackground();
   drawPlatform();
@@ -1223,7 +1223,7 @@ function drawScene(){
   /* nội thất + nhân vật theo độ sâu */
   const items = FURNITURE.map(f=>({d:depthOf(f.x,f.y), fn:f.fn}));
   walkers.forEach(w=> items.push({d:depthOf(w.x,w.y)+.3, fn:()=>{ w._pos = drawPerson(w); }}));
-  items.sort((a,b)=>a.d-b.d).forEach(it=>it.fn());
+  items.sort((a,b)=>a.d-b.d).forEach(it=>it.fn());drawExpansion();
   /* board/nameplate: con ở xa vẽ trước, con gần vẽ sau (nằm trên) */
   walkers.filter(w=>w.isAgent && w._pos)
     .sort((a,b)=>depthOf(a.x,a.y)-depthOf(b.x,b.y))
@@ -1586,12 +1586,12 @@ function apprItemHtml(a){
       '<button type="button" class="btn-revise" data-appr="revise" data-id="'+escHtml(a.id)+'">'+L("Yêu cầu sửa","Request revision")+'</button>' +
       '<button type="button" class="btn-reject" data-appr="rejected" data-id="'+escHtml(a.id)+'">'+L("Từ chối","Reject")+'</button>' : "") +
       '</div>';
-    draftBox = '<pre class="appr-draft'+(open ? " show" : "")+'">'+escHtml(a.draft || L("Chưa có nội dung nháp.","No draft content yet."))+'</pre>';
+    draftBox = '<pre class="appr-draft'+(open ? " show" : "")+'">'+escHtml(a.draft||a.detail || L("Chưa có nội dung nháp.","No draft content yet."))+'</pre>';
   }
   return '<div class="mitem"><div class="mic">'+escHtml((a.agent || "?")[0])+'</div>' +
     '<div class="mtx"><b>'+escHtml(a.title)+'</b>' +
     '<div class="appr-meta">'+escHtml(a.agent)+(a.created ? " · "+escHtml(a.created) : "")+'</div>' +
-    '<p>'+escHtml(a.summary)+'</p>' + link + actions + draftBox + '</div>' + badge + '</div>';
+    '<p>'+escHtml(a.summary||a.detail||"")+(a.image?'<img src="'+escHtml(a.image)+'" alt="'+escHtml(a.title)+'" style="width:100%;border-radius:10px;margin:6px 0">':"")+'</p>' + link + actions + draftBox + '</div>' + badge + '</div>';
 }
 function renderApprovals(){
   /* Mục Long đã bấm Duyệt / Yêu cầu sửa / Từ chối (lưu ở localStorage)
