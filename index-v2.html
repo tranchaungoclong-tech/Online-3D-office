@@ -2,7 +2,13 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Philip Office">
+<meta name="description" content="Văn phòng AI 3D của đội agent Long — xem việc đang chạy, việc chờ duyệt và báo cáo cả đội.">
 <title>Văn phòng AI — Đội agent của Long</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +67,7 @@
     background:radial-gradient(120% 130% at 50% 0%,#0d1a3d 0%,#070f24 55%,#04070f 100%);
     box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(160,200,255,.14)
   }
-  canvas#scene{display:block;width:100%;aspect-ratio:2.18/1;min-height:340px;cursor:grab;touch-action:none}
+  canvas#scene{display:block;width:100%;height:min(72svh,760px);min-height:420px;cursor:grab;touch-action:none}
   canvas#scene:active{cursor:grabbing}
   .hint-chip{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;color:#c7d5f2;background:rgba(6,12,28,.78);border:1px solid var(--line);backdrop-filter:blur(6px);pointer-events:none}
   .hint-chip b{color:var(--cyan)}
@@ -264,20 +270,37 @@
     .board-col:nth-child(3){border-left:0;padding-left:0}
   }
   @media(max-width:760px){
-    body{padding:12px 10px 18px}
-    .brand{min-width:0}.brand h1{font-size:20px}
+    body{padding:8px 6px calc(18px + env(safe-area-inset-bottom))}
+    header{gap:8px}
+    .brand{min-width:0;flex:1}.brand h1{font-size:19px}.brand p{font-size:11.5px}
+    .brand .logo{width:38px;height:38px}
     nav.tabs{order:3;width:100%;justify-content:center}
-    nav.tabs button{padding:8px 13px;font-size:13px}
-    .stats{margin-left:0;width:100%}
-    .stat{flex:1;min-width:0;padding:8px 10px}.stat b{font-size:18px}
-    canvas#scene{aspect-ratio:1.35/1;min-height:300px}
+    nav.tabs button{padding:9px 12px;font-size:13px;flex:1}
+    .stats{margin-left:0;width:100%;gap:6px}
+    .stat{flex:1;min-width:0;padding:8px 8px;gap:7px}.stat b{font-size:17px}
+    .stat .ic{width:30px;height:30px;font-size:14px}.stat small{font-size:10.5px}
+    .stat .chev{display:none}
+    /* Office chiếm gần trọn màn hình điện thoại, phóng to sẵn */
+    main{margin-top:8px}
+    .stage-wrap{border-radius:14px}
+    canvas#scene{height:62svh;min-height:430px}
+    .live-chip{top:10px;left:10px;font-size:11.5px;padding:6px 10px}
+    .controls{right:10px;top:auto;bottom:12px;transform:none;flex-direction:row;gap:6px}
+    .controls button{width:48px;height:48px;font-size:19px;border-radius:14px}
+    .hint-chip{display:block;left:10px;bottom:70px;font-size:11px;padding:6px 10px;max-width:62%}
+    .board{padding:14px 12px}
     .board-grid{grid-template-columns:1fr}
     .board-col{padding-right:0}
     .board-col + .board-col{border-left:0;padding-left:0}
-    .controls{gap:5px}.controls button{width:34px;height:34px;font-size:15px}
-    .hint-chip{display:none}
+    .report{padding:14px 12px}
+    .filters button{padding:10px 14px}
     .timeline{right:14px}
   }
+  @media(max-width:760px) and (orientation:landscape){
+    canvas#scene{height:86svh;min-height:340px}
+  }
+  .stage-wrap:fullscreen canvas#scene{height:100svh;min-height:100svh}
+  .stage-wrap:-webkit-full-screen canvas#scene{height:100svh;min-height:100svh}
   @media(prefers-reduced-motion:reduce){
     .dots i,.live-chip i,.ava::after{animation:none}
   }
@@ -425,7 +448,7 @@ const I18N = {
     runTitle:"Xem 7 agent đang chạy",waitTitle:"Xem việc chờ Long duyệt",doneTitle:"Xem việc đã hoàn thành hôm nay",
     liveText:"· 7 agent đang làm việc",playTitle:"Tạm dừng / chạy tiếp",rotLTitle:"Xoay văn phòng sang trái",rotRTitle:"Xoay văn phòng sang phải",
     zoomInTitle:"Phóng to",zoomOutTitle:"Thu nhỏ",resetTitle:"Về toàn cảnh",fullTitle:"Toàn màn hình",closeTitle:"Đóng (Esc)",
-    hint:"<b>Kéo ngang</b> để xoay 3D · kéo dọc nghiêng góc · lăn chuột zoom",
+    hint:"<b>Chụm 2 ngón</b> phóng to · kéo để di chuyển · chạm đúp phóng/thu",
     boardTitle:"Bảng việc cả đội <span>· 1 trang duy nhất</span>",sumRun:"● 7 agent đang chạy",empHead:"Nhân viên đang chạy · 7/7",
     taskHead:"Việc nổi bật hôm nay",barHead:"Hiệu suất theo phòng",
     footer:"Đội agent của Long · Philip Lead canh Fiverr 24/7 · Joy headhunt Concentrix · Philip Lead báo cáo cả đội 21:17 mỗi ngày",
@@ -440,7 +463,7 @@ const I18N = {
     runTitle:"View the 7 running agents",waitTitle:"View items awaiting Long's approval",doneTitle:"View today's completed work",
     liveText:"· 7 agents working",playTitle:"Pause / resume",rotLTitle:"Rotate office left",rotRTitle:"Rotate office right",
     zoomInTitle:"Zoom in",zoomOutTitle:"Zoom out",resetTitle:"Reset view",fullTitle:"Full screen",closeTitle:"Close (Esc)",
-    hint:"<b>Drag sideways</b> to rotate in 3D · drag vertically to tilt · scroll to zoom",
+    hint:"<b>Pinch</b> to zoom · drag to pan · double-tap to zoom in/out",
     boardTitle:"Team task board <span>· one page only</span>",sumRun:"● 7 agents running",empHead:"Agents running · 7/7",
     taskHead:"Today's highlights",barHead:"Performance by room",
     footer:"Long's agent team · Philip Lead watches Fiverr 24/7 · Joy runs Concentrix headhunting · Philip Lead reports daily at 21:17",
@@ -464,7 +487,7 @@ const DONE_TODAY_COUNT = 15; /* 4 gig + 4 comment Iris + 2 bài Joy + 3 group jo
    bảng và không hiện lại khi tải lại trang. Trang tĩnh không tự gửi về Muse,
    nút bấm copy câu lệnh để Long dán vào chat Muse. Lưu ý: trong draft tránh
    chuỗi đóng thẻ script. */
-const APPROVALS = [ {id:"piper-20261227-williams-sonoma", agent:"Piper", title:"Piper 27/12 — Williams-Sonoma (506 store)", status:"pending", summary:"Buyer chuỗi >100 store mới: đã thẩm định + soạn nguyên văn email, CHƯA gửi. Chờ Long duyệt buyer này. KPI hoạt động Piper 32/20, doanh thu đã nhận 0 VNĐ. Contact/email nguyên văn ở file nội bộ, không đăng repo công khai.", draft:"Nguyên văn email ở file nội bộ (không đăng repo công khai).", created:"27/12/2026"}, {id:"piper-20261227-rusta", agent:"Piper", title:"Piper 27/12 — Rusta (239 store)", status:"pending", summary:"Buyer chuỗi >100 store mới: đã thẩm định + soạn nguyên văn email, CHƯA gửi. Chờ Long duyệt buyer này. Contact/email nguyên văn ở file nội bộ, không đăng repo công khai.", draft:"Nguyên văn email ở file nội bộ (không đăng repo công khai).", created:"27/12/2026"}, {id:"piper-20261227-tokmanni", agent:"Piper", title:"Piper 27/12 — Tokmanni (392 store)", status:"pending", summary:"Buyer chuỗi >100 store mới: đã thẩm định + soạn nguyên văn email, CHƯA gửi. Chờ Long duyệt buyer này. Contact/email nguyên văn ở file nội bộ, không đăng repo công khai.", draft:"Nguyên văn email ở file nội bộ (không đăng repo công khai).", created:"27/12/2026"}, {id:"piper-20261227-dollar-general", agent:"Piper", title:"Piper 27/12 — Dollar General (20.746 store)", status:"pending", summary:"Buyer chuỗi >100 store mới: đã thẩm định + soạn nguyên văn email, CHƯA gửi. Chờ Long duyệt buyer này. Contact/email nguyên văn ở file nội bộ, không đăng repo công khai.", draft:"Nguyên văn email ở file nội bộ (không đăng repo công khai).", created:"27/12/2026"}, {id:"piper-20261227-ross-stores", agent:"Piper", title:"Piper 27/12 — Ross Stores (2.267 store)", status:"pending", summary:"Buyer chuỗi >100 store mới: đã thẩm định + soạn nguyên văn email, CHƯA gửi. Chờ Long duyệt buyer này. 18 file .eml cũ vẫn chờ Long bấm Send; bảng contact hôm nay 23 dòng (nội bộ); loại bankrupt Poundland, DEPOT/Gries Deco.", draft:"Nguyên văn email ở file nội bộ (không đăng repo công khai).", created:"27/12/2026"} ];
+const APPROVALS = [  {id:"piper-20261227-williams-sonoma", agent:"Piper", title:"Piper 27/12 — Williams-Sonoma (506 store)", status:"pending", summary:"Buyer chuỗi >100 store mới: đã thẩm định + soạn nguyên văn email, CHƯA gửi. Chờ Long duyệt buyer này. KPI hoạt động Piper 32/20, doanh thu đã nhận 0 VNĐ. Contact/email nguyên văn ở file nội bộ, không đăng repo công khai.", draft:"Nguyên văn email ở file nội bộ (không đăng repo công khai).", created:"27/12/2026"},  {id:"piper-20261227-rusta", agent:"Piper", title:"Piper 27/12 — Rusta (239 store)", status:"pending", summary:"Buyer chuỗi >100 store mới: đã thẩm định + soạn nguyên văn email, CHƯA gửi. Chờ Long duyệt buyer này. Contact/email nguyên văn ở file nội bộ, không đăng repo công khai.", draft:"Nguyên văn email ở file nội bộ (không đăng repo công khai).", created:"27/12/2026"},  {id:"piper-20261227-tokmanni", agent:"Piper", title:"Piper 27/12 — Tokmanni (392 store)", status:"pending", summary:"Buyer chuỗi >100 store mới: đã thẩm định + soạn nguyên văn email, CHƯA gửi. Chờ Long duyệt buyer này. Contact/email nguyên văn ở file nội bộ, không đăng repo công khai.", draft:"Nguyên văn email ở file nội bộ (không đăng repo công khai).", created:"27/12/2026"},  {id:"piper-20261227-dollar-general", agent:"Piper", title:"Piper 27/12 — Dollar General (20.746 store)", status:"pending", summary:"Buyer chuỗi >100 store mới: đã thẩm định + soạn nguyên văn email, CHƯA gửi. Chờ Long duyệt buyer này. Contact/email nguyên văn ở file nội bộ, không đăng repo công khai.", draft:"Nguyên văn email ở file nội bộ (không đăng repo công khai).", created:"27/12/2026"},  {id:"piper-20261227-ross-stores", agent:"Piper", title:"Piper 27/12 — Ross Stores (2.267 store)", status:"pending", summary:"Buyer chuỗi >100 store mới: đã thẩm định + soạn nguyên văn email, CHƯA gửi. Chờ Long duyệt buyer này. 18 file .eml cũ vẫn chờ Long bấm Send; bảng contact hôm nay 23 dòng (nội bộ); loại bankrupt Poundland, DEPOT/Gries Deco.", draft:"Nguyên văn email ở file nội bộ (không đăng repo công khai).", created:"27/12/2026"} ];
 
 /* ================= Dữ liệu đội ================= */
 const AGENTS = [
@@ -582,7 +605,9 @@ let W = 0, H = 0, DPR = 1, U = 20;
 const AZ0 = Math.PI/4, PITCH0 = Math.SQRT1_2;           /* góc isometric mặc định */
 const AZ_MIN = AZ0 - 1.4, AZ_MAX = AZ0 + 1.4;           /* xoay ±80° quanh góc mặc định */
 const PITCH_MIN = .38, PITCH_MAX = .95;
-const view = {zoom:1, panX:0, panY:0, tZoom:1, tPanX:0, tPanY:0,
+const BASE_ZOOM = window.matchMedia("(max-width:760px)").matches ? 1.35 : 1;
+const ZOOM_MIN = .65, ZOOM_MAX = 4;
+const view = {zoom:BASE_ZOOM, panX:0, panY:0, tZoom:BASE_ZOOM, tPanX:0, tPanY:0,
               az:AZ0, pitch:PITCH0, tAz:AZ0, tPitch:PITCH0};
 let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let showRoutes = false, selectedRoom = null, simT = 0;
@@ -592,7 +617,7 @@ function resize(){
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = r.width; H = r.height;
   canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
-  U = Math.min(W / 47, H / 25.5);
+  U = Math.min(W / 45, H / 23.5);
 }
 new ResizeObserver(resize).observe(canvas);
 resize();
@@ -1263,9 +1288,9 @@ function focusRoom(id){
   view.tAz = AZ0; view.tPitch = PITCH0;   /* về góc mặc định để zoom đúng phòng */
   document.querySelectorAll("#filters button").forEach(b=>
     b.classList.toggle("active", b.dataset.room === selectedFilter));
-  if (!id){ view.tZoom = 1; view.tPanX = 0; view.tPanY = 0; return; }
+  if (!id){ view.tZoom = BASE_ZOOM; view.tPanX = 0; view.tPanY = 0; return; }
   const r = ROOMS.find(r=>r.id===id);
-  view.tZoom = 1.55;
+  view.tZoom = Math.max(1.55, BASE_ZOOM*1.35);
   /* đưa tâm phòng về giữa khung hình */
   const rx = r.x+r.w/2, ry = r.y+r.h/2;
   view.tPanX = -(((rx-ry) - (WORLD.w-WORLD.h)/2) * U * view.tZoom);
@@ -1313,11 +1338,11 @@ btnPlay.addEventListener("click", ()=>{
   toast(playing ? t("teamRunning") : t("pausedVisual"));
 });
 document.getElementById("btnZoomIn").addEventListener("click", ()=>{
-  view.tZoom = Math.min(2.4, view.tZoom*1.22);
+  view.tZoom = Math.min(ZOOM_MAX, view.tZoom*1.3);
 });
 document.getElementById("btnZoomOut").addEventListener("click", ()=>{
-  view.tZoom = Math.max(.72, view.tZoom/1.22);
-  if (view.tZoom <= 1.01){ view.tPanX = 0; view.tPanY = 0; }
+  view.tZoom = Math.max(ZOOM_MIN, view.tZoom/1.3);
+  if (view.tZoom <= BASE_ZOOM*1.01){ view.tPanX = 0; view.tPanY = 0; }
 });
 document.getElementById("btnReset").addEventListener("click", ()=>{
   selectedFilter = "all"; focusRoom(null); renderFilters(); toast(t("resetToast"));
@@ -1337,13 +1362,19 @@ document.getElementById("btnFull").addEventListener("click", ()=>{
 /* Kéo để xoay 3D: ngang = xoay quanh trục đứng, dọc = nghiêng góc nhìn.
    Cảm ứng: 1 ngón xoay, 2 ngón chụm/mở để zoom. */
 const pointers = new Map();
-let pinchDist = 0;
+let pinchDist = 0, pinchMid = null, lastTap = 0, lastTapPos = null;
+function clampPan(){
+  const mx = W*.75, my = H*.75;
+  view.tPanX = Math.max(-mx, Math.min(mx, view.tPanX));
+  view.tPanY = Math.max(-my, Math.min(my, view.tPanY));
+}
 canvas.addEventListener("pointerdown", e=>{
   pointers.set(e.pointerId, [e.clientX, e.clientY]);
-  canvas.setPointerCapture(e.pointerId);
+  try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
   if (pointers.size === 2){
     const pts = [...pointers.values()];
     pinchDist = Math.hypot(pts[0][0]-pts[1][0], pts[0][1]-pts[1][1]);
+    pinchMid = [(pts[0][0]+pts[1][0])/2, (pts[0][1]+pts[1][1])/2];
   }
 });
 canvas.addEventListener("pointermove", e=>{
@@ -1353,21 +1384,49 @@ canvas.addEventListener("pointermove", e=>{
   if (pointers.size === 2){
     const pts = [...pointers.values()];
     const d = Math.hypot(pts[0][0]-pts[1][0], pts[0][1]-pts[1][1]);
+    const mid = [(pts[0][0]+pts[1][0])/2, (pts[0][1]+pts[1][1])/2];
     if (pinchDist > 0)
-      view.tZoom = Math.max(.72, Math.min(2.4, view.tZoom * d/pinchDist));
-    pinchDist = d;
+      view.tZoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, view.tZoom * d/pinchDist));
+    if (pinchMid){ view.tPanX += mid[0]-pinchMid[0]; view.tPanY += mid[1]-pinchMid[1]; clampPan(); }
+    pinchDist = d; pinchMid = mid;
     return;
   }
   const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
-  view.tAz = Math.max(AZ_MIN, Math.min(AZ_MAX, view.tAz + dx*.0052));
-  view.tPitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, view.tPitch + dy*.0016));
+  if (view.tZoom > BASE_ZOOM*1.08 || e.pointerType === "touch"){
+    /* Đang phóng to (hoặc chạm điện thoại): kéo để di chuyển office */
+    view.tPanX += dx; view.tPanY += dy; clampPan();
+  } else {
+    view.tAz = Math.max(AZ_MIN, Math.min(AZ_MAX, view.tAz + dx*.0052));
+    view.tPitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, view.tPitch + dy*.0016));
+  }
 });
-function endPointer(e){ pointers.delete(e.pointerId); pinchDist = 0; }
+function endPointer(e){
+  const wasSingle = pointers.size === 1 && pointers.has(e.pointerId);
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2){ pinchDist = 0; pinchMid = null; }
+  /* Chạm đúp: phóng vào điểm chạm / thu về toàn cảnh */
+  if (wasSingle && e.type === "pointerup"){
+    const now = performance.now();
+    if (now - lastTap < 320 && lastTapPos &&
+        Math.hypot(e.clientX-lastTapPos[0], e.clientY-lastTapPos[1]) < 40){
+      const r = canvas.getBoundingClientRect();
+      if (view.tZoom > BASE_ZOOM*1.25){
+        view.tZoom = BASE_ZOOM; view.tPanX = 0; view.tPanY = 0;
+      } else {
+        view.tZoom = Math.min(ZOOM_MAX, BASE_ZOOM*2.1);
+        view.tPanX = (W/2 - (e.clientX-r.left)) * .9;
+        view.tPanY = (H/2 - (e.clientY-r.top)) * .9;
+        clampPan();
+      }
+      lastTap = 0; lastTapPos = null;
+    } else { lastTap = now; lastTapPos = [e.clientX, e.clientY]; }
+  }
+}
 canvas.addEventListener("pointerup", endPointer);
 canvas.addEventListener("pointercancel", endPointer);
 canvas.addEventListener("wheel", e=>{
   e.preventDefault();
-  view.tZoom = Math.max(.72, Math.min(2.4, view.tZoom * (e.deltaY < 0 ? 1.09 : .92)));
+  view.tZoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, view.tZoom * (e.deltaY < 0 ? 1.09 : .92)));
 }, {passive:false});
 
 /* Tab trên cùng */

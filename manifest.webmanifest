@@ -1,21 +1,16 @@
 {
  "name": "Philip Office — Đội agent của Long",
  "short_name": "Philip Office",
- "start_url": ".",
+ "description": "Văn phòng AI 3D: việc đang chạy, việc chờ duyệt, báo cáo cả đội.",
+ "lang": "vi",
+ "start_url": "./index.html",
+ "scope": "./",
  "display": "standalone",
+ "orientation": "any",
  "background_color": "#050914",
  "theme_color": "#050914",
  "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any maskable"
-  }
+  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
  ]
 }
