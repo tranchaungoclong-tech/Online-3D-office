@@ -3,7 +3,7 @@
    + push -> showNotification, bấm thông báo mở văn phòng. */
 'use strict';
 
-var CACHE = 'philip-office-v3-zoomfix';
+var CACHE = 'philip-office-v4-20261227';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
