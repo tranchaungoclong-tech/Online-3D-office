@@ -69,7 +69,7 @@
   }
   canvas#scene{display:block;width:100%;height:min(72svh,760px);min-height:420px;cursor:grab;touch-action:none}
   canvas#scene:active{cursor:grabbing}
-  .hint-chip{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;color:#c7d5f2;background:rgba(6,12,28,.78);border:1px solid var(--line);backdrop-filter:blur(6px);pointer-events:none}
+  .hint-chip{z-index:5;position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;color:#c7d5f2;background:rgba(6,12,28,.78);border:1px solid var(--line);backdrop-filter:blur(6px);pointer-events:none}
   .hint-chip b{color:var(--cyan)}
   .live-chip{
     position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;
@@ -91,15 +91,17 @@
     0%,60%,100%{opacity:.28;transform:translateY(0) scale(.82)}
     30%{opacity:1;transform:translateY(-3.5px) scale(1.18);box-shadow:0 0 8px currentColor}
   }
-  .controls{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+  .controls{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:40;pointer-events:auto}
   .controls button{
-    width:42px;height:42px;border-radius:12px;font-size:17px;color:#dbe7ff;
-    background:rgba(10,18,38,.85);border:1px solid var(--line);backdrop-filter:blur(6px);transition:.2s
+    width:42px;height:42px;border-radius:12px;font-size:17px;color:#dbe7ff;position:relative;z-index:41;
+    background:rgba(10,18,38,.92);border:1px solid var(--line);backdrop-filter:blur(6px);transition:.2s;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none
   }
+  .controls button:active{transform:scale(.94);border-color:rgba(34,211,238,.85);color:#fff}
   .controls button:hover{border-color:rgba(34,211,238,.6);color:#fff;box-shadow:0 0 14px rgba(34,211,238,.35)}
   .zoom-pct{min-width:52px;text-align:center;font-size:12.5px;font-weight:800;color:#dbe7ff;background:rgba(10,18,38,.85);border:1px solid var(--line);border-radius:12px;padding:9px 4px;backdrop-filter:blur(6px)}
   .timeline{
-    position:absolute;left:14px;right:70px;bottom:14px;display:none;gap:8px;flex-wrap:wrap;
+    z-index:6;position:absolute;left:14px;right:70px;bottom:14px;display:none;gap:8px;flex-wrap:wrap;
     padding:12px 14px;border-radius:14px;background:rgba(6,12,28,.86);
     border:1px solid var(--line);backdrop-filter:blur(8px)
   }
@@ -108,7 +110,7 @@
   .timeline b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
   .timeline b i{font-style:normal;margin-right:6px}
   .toast{
-    position:absolute;left:50%;bottom:16px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    z-index:7;position:absolute;left:50%;bottom:16px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
     padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap;
     background:rgba(8,15,34,.92);border:1px solid rgba(34,211,238,.5);transition:.35s;max-width:92%;
     overflow:hidden;text-overflow:ellipsis
@@ -286,12 +288,12 @@
     .stage-wrap{border-radius:14px}
     canvas#scene{height:62svh;min-height:430px}
     .live-chip{top:10px;left:10px;font-size:11.5px;padding:6px 10px}
-    .controls{right:10px;top:auto;bottom:12px;transform:none;flex-direction:row;gap:6px;align-items:center}
-    .controls button{width:48px;height:48px;font-size:19px;border-radius:14px;flex:none}
-    /* Điện thoại: ẩn nút xoay (1 ngón kéo là di chuyển) để hàng nút không tràn màn hình, nút zoom luôn bấm được */
-    #btnRotL,#btnRotR{display:none}
+    /* Cột nút dọc bên phải, giữa chiều cao office: tránh thanh trình duyệt/home indicator ở đáy đè nút */
+    .controls{right:8px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:5px;align-items:center;z-index:40}
+    .controls button{width:46px;height:46px;font-size:19px;border-radius:14px;flex:none}
+    #btnRotL,#btnRotR{display:block}
     .zoom-pct{min-width:52px;text-align:center;font-size:13px;font-weight:800;color:#dbe7ff;background:rgba(10,18,38,.85);border:1px solid var(--line);border-radius:12px;padding:12px 4px}
-    .hint-chip{display:block;left:10px;bottom:70px;font-size:11px;padding:6px 10px;max-width:62%}
+    .hint-chip{display:block;left:10px;bottom:12px;font-size:11px;padding:6px 10px;max-width:62%}
     .board{padding:14px 12px}
     .board-grid{grid-template-columns:1fr}
     .board-col{padding-right:0}
@@ -302,6 +304,8 @@
   }
   @media(max-width:760px) and (orientation:landscape){
     canvas#scene{height:86svh;min-height:340px}
+    .controls{gap:4px}.controls button{width:40px;height:40px;font-size:17px}
+    .zoom-pct{padding:6px 4px}
   }
   .stage-wrap:fullscreen canvas#scene{height:100svh;min-height:100svh}
   .stage-wrap:-webkit-full-screen canvas#scene{height:100svh;min-height:100svh}
@@ -348,16 +352,16 @@
     <canvas id="scene"></canvas>
     <div class="live-chip"><i></i>LIVE <span><span id="liveText">· 7 agent đang làm việc</span> · <span id="clock">--:--</span></span></div>
     <div class="controls">
-      <button id="btnPlay" data-i18n-title="playTitle" title="Tạm dừng / chạy tiếp">⏸</button>
-      <button id="btnRotL" data-i18n-title="rotLTitle" title="Xoay văn phòng sang trái">⟲</button>
-      <button id="btnRotR" data-i18n-title="rotRTitle" title="Xoay văn phòng sang phải">⟳</button>
-      <button id="btnZoomOut" data-i18n-title="zoomOutTitle" title="Thu nhỏ">－</button>
+      <button type="button" id="btnPlay" data-i18n-title="playTitle" title="Tạm dừng / chạy tiếp">⏸</button>
+      <button type="button" id="btnRotL" data-i18n-title="rotLTitle" title="Xoay văn phòng sang trái">⟲</button>
+      <button type="button" id="btnRotR" data-i18n-title="rotRTitle" title="Xoay văn phòng sang phải">⟳</button>
+      <button type="button" id="btnZoomOut" data-i18n-title="zoomOutTitle" title="Thu nhỏ">－</button>
       <span class="zoom-pct" id="zoomPct">100%</span>
-      <button id="btnZoomIn" data-i18n-title="zoomInTitle" title="Phóng to">＋</button>
-      <button id="btnReset" data-i18n-title="resetTitle" title="Về toàn cảnh">⟲</button>
-      <button id="btnFull" data-i18n-title="fullTitle" title="Toàn màn hình">⛶</button>
+      <button type="button" id="btnZoomIn" data-i18n-title="zoomInTitle" title="Phóng to">＋</button>
+      <button type="button" id="btnReset" data-i18n-title="resetTitle" title="Về toàn cảnh">⟲</button>
+      <button type="button" id="btnFull" data-i18n-title="fullTitle" title="Toàn màn hình">⛶</button>
     </div>
-    <div class="hint-chip" data-i18n-html="hint"><b>Kéo ngang</b> để xoay 3D · kéo dọc nghiêng góc · lăn chuột zoom</div>
+    <div class="hint-chip" data-i18n-html="hint"><b>Kéo ngang</b> xoay 360° · 2 ngón chụm zoom · chạm đúp phóng/thu</div>
     <div class="timeline" id="timeline"></div>
     <div class="toast" id="toast"></div>
   </section>
@@ -453,7 +457,7 @@ const I18N = {
     runTitle:"Xem 7 agent đang chạy",waitTitle:"Xem việc chờ Long duyệt",doneTitle:"Xem việc đã hoàn thành hôm nay",
     liveText:"· 7 agent đang làm việc",playTitle:"Tạm dừng / chạy tiếp",rotLTitle:"Xoay văn phòng sang trái",rotRTitle:"Xoay văn phòng sang phải",
     zoomInTitle:"Phóng to",zoomOutTitle:"Thu nhỏ",resetTitle:"Về toàn cảnh",fullTitle:"Toàn màn hình",closeTitle:"Đóng (Esc)",
-    hint:"<b>Chụm 2 ngón</b> phóng to · kéo để di chuyển · chạm đúp phóng/thu",
+    hint:"<b>Kéo ngang</b> xoay 360° · chụm 2 ngón zoom · chạm đúp phóng/thu",
     boardTitle:"Bảng việc cả đội <span>· 1 trang duy nhất</span>",sumRun:"● 7 agent đang chạy",empHead:"Nhân viên đang chạy · 7/7",
     taskHead:"Việc nổi bật hôm nay",barHead:"Hiệu suất theo phòng",
     footer:"Đội agent của Long · Philip Lead canh Fiverr 24/7 · Joy headhunt Concentrix · Philip Lead báo cáo cả đội 21:17 mỗi ngày",
@@ -468,7 +472,7 @@ const I18N = {
     runTitle:"View the 7 running agents",waitTitle:"View items awaiting Long's approval",doneTitle:"View today's completed work",
     liveText:"· 7 agents working",playTitle:"Pause / resume",rotLTitle:"Rotate office left",rotRTitle:"Rotate office right",
     zoomInTitle:"Zoom in",zoomOutTitle:"Zoom out",resetTitle:"Reset view",fullTitle:"Full screen",closeTitle:"Close (Esc)",
-    hint:"<b>Pinch</b> to zoom · drag to pan · double-tap to zoom in/out",
+    hint:"<b>Drag</b> to rotate 360° · pinch to zoom · double-tap zoom",
     boardTitle:"Team task board <span>· one page only</span>",sumRun:"● 7 agents running",empHead:"Agents running · 7/7",
     taskHead:"Today's highlights",barHead:"Performance by room",
     footer:"Long's agent team · Philip Lead watches Fiverr 24/7 · Joy runs Concentrix headhunting · Philip Lead reports daily at 21:17",
@@ -608,7 +612,7 @@ const canvas = document.getElementById("scene");
 const ctx = canvas.getContext("2d");
 let W = 0, H = 0, DPR = 1, U = 20;
 const AZ0 = Math.PI/4, PITCH0 = Math.SQRT1_2;           /* góc isometric mặc định */
-const AZ_MIN = AZ0 - 1.4, AZ_MAX = AZ0 + 1.4;           /* xoay ±80° quanh góc mặc định */
+/* Xoay 360° tự do: az không bị kẹp, tích lũy liên tục qua mọi góc */
 const PITCH_MIN = .38, PITCH_MAX = .95;
 const BASE_ZOOM = window.matchMedia("(max-width:760px)").matches ? 1.35 : 1;
 const ZOOM_MIN = .65, ZOOM_MAX = 5;
@@ -1303,9 +1307,12 @@ function zoomAtPoint(newZoom, px, py){
   view.tZoom = newZoom;
   clampPan();
 }
+function nearestAz(target){ /* góc tương đương gần góc hiện tại nhất, tránh quay vòng dài khi reset */
+  return view.az + Math.atan2(Math.sin(target-view.az), Math.cos(target-view.az));
+}
 function focusRoom(id){
   selectedRoom = id;
-  view.tAz = AZ0; view.tPitch = PITCH0;   /* về góc mặc định để zoom đúng phòng */
+  view.tAz = nearestAz(AZ0); view.tPitch = PITCH0;   /* về góc mặc định để zoom đúng phòng */
   document.querySelectorAll("#filters button").forEach(b=>
     b.classList.toggle("active", b.dataset.room === selectedFilter));
   if (!id){ view.tZoom = BASE_ZOOM; view.tPanX = 0; view.tPanY = 0; return; }
@@ -1353,28 +1360,44 @@ function setPlaying(v){
   btnPlay.title = playing ? t("pause") : t("resume");
 }
 setPlaying(playing);
-btnPlay.addEventListener("click", ()=>{
+/* Nút điều khiển: nghe touchend trực tiếp trên điện thoại (click iOS/PWA có thể bị
+   lớp phủ/thanh trình duyệt nuốt), chống kích hoạt 2 lần với click theo sau. */
+function bindTap(id, fn){
+  const el = document.getElementById(id);
+  let lastTouch = 0;
+  el.addEventListener("touchend", e=>{
+    e.preventDefault(); e.stopPropagation();
+    lastTouch = Date.now(); fn();
+  }, {passive:false});
+  el.addEventListener("click", e=>{
+    e.stopPropagation();
+    if (Date.now() - lastTouch < 600) return;
+    fn();
+  });
+}
+bindTap("btnPlay", ()=>{
   setPlaying(!playing);
   toast(playing ? t("teamRunning") : t("pausedVisual"));
 });
-document.getElementById("btnZoomIn").addEventListener("click", ()=>{
-  zoomAtPoint(view.tZoom*1.5, W/2, H/2);
+bindTap("btnZoomIn", ()=>{
+  zoomAtPoint(view.tZoom*1.5, W/2, H/2); snapCamera();
 });
-document.getElementById("btnZoomOut").addEventListener("click", ()=>{
+bindTap("btnZoomOut", ()=>{
   zoomAtPoint(view.tZoom/1.5, W/2, H/2);
   if (view.tZoom <= BASE_ZOOM*1.01){ view.tPanX = 0; view.tPanY = 0; }
+  snapCamera();
 });
-document.getElementById("btnReset").addEventListener("click", ()=>{
+bindTap("btnReset", ()=>{
   selectedFilter = "all"; focusRoom(null); renderFilters(); toast(t("resetToast"));
 });
 function rotateBy(deg){
-  view.tAz = Math.max(AZ_MIN, Math.min(AZ_MAX, view.tAz + deg*Math.PI/180));
-  const rel = Math.round((view.tAz-AZ0)*180/Math.PI);
+  view.tAz += deg*Math.PI/180;   /* 360° tự do, không kẹp góc */
+  const rel = Math.round(Math.atan2(Math.sin(view.tAz-AZ0), Math.cos(view.tAz-AZ0))*180/Math.PI);
   toast(t("rotateToast").replace("{rel}", (rel>0?"+":"")+rel));
 }
-document.getElementById("btnRotL").addEventListener("click", ()=> rotateBy(-22));
-document.getElementById("btnRotR").addEventListener("click", ()=> rotateBy(22));
-document.getElementById("btnFull").addEventListener("click", ()=>{
+bindTap("btnRotL", ()=> rotateBy(-30));
+bindTap("btnRotR", ()=> rotateBy(30));
+bindTap("btnFull", ()=>{
   const el = document.getElementById("stageWrap");
   if (document.fullscreenElement) document.exitFullscreen();
   else if (el.requestFullscreen) el.requestFullscreen();
@@ -1390,7 +1413,7 @@ function clampPan(){
   view.tPanY = Math.max(-my, Math.min(my, view.tPanY));
 }
 function snapCamera(){ /* pinch/kéo cảm ứng: bám tay ngay, không chờ lerp */
-  view.zoom = view.tZoom; view.panX = view.tPanX; view.panY = view.tPanY;
+  view.zoom = view.tZoom; view.panX = view.tPanX; view.panY = view.tPanY; view.az = view.tAz; view.pitch = view.tPitch;
 }
 function doubleTapZoom(clientX, clientY){
   const r = canvas.getBoundingClientRect();
@@ -1442,7 +1465,11 @@ canvas.addEventListener("touchmove", e=>{
     const dx = e.touches[0].clientX - touchLast[0];
     const dy = e.touches[0].clientY - touchLast[1];
     touchMoved += Math.abs(dx) + Math.abs(dy);
-    view.tPanX += dx; view.tPanY += dy; clampPan(); snapCamera();
+    /* 1 ngón kéo ngang = xoay 360° quanh trục đứng, kéo dọc = nghiêng góc.
+       Di chuyển (pan) khi đã zoom: kéo điểm giữa 2 ngón lúc pinch. */
+    view.tAz += dx * .009;
+    view.tPitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, view.tPitch + dy * .0022));
+    snapCamera();
     touchLast = [e.touches[0].clientX, e.touches[0].clientY];
   }
 }, {passive:false});
@@ -1485,12 +1512,8 @@ canvas.addEventListener("pointermove", e=>{
   const prev = pointers.get(e.pointerId);
   pointers.set(e.pointerId, [e.clientX, e.clientY]);
   const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
-  if (view.tZoom > BASE_ZOOM*1.08){
-    view.tPanX += dx; view.tPanY += dy; clampPan();
-  } else {
-    view.tAz = Math.max(AZ_MIN, Math.min(AZ_MAX, view.tAz + dx*.0052));
-    view.tPitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, view.tPitch + dy*.0016));
-  }
+  view.tAz += dx*.0075;   /* xoay 360° tự do */
+  view.tPitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, view.tPitch + dy*.0018));
 });
 function endPointer(e){
   if (e.pointerType === "touch") return;
@@ -1998,7 +2021,7 @@ const OFFICE_VAPID_PUBLIC = 'BDzj8MR7HpROa1OVqKsMxWlV2Zn2ChxdXBOzeego8ABIP86wrQG
     return;
   }
 
-  var regPromise = navigator.serviceWorker.register('sw.js?v=3-zoomfix').catch(function(){ return null; });
+  var regPromise = navigator.serviceWorker.register('sw.js?v=6-rotate360').catch(function(){ return null; });
 
   function refresh(){
     if (!configured) {
