@@ -1847,60 +1847,249 @@ document.addEventListener("keydown", e=>{ if (e.key === "Escape") closePanel(); 
    thì điền rows cho kỳ đó và bỏ cờ empty. Doanh thu chỉ tính tiền đã nhận thật.
    KPI: mỗi cán bộ >= 1.000.000 VNĐ/tháng tiền đã nhận; tháng đầu 22/12/2026-22/01/2027. */
 const REPORT = {
-  updated: "26/12/2026",
-  periods: [
-    {id:"daily",   vi:"Daily",     en:"Daily",      endVi:"26/12/2026", endEn:"26 Dec 2026", empty:false},
-    {id:"weekly",  vi:"Weekly",    en:"Weekly",     endVi:"28/12/2026", endEn:"28 Dec 2026", empty:true},
-    {id:"monthly", vi:"Monthly",   en:"Monthly",    endVi:"22/01/2027 (kỳ KPI đầu)", endEn:"22 Jan 2027 (first KPI month)", empty:true},
-    {id:"quarter", vi:"Quý",       en:"Quarterly",  endVi:"Q1/2027 (31/03/2027)", endEn:"Q1 2027 (31 Mar 2027)", empty:true},
-    {id:"half",    vi:"Giữa năm",  en:"Half-year",  endVi:"30/06/2027", endEn:"30 Jun 2027", empty:true},
-    {id:"year",    vi:"Năm",       en:"Yearly",     endVi:"31/12/2027", endEn:"31 Dec 2027", empty:true}
+  "updated": "27/12/2026",
+  "periods": [
+    {
+      "id": "daily",
+      "vi": "Daily",
+      "en": "Daily",
+      "endVi": "27/12/2026",
+      "endEn": "27 Dec 2026",
+      "empty": false
+    },
+    {
+      "id": "weekly",
+      "vi": "Weekly",
+      "en": "Weekly",
+      "endVi": "28/12/2026",
+      "endEn": "28 Dec 2026",
+      "empty": true
+    },
+    {
+      "id": "monthly",
+      "vi": "Monthly",
+      "en": "Monthly",
+      "endVi": "22/01/2027 (kỳ KPI đầu)",
+      "endEn": "22 Jan 2027 (first KPI month)",
+      "empty": true
+    },
+    {
+      "id": "quarter",
+      "vi": "Quý",
+      "en": "Quarterly",
+      "endVi": "Q1/2027 (31/03/2027)",
+      "endEn": "Q1 2027 (31 Mar 2027)",
+      "empty": true
+    },
+    {
+      "id": "half",
+      "vi": "Giữa năm",
+      "en": "Half-year",
+      "endVi": "30/06/2027",
+      "endEn": "30 Jun 2027",
+      "empty": true
+    },
+    {
+      "id": "year",
+      "vi": "Năm",
+      "en": "Yearly",
+      "endVi": "31/12/2027",
+      "endEn": "31 Dec 2027",
+      "empty": true
+    }
   ],
-  rows: [
-    ["Philip","Lead · canh Fiverr 24/7","Lead · Fiverr watch 24/7",
-     "Check Fiverr 21:18: briefs 0, unread 0, orders 0, không tin mới từ 14:52; 4 gig 174 impressions/0 clicks (container 72, furniture/pet 52, sourcing 37, website 13), earned tháng 12 $0",
-     "Fiverr check 21:18: briefs 0, unread 0, orders 0, no new messages since 14:52; 4 gigs 174 impressions/0 clicks (container 72, furniture/pet 52, sourcing 37, website 13), December earnings $0",
-     "0 brief / 0 khách thật","0","0 đơn",0,0],
-    ["Iris","Master Trading XAUUSD","Master Trading XAUUSD",
-     "Thứ 7 thị trường đóng, spot đóng băng ~3.636,99 dưới cản 3.640–3.650: WAIT, 0 lệnh demo Exness; kèo chờ phiên mở lại SELL demo 15m khi hồi 3.640–3.650 + engulfing từ chối, TP 3.610/3.595–3.600, SL 3.658",
-     "Saturday market closed, spot frozen ~3,636.99 below 3,640–3,650 resistance: WAIT, 0 Exness demo orders; plan for reopen: 15m demo SELL on a 3,640–3,650 retest with bearish engulfing rejection, TP 3,610/3,595–3,600, SL 3,658",
-     "0 lệnh demo","—","0 đơn demo",0,0],
-    ["Piper","Buyer chuỗi >100 store","Retail chains >100 stores",
-     "27/12: 5 buyer chuỗi >100 store mới chờ Long duyệt: Williams-Sonoma 506 store, Rusta 239, Tokmanni 392, Dollar General 20.746, Ross Stores 2.267 — cả 5 đã thẩm định + soạn nguyên văn email, CHƯA gửi, chờ Long duyệt từng buyer; KPI hoạt động 32/20 buyer thẩm định+nháp tháng đầu; doanh thu đã nhận 0 VNĐ; 18 file .eml cũ vẫn chờ Long bấm Send; bảng tổng hợp contact hôm nay 23 dòng (file nội bộ, không đẩy nội dung contact); loại vì bankrupt: Poundland, DEPOT/Gries Deco",
-     "27 Dec: 5 new retail-chain buyers (>100 stores) awaiting Long approval: Williams-Sonoma 506 stores, Rusta 239, Tokmanni 392, Dollar General 20,746, Ross Stores 2,267 — all 5 vetted with full email drafts ready, NOT sent yet, awaiting Long approval per buyer; activity KPI 32/20 buyers vetted+drafted in first month; revenue received 0 VND; 18 older .eml files still awaiting Long to press Send; today's contact summary table has 23 rows (internal file, contact details not published); excluded as bankrupt: Poundland, DEPOT/Gries Deco",
-     "5 buyer chờ duyệt","0","0 đơn",0,0],
-    ["Kai","TikTok Affiliate + render 3D","TikTok Affiliate + 3D renders",
-     "Mẫu render nội thất ghế mây 3 góc Long đã duyệt qua GitHub Issue #3, gửi kèm chào khách được; portfolio 4 ngách (gốm + nội thất gửi được, nến/pet còn chờ); TikTok vẫn tạm ngưng theo lệnh Long",
-     "Three-angle rattan-chair furniture render approved by Long via GitHub Issue #3, cleared to send with outreach; 4-niche portfolio (ceramic + furniture cleared, candle/pet pending); TikTok still paused by Long",
-     "1 mẫu đã duyệt","0","0 đơn",0,0],
-    ["Quinn","Facebook Affiliate/Video + website","Facebook Affiliate/Video + websites",
-     "3 lead website lô V mới chờ Long duyệt: Nấm Pottery (Huế), De'Mabo (Đà Lạt), Dinos Candle (Đà Lạt), chưa gửi; lô U 25/12 cũng còn chờ duyệt; comment cũ 0 phản hồi",
-     "3 new website leads (batch V) awaiting Long: Nam Pottery (Hue), De'Mabo (Da Lat), Dinos Candle (Da Lat), not sent; batch U from 25 Dec also awaiting approval; old comments 0 replies",
-     "3 lead chờ duyệt","0","0 đơn",0,0],
-    ["Rex","Canh Fiverr + Upwork, săn khách container/render","Fiverr + Upwork watch, container/render client hunt",
-     "5 lead container/render comment 25/12 chưa phản hồi; đề xuất 26/12: thumbnail chữ to làm ảnh chính gig sourcing (37 impressions, 0 click, FAQ/tags đã live từ 23/12 nhưng chưa ra click) chờ Long duyệt",
-     "5 container/render leads commented 25 Dec, no replies yet; 26 Dec proposal: large-text primary thumbnail for the sourcing gig (37 impressions, 0 clicks; FAQ/tags live since 23 Dec but still no clicks), awaiting Long",
-     "0 comment mới","0","0 đơn",0,0],
-    ["Joy","Headhunt Concentrix + đăng tuyển hộ","Concentrix headhunting + paid job posting",
-     "Đăng 25/25 bài JD (Long tăng từ 20 lên 25/ngày), join 30/30 group, chào đăng tuyển hộ 799k 5/5 khách mới; 0 comment ứng viên mới, 0 CV, 0 khách chốt; không cảnh báo Facebook ở nhịp 25 bài/ngày",
-     "Posted 25/25 JD posts (Long raised from 20 to 25/day), joined 30/30 groups, 5/5 paid-posting outreach (799k); 0 new candidate comments, 0 CVs, 0 closed clients; no Facebook warning at 25 posts/day",
-     "25 bài JD + 5 comment","0","0 CV",0,0]
+  "rows": [
+    [
+      "Philip",
+      "Lead · canh Fiverr 24/7",
+      "Lead · Fiverr watch 24/7",
+      "Check Fiverr 21:20: briefs 0, unread 0, orders 0, không tin mới từ 14:52; 4 gig 175 impressions/0 clicks (container 73, furniture/pet 52, sourcing 37, website 13), earned tháng 12 $0",
+      "Fiverr check 21:20: briefs 0, unread 0, orders 0, no new messages since 14:52; 4 gigs 175 impressions/0 clicks (container 73, furniture/pet 52, sourcing 37, website 13), December earnings $0",
+      "0 brief / 0 khách thật",
+      "0",
+      "0 đơn",
+      0,
+      0
+    ],
+    [
+      "Iris",
+      "Master Trading XAUUSD",
+      "Master Trading XAUUSD",
+      "Chủ nhật vàng đóng cuối tuần, spot đóng băng ~3.636,99 dưới cản 3.640–3.650: WAIT, 0 lệnh demo Exness, thắng/thua 0/0; kèo chờ thứ 2 28/12 SELL demo 15m khi hồi 3.640–3.650 + engulfing từ chối, entry 3.642–3.645, TP 3.610/3.595–3.600, SL 3.658, có lời dời SL về entry; học Nukida 2 video",
+      "Sunday gold closed for the weekend, spot frozen ~3,636.99 below 3,640–3,650 resistance: WAIT, 0 Exness demo orders, win/loss 0/0; plan Mon 28 Dec: 15m demo SELL on 3,640–3,650 retest with bearish engulfing rejection, entry 3,642–3,645, TP 3,610/3,595–3,600, SL 3,658, move SL to entry once in profit; studied 2 Nukida videos",
+      "0 lệnh demo",
+      "—",
+      "0 đơn demo",
+      0,
+      0
+    ],
+    [
+      "Piper",
+      "Buyer chuỗi >100 store",
+      "Retail chains >100 stores",
+      "5 buyer 27/12 (Williams-Sonoma 506, Rusta 239, Tokmanni 392, Dollar General 20.746, Ross Stores 2.267 store) Long đã duyệt qua GitHub Issue #4–#8, đã tạo 5 file .eml — tổng 23 .eml chờ Long bấm Send, chưa gửi email nào; bổ sung contact mọi sourcing/buying office, bảng summary 82 dòng (31 dòng có email, 14 dòng có SĐT, file nội bộ không đẩy contact lên repo); KPI hoạt động 32/20 buyer",
+      "5 buyers on 27 Dec (Williams-Sonoma 506, Rusta 239, Tokmanni 392, Dollar General 20,746, Ross Stores 2,267 stores) approved by Long via GitHub Issues #4–#8; 5 .eml files created — 23 .eml total awaiting Long to press Send, no email sent yet; added contacts for all sourcing/buying offices, summary table 82 rows (31 with email, 14 with phone, internal file, contacts not published); activity KPI 32/20 buyers",
+      "0 email gửi (23 .eml chờ Send)",
+      "0",
+      "0 đơn",
+      0,
+      0
+    ],
+    [
+      "Kai",
+      "TikTok Affiliate + render 3D",
+      "TikTok Affiliate + 3D renders",
+      "Container tool v4 đã đẩy live (so sánh 20DC/40DC/40HC, preset 4 ngách, export CSV); lô K Long duyệt GitHub Issue #9/#10: đã gửi 4 comment kèm ảnh mẫu (Trend Furniture, TPL Vietnam Logistics, KQ Home, Đào Tú gốm Bát Tràng), VCRAFT tạo .eml chờ Long bấm Send; chưa phản hồi; TikTok vẫn tạm ngưng",
+      "Container tool v4 is live (20DC/40DC/40HC comparison, 4-niche presets, CSV export); batch K approved by Long via GitHub Issues #9/#10: 4 comments with sample image sent (Trend Furniture, TPL Vietnam Logistics, KQ Home, Dao Tu Bat Trang ceramics), VCRAFT .eml awaiting Long to press Send; no replies yet; TikTok still paused",
+      "4 comment + 1 .eml chờ Send",
+      "0",
+      "0 đơn",
+      0,
+      0
+    ],
+    [
+      "Quinn",
+      "Facebook Affiliate/Video + website",
+      "Facebook Affiliate/Video + websites",
+      "4 lead website lô W mới chờ Long duyệt (Xi'Chi, Làng Workshop, Nặn Pottery, Tiệm Gốm Kayo — Hải Phòng, chưa có web riêng), chưa gửi; lô U 25/12 vẫn chờ duyệt; lô V gửi tối 26/12 + comment cũ chưa phản hồi; 3 file video 15s ngày 27/12 chưa ghi nhận duyệt/đăng",
+      "4 new website leads batch W awaiting Long (Xi'Chi, Lang Workshop, Nan Pottery, Tiem Gom Kayo — Hai Phong, no own website), not sent; batch U from 25 Dec still awaiting approval; batch V sent evening 26 Dec + old comments no replies; 3 video files 15s dated 27 Dec not yet recorded as approved/posted",
+      "0 comment mới (4 lead chờ duyệt)",
+      "0",
+      "0 đơn",
+      0,
+      0
+    ],
+    [
+      "Rex",
+      "Canh Fiverr + Upwork, săn khách container/render",
+      "Fiverr + Upwork watch, container/render client hunt",
+      "5 lead container/render 25/12 chưa phản hồi; cùng Kai thực thi lô K (4 comment đã gửi); đề xuất 27/12: thêm Gig Extra cho gig container — giao nhanh 24h +$10 và thêm 1 container/mix SKU +$10, vì Basic $15 thực nhận chỉ $12 sau phí 20% nên cần upsell để 1 đơn tiến gần KPI, gig container đang nhiều impressions nhất (73) — chờ Long duyệt mới sửa",
+      "5 container/render leads from 25 Dec no replies yet; executed batch K with Kai (4 comments sent); 27 Dec proposal: add Gig Extras to the container gig — 24h rush +$10 and extra container/SKU mix +$10, because Basic $15 nets only $12 after 20% fee so upsell is needed for one order to approach KPI, and the container gig has the most impressions (73) — awaiting Long approval before editing",
+      "4 comment lô K (cùng Kai)",
+      "0",
+      "0 đơn",
+      0,
+      0
+    ],
+    [
+      "Joy",
+      "Headhunt Concentrix + đăng tuyển hộ",
+      "Concentrix headhunting + paid job posting",
+      "Đăng 25/25 bài JD (trong đó 7 bài summary), join 30/30 group, chào đăng tuyển hộ 799k 5/5; 0 comment ứng viên, 0 CV, 0 khách chốt; 2 bài còn pending duyệt admin, 3 link Facebook báo không xem được nội dung (chưa xác minh); không cảnh báo Facebook",
+      "Posted 25/25 JD posts (incl. 7 summary posts), joined 30/30 groups, 5/5 paid-posting outreach (799k); 0 candidate comments, 0 CVs, 0 closed clients; 2 posts still pending admin approval, 3 links Facebook says content unavailable (unverified); no Facebook warning",
+      "25 bài JD + 5 comment 799k",
+      "0",
+      "0 CV",
+      0,
+      0
+    ]
   ],
-  daily: [
-    ["Philip",[["done","Check Fiverr 21:18: briefs 0, unread 0, orders 0, 174 impressions/0 clicks","Fiverr check 21:18: briefs 0, unread 0, orders 0, 174 impressions/0 clicks"],
-               ["done","Báo cáo cả đội + KPI 26/12","Team + KPI report 26 Dec"]]],
-    ["Iris",[["done","Thị trường đóng cuối tuần: WAIT, 0 lệnh demo; kèo chờ SELL 3.640–3.650 + engulfing từ chối","Weekend closure: WAIT, 0 demo orders; plan SELL 3,640–3,650 with engulfing rejection"],
-             ["wait","Chờ phiên mở lại; sửa vùng TP xanh + trendline 1h trên desk","Wait for reopen; fix green TP zone + 1h trendline on desk"]]],
-    ["Piper",[["done","27/12: 5 buyer mới trình Long (Williams-Sonoma 506/Rusta 239/Tokmanni 392/Dollar General 20.746/Ross Stores 2.267 store), đã thẩm định + soạn nguyên văn email, chưa gửi; KPI hoạt động 32/20; loại bankrupt Poundland + DEPOT/Gries Deco; bảng contact hôm nay 23 dòng (nội bộ)","5 new email-only buyers for Long, activity KPI 27/20"],
-              ["wait","Long duyệt từng buyer trong 5 buyer mới 27/12; bấm Send 18 .eml cũ","Long to approve each of 5 new buyers (27 Dec); send 18 older .eml files files"]]],
-    ["Kai",[["done","Render nội thất ghế mây 3 góc được Long duyệt (GitHub Issue #3) + portfolio 4 ngách","Furniture render approved by Long (GitHub Issue #3) + 4-niche portfolio"],
-            ["wait","TikTok tạm ngưng theo lệnh Long; mẫu nến/pet chờ Long duyệt","TikTok paused by Long; candle/pet samples awaiting approval"]]],
-    ["Quinn",[["done","3 lead website lô V chờ duyệt (Nấm Pottery/De'Mabo/Dinos Candle), chưa gửi","3 website leads batch V awaiting approval, not sent"],
-              ["wait","Long duyệt lô U 25/12 + lô V 26/12 từng lô; video Quinn Nhà Mình làm lại đúng nhân vật duyệt cuối","Long to approve batches U and V one by one; Quinn Nha Minh video redo to final characters"]]],
-    ["Rex",[["done","Theo dõi 5 lead container/render (chưa phản hồi); đề xuất 26/12 thumbnail gig sourcing","Monitoring 5 container/render leads (no replies); 26 Dec sourcing-gig thumbnail proposal"],
-            ["wait","Long duyệt đề xuất gig website/app 25/12 + sourcing 26/12","Long to approve website/app (25 Dec) + sourcing (26 Dec) gig proposals"]]],
-    ["Joy",[["done","Đăng 25/25 bài, join 30/30 group, chào 799k 5/5, 0 CV, không cảnh báo","25/25 posts, 30/30 group joins, 5/5 paid-posting outreach, 0 CVs, no warning"],
-            ["wait","Theo dõi comment/pending + phản hồi khách 799k","Monitor comments/pending + paid-posting replies"]]]
+  "daily": [
+    [
+      "Philip",
+      [
+        [
+          "done",
+          "Check Fiverr 21:20: briefs 0, unread 0, orders 0, 175 impressions/0 clicks",
+          "Fiverr check 21:20: briefs 0, unread 0, orders 0, 175 impressions/0 clicks"
+        ],
+        [
+          "done",
+          "Báo cáo cả đội + KPI 27/12 (ngày 6 kỳ KPI)",
+          "Team + KPI report 27 Dec (KPI day 6)"
+        ]
+      ]
+    ],
+    [
+      "Iris",
+      [
+        [
+          "done",
+          "Chủ nhật thị trường đóng: WAIT, 0 lệnh demo; kèo chờ SELL 3.640–3.650 + engulfing từ chối thứ 2 28/12",
+          "Sunday closure: WAIT, 0 demo orders; plan SELL 3,640–3,650 with engulfing rejection Mon 28 Dec"
+        ],
+        [
+          "wait",
+          "Chờ forex mở lại 28/12; có entry mới đẩy notification, có lời dời SL về entry",
+          "Wait for forex reopen 28 Dec; push entry notification, move SL to entry in profit"
+        ]
+      ]
+    ],
+    [
+      "Piper",
+      [
+        [
+          "done",
+          "5 buyer 27/12 Long duyệt Issue #4–#8, tạo 5 .eml (tổng 23 chờ Send); contact mọi sourcing office, summary 82 dòng",
+          "5 buyers approved Issues #4–#8, 5 .eml created (23 awaiting Send); all sourcing-office contacts, 82-row summary"
+        ],
+        [
+          "wait",
+          "Long bấm Send 23 .eml; chưa gửi thì chưa có follow-up/phản hồi",
+          "Long to press Send on 23 .eml; no follow-up/replies until sent"
+        ]
+      ]
+    ],
+    [
+      "Kai",
+      [
+        [
+          "done",
+          "Container v4 live; lô K duyệt Issue #9/#10: 4 comment đã gửi, VCRAFT .eml chờ Send",
+          "Container v4 live; batch K approved Issues #9/#10: 4 comments sent, VCRAFT .eml awaiting Send"
+        ],
+        [
+          "wait",
+          "Chờ phản hồi K1–K4; Long bấm Send VCRAFT; TikTok tạm ngưng",
+          "Await K1–K4 replies; Long to send VCRAFT; TikTok paused"
+        ]
+      ]
+    ],
+    [
+      "Quinn",
+      [
+        [
+          "done",
+          "4 lead website lô W chờ duyệt, chưa gửi; check phản hồi lô V/comment cũ: 0",
+          "4 website leads batch W awaiting approval, not sent; batch V/old comments: 0 replies"
+        ],
+        [
+          "wait",
+          "Long duyệt lô U 25/12 + lô W 27/12 từng lô; video Quinn Nhà Mình chờ duyệt mẫu",
+          "Long to approve batches U and W one by one; Quinn Nha Minh video awaiting sample approval"
+        ]
+      ]
+    ],
+    [
+      "Rex",
+      [
+        [
+          "done",
+          "Lô K cùng Kai 4 comment; đề xuất 27/12 Gig Extra container +$10 giao nhanh / +$10 thêm container",
+          "Batch K with Kai 4 comments; 27 Dec proposal container Gig Extras +$10 rush / +$10 extra container"
+        ],
+        [
+          "wait",
+          "Long duyệt đề xuất gig còn chờ (furniture/pet, website/app, sourcing, container extra)",
+          "Long to approve pending gig proposals (furniture/pet, website/app, sourcing, container extra)"
+        ]
+      ]
+    ],
+    [
+      "Joy",
+      [
+        [
+          "done",
+          "Đăng 25/25 bài (7 summary), join 30/30 group, chào 799k 5/5, 0 CV, không cảnh báo",
+          "25/25 posts (7 summary), 30/30 group joins, 5/5 paid-posting outreach, 0 CVs, no warning"
+        ],
+        [
+          "wait",
+          "Theo dõi comment/pending + phản hồi khách 799k",
+          "Monitor comments/pending + paid-posting replies"
+        ]
+      ]
+    ]
   ]
 };
 let reportPeriod = "daily";
