@@ -3,7 +3,7 @@
    + push -> showNotification, bấm thông báo mở văn phòng. */
 'use strict';
 
-var CACHE = 'philip-office-v2-responsive';
+var CACHE = 'philip-office-v3-zoomfix';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
@@ -35,7 +35,7 @@ self.addEventListener('fetch', function (event) {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'no-cache' }).then(function (res) {
         var copy = res.clone();
         caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy); });
         return res;
@@ -50,7 +50,7 @@ self.addEventListener('fetch', function (event) {
 
   event.respondWith(
     caches.match(req).then(function (hit) {
-      return hit || fetch(req).then(function (res) {
+      return hit || fetch(req, { cache: 'no-cache' }).then(function (res) {
         if (res.ok) {
           var copy = res.clone();
           caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
