@@ -1845,7 +1845,7 @@ document.addEventListener("keydown", e=>{ if (e.key === "Escape") closePanel(); 
    Số liệu thật, không bịa. Cập nhật tại đây mỗi tối (Philip Lead báo cáo 21:17):
    sửa REPORT.updated + rows của kỳ daily, khi hết kỳ weekly/monthly/quý/giữa năm/năm
    thì điền rows cho kỳ đó và bỏ cờ empty. Doanh thu chỉ tính tiền đã nhận thật.
-   KPI: mỗi cán bộ >= 1.000.000 VNĐ/tháng tiền đã nhận; tháng đầu 22/12/2026-22/01/2027. */
+   KPI: mỗi cán bộ >= 5.000.000 VNĐ/tháng (Long nâng 27/12/2026 từ 1.000.000) tiền đã nhận; tháng đầu 22/12/2026-22/01/2027. */
 const REPORT = {
   "updated": "27/12/2026",
   "periods": [
@@ -2114,7 +2114,7 @@ function renderReport(){
       '</div>';
     return;
   }
-  const head = ["Cán bộ|Agent","Task hôm nay|Today's task","Lead/bài đã gửi|Sent","Phản hồi|Replies","Đơn/CV|Orders/CVs","Doanh thu đã nhận|Revenue received","KPI 1.000.000/tháng|KPI VND 1,000,000/mo"]
+  const head = ["Cán bộ|Agent","Task hôm nay|Today's task","Lead/bài đã gửi|Sent","Phản hồi|Replies","Đơn/CV|Orders/CVs","Doanh thu đã nhận|Revenue received","KPI 5.000.000/tháng|KPI VND 5,000,000/mo"]
     .map((h,i)=>'<th class="'+(i>=2&&i<=5?"num":"")+'">'+h.split("|")[LANG==="en"?1:0]+'</th>').join("");
   const rows = REPORT.rows.map(r =>
     '<tr><td class="who"><b>'+r[0]+'</b><small>'+(LANG==="en"?r[2]:r[1])+'</small></td>'+
