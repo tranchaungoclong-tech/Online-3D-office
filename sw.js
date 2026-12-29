@@ -3,7 +3,7 @@
    + push -> showNotification, bấm thông báo mở văn phòng. */
 'use strict';
 
-var CACHE = 'philip-office-v12-quinn-scripts2912';
+var CACHE = 'philip-office-v13-quinn-scripts-rejected';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
