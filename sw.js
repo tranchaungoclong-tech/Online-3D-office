@@ -3,7 +3,7 @@
    + push -> showNotification, bấm thông báo mở văn phòng. */
 'use strict';
 
-var CACHE = 'philip-office-v10-piper2912-readd2812';
+var CACHE = 'philip-office-v11-piper-cleared2912';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
