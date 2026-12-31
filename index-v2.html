@@ -1847,14 +1847,14 @@ document.addEventListener("keydown", e=>{ if (e.key === "Escape") closePanel(); 
    thì điền rows cho kỳ đó và bỏ cờ empty. Doanh thu chỉ tính tiền đã nhận thật.
    KPI: mỗi cán bộ >= 5.000.000 VNĐ/tháng (Long nâng 27/12/2026 từ 1.000.000) tiền đã nhận; tháng đầu 22/12/2026-22/01/2027. */
 const REPORT = {
-  "updated": "30/12/2026",
+  "updated": "31/12/2026",
   "periods": [
     {
       "id": "daily",
       "vi": "Daily",
       "en": "Daily",
-      "endVi": "30/12/2026",
-      "endEn": "30 Dec 2026",
+      "endVi": "31/12/2026",
+      "endEn": "31 Dec 2026",
       "empty": false
     },
     {
@@ -1903,8 +1903,8 @@ const REPORT = {
       "Philip",
       "Lead · canh Fiverr 24/7",
       "Lead · Fiverr watch 24/7",
-      "Check Fiverr 21:22: briefs 0, unread 0, orders 0, không tin mới từ 14:52, không scam mới; 4 gig 170 impressions/1 click (container 76, furniture/pet 53, sourcing 41/1 click đầu tiên, factory audit 0), earned tháng 12 $0",
-      "Fiverr check 21:22: briefs 0, unread 0, orders 0, no new messages since 14:52, no new scam; 4 gigs 170 impressions/1 click (container 76, furniture/pet 53, sourcing 41/first click, factory audit 0), December earned $0",
+      "Check Fiverr 21:20: briefs 0, unread 0, orders 0, không tin mới từ 14:52, không scam mới; 4 gig 175 impressions/1 click (sourcing 44/1 click, container 76, furniture/pet 54, factory audit 1), earned tháng 12 $0; báo cáo đội + KPI ngày 10 kỳ 22/12/2026–22/01/2027",
+      "Fiverr check 21:20: briefs 0, unread 0, orders 0, no new messages since 14:52, no new scam; 4 gigs 175 impressions/1 click (sourcing 44/1 click, container 76, furniture/pet 54, factory audit 1), December earned $0; team + KPI report day 10 of 22 Dec 2026–22 Jan 2027",
       "0 brief / 0 khách thật",
       "0",
       "0 đơn",
@@ -1913,13 +1913,13 @@ const REPORT = {
     ],
     [
       "Iris",
-      "Master Trading XAUUSD",
-      "Master Trading XAUUSD",
-      "Lệnh demo đầu tiên: SELL 0.01 @3.526,973, SL 3.535,5, TP 3.504; tối giá ~3.545 vượt SL nhưng phiên demo Exness mất nên chưa xác nhận đóng/PnL, chờ Long đăng nhập lại phiên DEMO; chưa ghi thắng/thua, không tiền thật",
-      "First demo order: SELL 0.01 @3,526.973, SL 3,535.5, TP 3,504; evening price ~3,545 above SL but Exness demo session lost so close/PnL unconfirmed, awaiting Long to re-login to DEMO; no win/loss recorded, no real money",
-      "1 lệnh demo",
+      "Master Trading XAUUSD (demo)",
+      "Master Trading XAUUSD (demo)",
+      "WAIT cả ngày, 0 lệnh demo mới, 0 vị thế mở; vùng SELL hợp lưu 5m/15m/30m 3.536–3.540 chờ giá tới vùng + nến từ chối xác nhận, không đuổi momentum; Telegram trendline đọc lại được (Đường Giá Là Tất Cả bias chờ hồi lên kháng cự để SELL, cuối năm chỉ quan sát); không tiền thật",
+      "WAIT all day, 0 new demo trades, 0 open positions; confluent 5m/15m/30m SELL zone 3,536–3,540 awaiting price reaching the zone plus a confirming rejection candle, no momentum chasing; Telegram trendline reading restored (Đường Giá Là Tất Cả bias: wait for rally into resistance to SELL, year-end observe-only); no real money",
+      "0 lệnh demo mới",
       "—",
-      "1 demo chưa xác nhận đóng",
+      "0 vị thế mở",
       0,
       0
     ],
@@ -1927,9 +1927,9 @@ const REPORT = {
       "Piper",
       "Buyer chuỗi US/Canada/UK >50 store",
       "US/Canada/UK retail-chain buyers >50 stores",
-      "5 buyer mới Canada/US tự duyệt tạo .eml: Dollarama, Pet Valu, Canadian Tire, PetSmart, Tractor Supply; summary lũy kế 119 dòng; tổng 38 .eml chờ Long Send (37 Piper + 1 Kai VCRAFT), chưa gửi email nào; thêm phân tích Williams-Sonoma; KPI hoạt động 47/20",
-      "5 new Canada/US buyers self-approved with .eml created: Dollarama, Pet Valu, Canadian Tire, PetSmart, Tractor Supply; cumulative summary 119 rows; 38 .eml awaiting Long's Send (37 Piper + 1 Kai VCRAFT), no email sent; plus Williams-Sonoma analysis; activity KPI 47/20",
-      "0 email gửi (38 .eml chờ Send)",
+      "5 buyer mới UK/US tự duyệt + .eml: Next, Marks & Spencer, Card Factory, Ollie's, Five Below; rà sâu ô email trống tìm thêm 17 email supplier/buying chính thức + 17 .eml mới; summary lũy kế 145 dòng (69 ô email trống tô vàng); Buyer Analysis Belk v2, Hobby Lobby v2, Williams-Sonoma v4, Ross Stores v4; file Excel + insight đã gửi Zalo Muse agent; 59 file piper-*.eml đang chờ Long Send, chưa gửi email nào",
+      "5 new UK/US buyers self-approved with .eml: Next, Marks & Spencer, Card Factory, Ollie's, Five Below; deep re-check of empty email cells found 17 more official supplier/buying emails + 17 new .eml; cumulative summary 145 rows (69 empty email cells highlighted yellow); Buyer Analysis Belk v2, Hobby Lobby v2, Williams-Sonoma v4, Ross Stores v4; Excel + insight files sent to Zalo Muse agent group; 59 piper-*.eml files awaiting Long's Send, no email sent",
+      "0 email gửi (59 .eml chờ Send)",
       "0",
       "0 đơn",
       0,
@@ -1937,10 +1937,10 @@ const REPORT = {
     ],
     [
       "Kai",
-      "TikTok Affiliate + render 3D",
-      "TikTok Affiliate + 3D renders",
-      "Mẫu render home decoration đèn gốm 3 góc chờ Long duyệt (portfolio 7 ngách); rà 6 gig render đối thủ, đề xuất nháp gig 3D $15/$35/$75; email xưởng túi đã dừng theo Long 29/12; TikTok tạm ngưng",
-      "Home-decoration ceramic lamp 3-angle render awaiting Long's approval (7-niche portfolio); reviewed 6 competitor render gigs, proposed draft 3D gig $15/$35/$75; bag-factory email outreach stopped per Long 29 Dec; TikTok paused",
+      "TikTok Affiliate + render 3D/container",
+      "TikTok Affiliate + 3D renders/container",
+      "2 sản phẩm chờ Long duyệt: máy tính CBM+container+giá thành 1 file HTML (lead magnet miễn phí/upsell gig container 499–990k/lô) và nháp gig 3D Fiverr v2 giá đề xuất $15/$35/$75 (chưa chốt); không vẽ gốm mới theo luật 30/12, TikTok tạm ngưng, chờ Long phân bổ nhiệm vụ",
+      "2 products awaiting Long's approval: 1-file HTML CBM+container+cost calculator (free lead magnet / container-gig upsell VND 499–990k per lot) and Fiverr 3D gig draft v2 at proposed $15/$35/$75 (not yet approved); no new ceramic renders per 30 Dec rule, TikTok paused, awaiting Long's task allocation",
       "0 gửi mới",
       "0",
       "0 đơn",
@@ -1949,13 +1949,13 @@ const REPORT = {
     ],
     [
       "Quinn",
-      "Facebook Affiliate/Video + website",
-      "Facebook Affiliate/Video + websites",
-      "Template catalog exporter song ngữ chờ Long duyệt (nút ủng hộ disabled); 9 lead lô U/W/X chờ duyệt từng lô, 0 phản hồi cũ; kịch bản 30/12 chưa giao, chưa video duyệt/đăng",
-      "Bilingual exporter catalog template awaiting Long's approval (support button disabled); 9 leads lots U/W/X awaiting lot approval, 0 old replies; 30 Dec scripts not yet delivered, no approved/posted video",
-      "0 comment mới (9 lead chờ duyệt)",
+      "Facebook Affiliate/Video Quinn Nhà Mình",
+      "Facebook Affiliate/Video Quinn Nhà Mình",
+      "Kịch bản 01/01/2027 (5 bài) giao sáng + bộ 02/01/2027 (5 bài) giao tối chờ duyệt render; Long duyệt render test 1 video 'Bố thua trò im lặng' trước nhưng chưa ra MP4 (Muse Video chặn vùng, Dreamina upload character sheet lỗi, chờ quyết dùng element @QuinnNhaMinh có sẵn; 340 credits), chưa đăng gì; project website đã dừng 30/12",
+      "01 Jan 2027 scripts (5) delivered in the morning + 02 Jan 2027 set (5) delivered in the evening awaiting render approval; Long approved rendering 1 test video 'Bố thua trò im lặng' first but no MP4 yet (Muse Video region-blocked, Dreamina character-sheet upload failed, decision pending on using the existing @QuinnNhaMinh element; 340 credits), nothing posted; website project stopped 30 Dec",
+      "0 bài đăng (10 kịch bản chờ render)",
       "0",
-      "0 đơn",
+      "0 đơn / 0 video đăng",
       0,
       0
     ],
@@ -1963,8 +1963,8 @@ const REPORT = {
       "Rex",
       "Canh Fiverr + Upwork, săn khách container/render",
       "Fiverr + Upwork watch, container/render client hunt",
-      "Đề xuất 30/12: gig sourcing có click đầu tiên (41 imp/1 click, 0 inbox) nên thêm 2 FAQ chuyển đổi click thành inbox — thăm xưởng/chụp ảnh-video và MOQ/mẫu — kèm CTA nhắn trước khi đặt, chờ Long duyệt; doanh thu quy được 0",
-      "30 Dec proposal: sourcing gig got its first click (41 imp/1 click, 0 inbox), so add 2 FAQs to convert clicks to inbox — factory visit/photos-video and MOQ/samples — with a message-before-order CTA, awaiting Long; attributable revenue 0",
+      "Đề xuất 31/12: gig container nhiều impressions nhất (76) nhưng 0 click — sửa title/tags thêm từ khóa 'CBM calculator / packing list' khớp tool Kai vừa làm + Gig Extra packing list +$10, chờ Long duyệt mới sửa; các đề xuất trước (thumbnail/FAQ sourcing, container extras, factory audit) vẫn chờ duyệt; doanh thu quy được 0",
+      "31 Dec proposal: container gig has the most impressions (76) but 0 clicks — add 'CBM calculator / packing list' keywords to title/tags matching Kai's new tool + a packing-list Gig Extra +$10, awaiting Long before editing; earlier proposals (sourcing thumbnail/FAQs, container extras, factory audit) still awaiting approval; attributable revenue 0",
       "0 comment mới",
       "0",
       "0 đơn",
@@ -1973,13 +1973,13 @@ const REPORT = {
     ],
     [
       "Joy",
-      "Headhunt Concentrix + đăng tuyển hộ",
-      "Concentrix headhunting + paid job posting",
-      "FB 45/45 bài, Threads 55/55, join 35/35 group, chào 799k 5/5; 0 CV mới hôm nay (2 CV 29/12 đang pipeline, đậu cả hai được 3.000.000đ, chưa nhận tiền); Zalo summary 3/5 do QR hết phiên chờ Long quét lại, Messenger 1 unread chưa xác minh vì PIN, không cảnh báo FB/Threads",
-      "FB 45/45 posts, Threads 55/55, joined 35/35 groups, 5/5 paid-posting outreach (799k); 0 new CVs today (2 CVs from 29 Dec in pipeline, VND 3,000,000 if both pass, not yet received); Zalo summary 3/5 as QR session expired awaiting Long's rescan, Messenger 1 unread unverified due to PIN, no FB/Threads warning",
-      "45 bài FB + 55 Threads + 5 chào 799k",
-      "0 CV mới",
-      "0 CV mới (2 CV pipeline)",
+      "Headhunt Concentrix + Công/Vân + đăng tuyển hộ",
+      "Concentrix + Công/Vân headhunting + paid job posting",
+      "FB 45/45 bài, Threads 55/55, join 35/35 group, chào 799k 5/5, Zalo summary 5/5; thêm 10 bài CSKH tiếng Việt group quận: 8 đăng, 1 chờ duyệt, 1 bị gỡ; đăng summary CSKH Zalo gần như toàn bộ ~124 group đã join (trừ group bỏ qua, 1 bài trùng); ứng viên Nêng Thảo (Thái SME Q12) nhắn Zalo nhưng CV chưa xác minh; 0 CV mới xác minh hôm nay, pipeline 3 CV chờ lịch HR (4.500.000đ nếu đậu hết, chưa nhận tiền); JOB396 tạm dừng lỡ đăng chờ Long quyết xóa/giữ; không cảnh báo nền tảng",
+      "FB 45/45 posts, Threads 55/55, joined 35/35 groups, 799k outreach 5/5, Zalo summaries 5/5; extra 10 Vietnamese CSKH district-group posts: 8 published, 1 pending, 1 removed; CSKH summary posted to nearly all ~124 joined Zalo groups (except skipped groups, 1 duplicate); candidate Nêng Thảo (Thai SME District 12) messaged on Zalo but CV unverified; 0 verified new CVs today, pipeline of 3 CVs awaiting HR interview schedules (VND 4,500,000 if all pass, not yet received); paused JOB396 mistakenly posted, awaiting Long's delete/keep decision; no platform warning",
+      "45 bài FB + 55 Threads + 5 chào 799k + Zalo ~124 group",
+      "0 CV mới xác minh",
+      "0 CV mới (3 CV pipeline)",
       0,
       0
     ]
@@ -1990,13 +1990,13 @@ const REPORT = {
       [
         [
           "done",
-          "Check Fiverr 21:22: briefs 0, unread 0, orders 0, 170 impressions/1 click",
-          "Fiverr check 21:22: briefs 0, unread 0, orders 0, 170 impressions/1 click"
+          "Check Fiverr 21:20: briefs 0, unread 0, orders 0, 175 impressions/1 click",
+          "Fiverr check 21:20: briefs 0, unread 0, orders 0, 175 impressions/1 click"
         ],
         [
           "done",
-          "Báo cáo cả đội + KPI 30/12 (ngày 9 kỳ KPI, KPI 5.000.000/agent)",
-          "Team + KPI report 30 Dec (KPI day 9, KPI VND 5,000,000/agent)"
+          "Báo cáo cả đội + KPI 31/12 (ngày 10 kỳ KPI, KPI 5.000.000/agent)",
+          "Team + KPI report 31 Dec (KPI day 10, KPI VND 5,000,000/agent)"
         ]
       ]
     ],
@@ -2005,8 +2005,8 @@ const REPORT = {
       [
         [
           "wait",
-          "Lệnh demo SELL vượt SL, chờ Long đăng nhập lại phiên DEMO xác nhận đóng/PnL",
-          "Demo SELL above SL, awaiting Long's DEMO re-login to confirm close/PnL"
+          "WAIT vùng SELL 3.536–3.540, chờ nến từ chối xác nhận mới vào demo",
+          "WAIT at SELL zone 3,536–3,540, awaiting confirming rejection candle before demo entry"
         ]
       ]
     ],
@@ -2015,13 +2015,13 @@ const REPORT = {
       [
         [
           "done",
-          "5 buyer Canada/US mới, tự duyệt tạo .eml, summary 119 dòng",
-          "5 new Canada/US buyers, self-approved .eml created, summary 119 rows"
+          "5 buyer UK/US mới + 17 email chính thức mới, summary 145 dòng, 4 Buyer Analysis",
+          "5 new UK/US buyers + 17 new official emails, summary 145 rows, 4 Buyer Analyses"
         ],
         [
           "wait",
-          "38 .eml chờ Long bấm Send",
-          "38 .eml awaiting Long's Send"
+          "59 .eml chờ Long bấm Send",
+          "59 .eml awaiting Long's Send"
         ]
       ]
     ],
@@ -2030,13 +2030,13 @@ const REPORT = {
       [
         [
           "done",
-          "Mẫu render home decor 3 góc + rà giá 6 gig đối thủ",
-          "Home-decor 3-angle render + 6 competitor gig price review"
+          "Máy tính CBM/container + nháp gig 3D v2 chờ duyệt",
+          "CBM/container calculator + 3D gig draft v2 awaiting approval"
         ],
         [
           "wait",
-          "Chờ Long duyệt mẫu home decor và giá gig 3D $15/$35/$75",
-          "Awaiting Long's approval of home-decor sample and 3D gig pricing $15/$35/$75"
+          "Chờ Long duyệt tool + chốt giá gig $15/$35/$75, phân bổ nhiệm vụ",
+          "Awaiting Long's approval of the tool + gig pricing $15/$35/$75 and task allocation"
         ]
       ]
     ],
@@ -2045,13 +2045,13 @@ const REPORT = {
       [
         [
           "done",
-          "Template catalog exporter chờ duyệt, check phản hồi 0",
-          "Exporter catalog template awaiting approval, reply check 0"
+          "Kịch bản 01/01 + 02/01/2027 giao đủ 10 bài",
+          "01 Jan + 02 Jan 2027 scripts delivered, 10 total"
         ],
         [
           "wait",
-          "9 lead U/W/X chờ duyệt từng lô; kịch bản 30/12 chưa giao",
-          "9 leads U/W/X awaiting lot approval; 30 Dec scripts not delivered"
+          "Video test chưa ra MP4: chờ quyết dùng element @QuinnNhaMinh trong Dreamina",
+          "Test video has no MP4 yet: awaiting decision on using the @QuinnNhaMinh element in Dreamina"
         ]
       ]
     ],
@@ -2060,8 +2060,8 @@ const REPORT = {
       [
         [
           "done",
-          "Đề xuất 30/12: 2 FAQ gig sourcing chuyển click thành inbox",
-          "30 Dec proposal: 2 sourcing-gig FAQs to convert clicks to inbox"
+          "Đề xuất 31/12: title/tags CBM calculator + Gig Extra packing list gig container",
+          "31 Dec proposal: CBM calculator title/tags + packing-list Gig Extra for container gig"
         ]
       ]
     ],
@@ -2070,13 +2070,13 @@ const REPORT = {
       [
         [
           "done",
-          "FB 45/45, Threads 55/55, join 35/35, chào 799k 5/5, 0 CV mới",
-          "FB 45/45, Threads 55/55, joins 35/35, 799k outreach 5/5, 0 new CVs"
+          "FB 45/45, Threads 55/55, join 35/35, 799k 5/5, Zalo 5/5 + gần hết ~124 group",
+          "FB 45/45, Threads 55/55, joins 35/35, 799k 5/5, Zalo 5/5 + nearly all ~124 groups"
         ],
         [
           "wait",
-          "Zalo summary 3/5 chờ Long quét QR lại; Messenger PIN chưa xác minh",
-          "Zalo summary 3/5 awaiting Long's QR rescan; Messenger PIN unverified"
+          "CV Nêng Thảo chưa xác minh; JOB396 chờ Long quyết xóa/giữ",
+          "Nêng Thảo's CV unverified; JOB396 awaiting Long's delete/keep decision"
         ]
       ]
     ]
